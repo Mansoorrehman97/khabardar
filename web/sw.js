@@ -1,10 +1,10 @@
 /* Khabardar offline helper: keeps a copy of the app on the phone/laptop so it still opens without internet.
    Always tries the network first (so updates arrive), and uses the saved copy only when there is no connection.
    Messages (the relay) and live data are never cached. */
-const CACHE = "khabardar-v7";
+const CACHE = "khabardar-v8";
 const SHELL = ["./", "index.html", "phone.html", "dashboard.html", "css/phone.css", "css/dashboard.css",
   "js/config.js", "js/safepoints.js", "js/villages.js", "data/replay-2025-08-punjab.json", "js/nasa-colormaps.js", "js/common.js", "js/nasa.js", "js/phone.js",
-  "js/dashboard.js", "js/ai.js", "js/dummies.js", "js/rescue.js", "vendor/leaflet.js", "vendor/leaflet.css", "vendor/qrcode.min.js"];
+  "js/dashboard.js", "js/ai.js", "models.html", "css/models.css", "js/models.js", "js/dummies.js", "js/rescue.js", "vendor/leaflet.js", "vendor/leaflet.css", "vendor/qrcode.min.js"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => Promise.all(SHELL.map((u) => c.add(u).catch(() => null)))));

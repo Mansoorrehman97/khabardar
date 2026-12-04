@@ -1,0 +1,1 @@
+{"model": "yolo26n-seg (COCO, not yet trained on buildings)", "objects": ["person", "person", "bus", "person", "person"], "confidence": [0.88, 0.86, 0.86, 0.81, 0.65]}

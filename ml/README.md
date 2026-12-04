@@ -1,6 +1,6 @@
 # Khabardar AI: flood prediction and impact models
 
-This folder adds AI and physics models to Khabardar **without changing how the app runs**. The Python models run
+This folder adds AI and physics models to Khabardar **without changing how the app runs**. To see each model working on its own, open **`web/models.html`** (the AI Models page, linked from the control room). The Python models run
 offline (on a laptop or a server) and write small files into `web/data/model/`. The control room reads them
 (`web/js/ai.js`). If the files are missing, the app works exactly as before.
 
@@ -76,7 +76,8 @@ ml/.venv/Scripts/python -I ml/src/exposure.py        # impacts + map overlays
 ml/.venv/Scripts/python -I ml/src/unet.py download   # Sen1Floods11 (about 1 GB)
 ml/.venv/Scripts/python -I ml/src/unet.py train
 ml/.venv/Scripts/python -I ml/src/unet.py infer      # Pakistan water maps from Sentinel-1
-ml/.venv/Scripts/python -I ml/src/forecast.py        # today's forecast -> web/data/model/river_forecast.json
+ml/.venv/Scripts/python -I ml/src/forecast.py        # today's forecast (+ rain what-if) -> web/data/model/river_forecast.json
+ml/.venv/Scripts/python -I ml/src/page_assets.py     # files for the AI Models page (scores, flood animation, examples)
 ```
 
 `forecast.py` is the only step to repeat every day (for example with Windows Task Scheduler or a GitHub Action).

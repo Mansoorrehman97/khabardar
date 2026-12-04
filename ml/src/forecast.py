@@ -115,7 +115,7 @@ def main():
         mu, sd = st["q"][gid]["mean"], st["q"][gid]["std"]
         evc = evclim[gid]
 
-        def inputs(issue):
+        def inputs(issue, extra_mm=0.0):
             d0 = issue - pd.Timedelta(days=LOOKBACK - 1)
             win = pd.date_range(d0, issue + pd.Timedelta(days=HORIZON), freq="D")
             pts = [wx[n].reindex(win) for n in BASIN_POINTS[gid]]
@@ -125,6 +125,9 @@ def main():
             feat = pd.DataFrame({"p_mean": P.mean(1), "p_max": P.max(1), "snow": pd.concat([p["snow"] for p in pts], axis=1).mean(1),
                                  "tmax": pd.concat([p["tmax"] for p in pts], axis=1).mean(1),
                                  "tmin": pd.concat([p["tmin"] for p in pts], axis=1).mean(1), "evap": ev}, index=win)
+            if extra_mm:                      # what-if: extra basin rain spread over the next 3 days
+                for d in win[LOOKBACK:LOOKBACK + 3]:
+                    feat.loc[d, "p_mean"] += extra_mm / 3; feat.loc[d, "p_max"] += extra_mm / 3
             wxz = (feat[WX_FEATS].values - np.array(st["wx_mean"])) / np.array(st["wx_std"])
             qz = ((flow[gid].reindex(win) - mu) / sd).values
             qcol = np.concatenate([np.nan_to_num(qz[:LOOKBACK], nan=0.0), np.zeros(HORIZON)])
@@ -162,6 +165,18 @@ def main():
              "ensemble": [round(float(x), 1) for x in corr], "ensemble_raw": [round(float(x), 1) for x in ens],
              "glofas": glofas_fc, "thresholds": {k: round(v, 1) for k, v in thr.items()}, "level": level, "return_period": rp,
              "skill_NSE_lead3": {k: sk[k][2]["NSE"] for k in ("lstm", "tcn", "ensemble_corrected", "persistence") if k in sk}}
+        # what-if: the same forecast with extra rain over the basin in the next 3 days (same error correction)
+        wi = {"extra_mm": [0, 30, 60, 120, 200], "lstm": [], "tcn": [], "ensemble": []}
+        for extra in wi["extra_mm"]:
+            Xe, _ = inputs(today, extra)
+            with torch.no_grad():
+                pl = np.mean([m(Xe).numpy()[0] for m in models["lstm"]], 0) * sd + mu
+                pt = np.mean([m(Xe).numpy()[0] for m in models["tcn"]], 0) * sd + mu
+            ce = np.clip((pl + pt) / 2 + err * np.exp(-np.arange(1, HORIZON + 1) / TAU), 0, None)
+            wi["lstm"].append([round(float(x), 1) for x in np.clip(pl, 0, None)])
+            wi["tcn"].append([round(float(x), 1) for x in np.clip(pt, 0, None)])
+            wi["ensemble"].append([round(float(x), 1) for x in ce])
+        g["whatif"] = wi
         if gid == "swat_mingora" and impacts:
             names = [s["scenario"] for s in impacts["scenarios"]]
             pick = {2: "2-year", 5: "5-year", 10: "10-year", 25: "25-year"}.get(rp)
