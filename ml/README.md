@@ -80,7 +80,9 @@ ml/.venv/Scripts/python -I ml/src/forecast.py        # today's forecast (+ rain 
 ml/.venv/Scripts/python -I ml/src/page_assets.py     # files for the AI Models page (scores, flood animation, examples)
 ```
 
-`forecast.py` is the only step to repeat every day (for example with Windows Task Scheduler or a GitHub Action).
+`forecast.py` is the only step to repeat every day. It runs automatically every morning at 05:30 Pakistan time
+with the GitHub Action `.github/workflows/daily-forecast.yml`, which commits the new `river_forecast.json` so Vercel
+republishes the site. To run it by hand: GitHub → Actions → "Daily AI river forecast" → Run workflow.
 
 ## Data
 

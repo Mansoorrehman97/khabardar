@@ -1,0 +1,4 @@
+# What the daily forecast needs (ml/src/forecast.py). PyTorch comes from the CPU-only index (see the workflow).
+numpy
+pandas
+torch
