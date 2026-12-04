@@ -1,0 +1,69 @@
+{
+ "maps": [
+  {
+   "area": "Swat valley",
+   "date": "2022-08-31, 2022-09-01",
+   "png": "unet_swat.png",
+   "bounds": [
+    [
+     34.62,
+     72.0
+    ],
+    [
+     34.98,
+     72.52
+    ]
+   ],
+   "water_km2": 17.3,
+   "grid_3857": [
+    8015003.337115697,
+    4112359.8235614197,
+    8072889.472328198,
+    4161163.5559981475
+   ],
+   "shape": [
+    1626,
+    1929
+   ]
+  },
+  {
+   "area": "Chenab at Sialkot-Narowal",
+   "date": "2025-09-04",
+   "png": "unet_chenab.png",
+   "bounds": [
+    [
+     32.05,
+     74.35
+    ],
+    [
+     32.55,
+     74.95
+    ]
+   ],
+   "water_km2": 86.5,
+   "grid_3857": [
+    8276604.140479889,
+    3769875.695081889,
+    8343395.834955854,
+    3835725.188092686
+   ],
+   "shape": [
+    2194,
+    2226
+   ]
+  }
+ ],
+ "test": {
+  "iou": 0.624,
+  "f1": 0.768,
+  "precision": 0.793,
+  "recall": 0.745
+ },
+ "baseline": {
+  "iou": 0.447,
+  "f1": 0.618,
+  "precision": 0.62,
+  "recall": 0.616
+ },
+ "note": "Water seen by Sentinel-1 radar (rivers and lakes included). Trained on Sen1Floods11 hand labels; Planetary Computer RTC images converted to approximate sigma0."
+}

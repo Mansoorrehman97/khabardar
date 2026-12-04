@@ -1,0 +1,193 @@
+{
+ "summary_mean_NSE": {
+  "lstm": {
+   "lead1": 0.959,
+   "lead3": 0.945,
+   "lead7": 0.915
+  },
+  "tcn": {
+   "lead1": 0.974,
+   "lead3": 0.955,
+   "lead7": 0.929
+  },
+  "ensemble": {
+   "lead1": 0.973,
+   "lead3": 0.956,
+   "lead7": 0.931
+  },
+  "ensemble_corrected": {
+   "lead1": 0.986,
+   "lead3": 0.959,
+   "lead7": 0.931
+  },
+  "persistence": {
+   "lead1": 0.986,
+   "lead3": 0.939,
+   "lead7": 0.862
+  },
+  "climatology": {
+   "lead1": 0.806,
+   "lead3": 0.806,
+   "lead7": 0.806
+  }
+ },
+ "test_period": "2021-01-01 to 2026-11-25",
+ "gauges": {
+  "indus_besham": {
+   "name": "Indus at Besham Qila",
+   "thresholds": {
+    "T2": 10069.776986291316,
+    "T5": 12263.205441302905,
+    "T10": 13715.445935027965,
+    "T25": 15550.355648664492,
+    "mean": 1825.433446570827
+   },
+   "NSE_lead3": {
+    "lstm": 0.959,
+    "tcn": 0.966,
+    "ensemble": 0.966,
+    "ensemble_corrected": 0.968,
+    "persistence": 0.934,
+    "climatology": 0.899
+   },
+   "CSI_lead3": {
+    "lstm": 0.19,
+    "tcn": 0.21,
+    "ensemble": 0.23,
+    "ensemble_corrected": 0.22,
+    "persistence": 0.16,
+    "climatology": 0.0
+   }
+  },
+  "kabul_nowshera": {
+   "name": "Kabul at Nowshera",
+   "thresholds": {
+    "T2": 1545.448269579649,
+    "T5": 2059.1697350870527,
+    "T10": 2399.298045632605,
+    "T25": 2829.0510676695812,
+    "mean": 523.6850041205017
+   },
+   "NSE_lead3": {
+    "lstm": 0.966,
+    "tcn": 0.968,
+    "ensemble": 0.974,
+    "ensemble_corrected": 0.977,
+    "persistence": 0.971,
+    "climatology": 0.713
+   },
+   "CSI_lead3": {
+    "lstm": 0.63,
+    "tcn": 0.61,
+    "ensemble": 0.7,
+    "ensemble_corrected": 0.65,
+    "persistence": 0.53,
+    "climatology": 0.0
+   }
+  },
+  "jhelum_kohala": {
+   "name": "Jhelum at Kohala",
+   "thresholds": {
+    "T2": 1522.0333827429179,
+    "T5": 1895.0879137391619,
+    "T10": 2142.082473804488,
+    "T25": 2454.1607552169125,
+    "mean": 509.1452037359216
+   },
+   "NSE_lead3": {
+    "lstm": 0.919,
+    "tcn": 0.942,
+    "ensemble": 0.939,
+    "ensemble_corrected": 0.943,
+    "persistence": 0.925,
+    "climatology": 0.727
+   },
+   "CSI_lead3": {
+    "lstm": 0.0,
+    "tcn": 0.0,
+    "ensemble": 0.0,
+    "ensemble_corrected": 0.0,
+    "persistence": 0.09,
+    "climatology": 0.0
+   }
+  },
+  "chenab_marala": {
+   "name": "Chenab at Marala",
+   "thresholds": {
+    "T2": 1991.605267676869,
+    "T5": 2612.036588945679,
+    "T10": 3022.816109136205,
+    "T25": 3541.837121852331,
+    "mean": 461.54811097884806
+   },
+   "NSE_lead3": {
+    "lstm": 0.877,
+    "tcn": 0.888,
+    "ensemble": 0.891,
+    "ensemble_corrected": 0.895,
+    "persistence": 0.839,
+    "climatology": 0.695
+   },
+   "CSI_lead3": {
+    "lstm": 0.33,
+    "tcn": 0.21,
+    "ensemble": 0.27,
+    "ensemble_corrected": 0.23,
+    "persistence": 0.27,
+    "climatology": 0.0
+   }
+  },
+  "swat_chakdara": {
+   "name": "Swat at Chakdara",
+   "thresholds": {
+    "T2": 327.00986342656665,
+    "T5": 436.7057897882457,
+    "T10": 509.3340379971761,
+    "T25": 601.1000221429131,
+    "mean": 106.2576796996612
+   },
+   "NSE_lead3": {
+    "lstm": 0.975,
+    "tcn": 0.983,
+    "ensemble": 0.984,
+    "ensemble_corrected": 0.986,
+    "persistence": 0.982,
+    "climatology": 0.897
+   },
+   "CSI_lead3": {
+    "lstm": 0.11,
+    "tcn": 0.1,
+    "ensemble": 0.15,
+    "ensemble_corrected": 0.18,
+    "persistence": 0.33,
+    "climatology": 0.0
+   }
+  },
+  "swat_mingora": {
+   "name": "Swat near Mingora",
+   "thresholds": {
+    "T2": 318.5364402967728,
+    "T5": 415.8534240512362,
+    "T10": 480.2857351268526,
+    "T25": 561.6961309776393,
+    "mean": 100.73662027286878
+   },
+   "NSE_lead3": {
+    "lstm": 0.975,
+    "tcn": 0.983,
+    "ensemble": 0.984,
+    "ensemble_corrected": 0.987,
+    "persistence": 0.984,
+    "climatology": 0.904
+   },
+   "CSI_lead3": {
+    "lstm": 0.2,
+    "tcn": 0.14,
+    "ensemble": 0.27,
+    "ensemble_corrected": 0.27,
+    "persistence": 0.4,
+    "climatology": 0.0
+   }
+  }
+ }
+}

@@ -53,9 +53,10 @@ const REASON_TEXT = {
   torrent: { en: "Heavy rain in the hills upstream ({p}): {v} mm in 24 hours — hill torrent risk", ur: "اوپر پہاڑوں ({p}) میں شدید بارش: 24 گھنٹوں میں {v} ملی میٹر — رود کوہی کا خطرہ" },
   glof: { en: "Heatwave: up to {v}°C — fast glacier melt and glacial lake outburst risk", ur: "شدید گرمی: {v} ڈگری تک — گلیشیئر تیزی سے پگھلنے اور گلیشیائی جھیل پھٹنے کا خطرہ" },
   storm: { en: "Coastal storm: wind gusts up to {v} km/h — sea surge and heavy rain risk", ur: "ساحلی طوفان: {v} کلومیٹر فی گھنٹہ تک تیز ہوائیں — سمندری لہروں اور شدید بارش کا خطرہ" },
-  upstream: { en: "Flood water from {p} expected here in about {v} hours", ur: "{p} سے سیلابی پانی تقریباً {v} گھنٹوں میں یہاں پہنچنے کا امکان" }
+  upstream: { en: "Flood water from {p} expected here in about {v} hours", ur: "{p} سے سیلابی پانی تقریباً {v} گھنٹوں میں یہاں پہنچنے کا امکان" },
+  model: { en: "AI river forecast (LSTM + TCN): {v} m³/s expected by {p}, about a {h}-year flood", ur: "اے آئی دریا کی پیشگوئی: {p} تک {v} مکعب میٹر فی سیکنڈ متوقع، تقریباً {h} سالہ سیلاب" }
 };
-const DRIVER_NAMES = { rain: "heavy rain", river: "river rise", torrent: "hill torrent", glof: "glacier melt", storm: "coastal storm", satellite: "satellite flood water", upstream: "flood from upstream" };
+const DRIVER_NAMES = { rain: "heavy rain", river: "river rise", torrent: "hill torrent", glof: "glacier melt", storm: "coastal storm", satellite: "satellite flood water", upstream: "flood from upstream", model: "AI river forecast" };
 function reasonOf(d) {
   if (!d || !d.score) return null;
   switch (d.driver) {
@@ -65,6 +66,7 @@ function reasonOf(d) {
     case "glof": return { driver: "glof", v: Math.round(d.tmax_3d || 0) };
     case "storm": return { driver: "storm", v: Math.round(d.gust_3d || 0) };
     case "upstream": return { driver: "upstream", v: d.upstream_hours, pid: d.upstream_from };
+    case "model": return { driver: "model", v: d.model_peak, p: d.model_date ? dayLabel(d.model_date) : "", h: d.model_rp || 2 };
     default: return { driver: "rain", v: Math.round(d.rain_24h || 0), h: Math.round(Math.max(d.rain_max_1h || 0, d.nasa_rain_now || 0)) };
   }
 }
@@ -170,6 +172,7 @@ function scoreOf(s, v) {
   const satRadar = (s.radar_new_px || 0) >= 4 && rn >= 0.03 ? Math.min(54, 35 + rn * 300) : 0;
   P.satellite = Math.max(satOpt, satRadar);
   P.upstream = s.upstream_score || 0;
+  P.model = s.model_score || 0;      // AI river forecast (LSTM + TCN) for places covered by a gauge; 0 when not loaded
   let driver = "rain", best = -1;
   for (const [k, val] of Object.entries(P)) if (val > best + 1e-9) { best = val; driver = k; }
   const score = Math.round(Math.min(100, Math.max(0, best)));
@@ -233,7 +236,7 @@ function downstreamOf(id, maxHours = 96) {
 
 /* Merge weather, NASA and TEST scenarios into one view: {villages: {id: {..., score, level, driver}}}.
    Second pass: a place in danger passes part of its danger to the places downstream, with an arrival time. */
-function liveView({ wx, nasa, radar, scenario, replay, ids }) {
+function liveView({ wx, nasa, radar, scenario, replay, ids, ai }) {
   const vs = ids ? ids.map((id) => VMAP[id]).filter(Boolean) : VILLAGES;
   const raw = {}, out = { villages: {}, flows: [] };
   for (const v of vs) {
@@ -241,6 +244,7 @@ function liveView({ wx, nasa, radar, scenario, replay, ids }) {
     if (!replay && wx && wx.base) Object.assign(s, wx.base[v.id] || {});
     if (nasa && nasa[v.id]) Object.assign(s, nasa[v.id]);
     if (radar && radar[v.id]) Object.assign(s, radar[v.id]);
+    if (ai && typeof AI !== "undefined" && AI.forPlace) Object.assign(s, AI.forPlace(v.id) || {});   // control room only
     const test = !replay && !!(scenario && scenario[v.id]);
     if (test) Object.assign(s, TEST_VALUES);
     if (v.up) s.up_name = v.up[2];

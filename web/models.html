@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khabardar — AI models</title>
+<meta name="description" content="See Khabardar's AI flood models working: LSTM and TCN river forecasts, the Swat 2D flood model, exposure, U-Net radar water maps and YOLO26-Seg.">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="css/models.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo">!</div>
+    <div><div class="title">KHABARDAR · AI models</div>
+      <div class="subtitle">See each model working on its own · <span id="issued">loading…</span></div></div>
+  </div>
+  <nav class="nav"><a href="dashboard.html">Control room</a><a href="index.html">Start page</a></nav>
+</header>
+
+<main class="wrap">
+  <section class="card intro">
+    <h1>How the AI fits into Khabardar</h1>
+    <p>Five models, each answering one question. They run offline in Python (<code>ml/</code>) and write small files that this page and the control room read.</p>
+    <div class="flow">
+      <div class="node"><b>Weather + river history</b><span>NASA POWER · GloFAS · Open-Meteo</span></div>
+      <div class="arrow">→</div>
+      <div class="node hi"><b>1 · LSTM + TCN</b><span>How high will the river be in 1–7 days?</span></div>
+      <div class="arrow">→</div>
+      <div class="node hi"><b>2 · 2D flood model</b><span>Where does the water go, how deep, when?</span></div>
+      <div class="arrow">→</div>
+      <div class="node hi"><b>3 · Exposure</b><span>Which villages, buildings, roads, bridges, farms, people?</span></div>
+      <div class="arrow">→</div>
+      <div class="node alert"><b>Control room alerts</b><span>“AI river forecast” risk signal → phones ring</span></div>
+    </div>
+    <div class="flow small-flow">
+      <div class="node"><b>Sentinel-1 radar</b><span>sees through clouds</span></div><div class="arrow">→</div>
+      <div class="node hi"><b>4 · U-Net</b><span>Where is the water right now?</span></div>
+      <div class="gap"></div>
+      <div class="node"><b>Drone / sharp images</b><span>after a flood</span></div><div class="arrow">→</div>
+      <div class="node hi"><b>5 · YOLO26-Seg</b><span>Buildings, bridges, roads</span></div>
+    </div>
+  </section>
+
+  <!-- 1 -->
+  <section class="card" id="sec-forecast">
+    <h2>1 · River forecast: LSTM vs TCN</h2>
+    <p class="lead">Both models read the last <b>90 days</b> of weather upstream (rain, snowfall, temperatures, evaporation at several points in the river's catchment) and the river's flow, plus the weather forecast for the next 7 days, and predict the flow for each of the next <b>7 days</b>. The <b>AI forecast</b> is their average, corrected by how far yesterday's forecast for today was off.</p>
+    <div class="tabs" id="gaugeTabs"></div>
+    <div class="grid2">
+      <div>
+        <div class="chart" id="fcChart"></div>
+        <div class="whatif">
+          <label for="rain"><b>What if it rains?</b> Add rain over the next 3 days: <b id="rainVal">0 mm</b></label>
+          <input type="range" id="rain" min="0" max="4" step="1" value="0">
+          <div class="muted small" id="whatifNote">Runs the real models with extra rain added to their input. Move the slider to see how each model reacts.</div>
+        </div>
+      </div>
+      <div>
+        <div class="kpi" id="fcKpi"></div>
+        <table class="tbl" id="fcTable"></table>
+      </div>
+    </div>
+    <h3>How good are they? Test years 2021–2026 (never used in training)</h3>
+    <p class="muted small">NSE: 1 = perfect, 0 = no better than the average flow. “No change” = assume tomorrow's flow equals today's. Flood detection (CSI) = flood days caught ÷ (caught + missed + false alarms), above the 2-year flood level, 3 days ahead.</p>
+    <div class="grid2">
+      <table class="tbl" id="skillTable"></table>
+      <table class="tbl" id="allSkill"></table>
+    </div>
+    <div class="evt">
+      <div class="seg"><button data-l="3" class="on">3 days ahead</button><button data-l="1">1 day ahead</button></div>
+      <img id="evtImg" src="data/model/events_lead3.png" alt="Forecasts against GloFAS during the 2022 and 2025 floods">
+      <p class="muted small">Black = GloFAS (what the models learned). Kabul 2022: both models saw the rise earlier than “no change”. Swat 2022: GloFAS itself barely rose although the real flood was huge — real gauge data are needed to fix this.</p>
+    </div>
+  </section>
+
+  <!-- 2 + 3 -->
+  <section class="card" id="sec-flood">
+    <h2>2 · Swat flood model &amp; 3 · Exposure</h2>
+    <p class="lead">A 2D shallow-water model (local-inertial, the same family as HEC-RAS 2D) spreads a flood wave entering at Khwazakhela down the valley to Chakdara on 60 m cells, using the Copernicus terrain and ESA land cover. Choose a flood size and press play to watch the water spread.</p>
+    <div class="seg" id="scenBtns"></div>
+    <div class="grid2 wide">
+      <div>
+        <div id="floodMap" class="map"></div>
+        <div class="player">
+          <button id="play" class="btn">▶ Play</button>
+          <input type="range" id="tslider" min="0" max="48" step="0.5" value="48">
+          <b id="tlabel">48 h</b>
+        </div>
+        <div class="legend"><span><i style="background:#bee1ff"></i>under 0.5 m</span><span><i style="background:#6eaff5"></i>0.5–1 m</span><span><i style="background:#2d78dc"></i>1–2 m</span><span><i style="background:#1446af"></i>2–4 m</span><span><i style="background:#3c1482"></i>over 4 m</span></div>
+        <p class="muted small">Time = hours after the river at the top of the valley passes the 2-year flood (about 550 m³/s). Dots: villages and towns with flooded buildings.</p>
+      </div>
+      <div>
+        <div class="kpis" id="floodKpis"></div>
+        <h3>Villages and towns affected</h3>
+        <div class="scroll"><table class="tbl" id="villTable"></table></div>
+        <h3>Bridges on flooded roads</h3>
+        <div class="muted small" id="bridges"></div>
+        <h3>Water level at the top of the valley</h3>
+        <div class="chart small" id="ratingChart"></div>
+      </div>
+    </div>
+    <table class="tbl" id="scenTable"></table>
+    <p class="muted small" id="floodNote"></p>
+  </section>
+
+  <!-- 4 -->
+  <section class="card" id="sec-unet">
+    <h2>4 · U-Net: finding water in radar images</h2>
+    <p class="lead">Sentinel-1 radar sees through clouds and at night. Smooth water reflects the radar away, so it looks dark. The U-Net learned from 252 hand-labelled flood images (Sen1Floods11) to mark water pixel by pixel, and was tested on 90 images it never saw.</p>
+    <div class="grid2">
+      <table class="tbl" id="unetTable"></table>
+      <div class="kpi" id="unetKpi"></div>
+    </div>
+    <img class="full" src="data/model/unet/examples.png" alt="Radar image, true water, U-Net and classic threshold on four test images">
+    <h3>Real Pakistan floods mapped by the U-Net</h3>
+    <div class="seg" id="unetBtns"></div>
+    <div id="unetMap" class="map"></div>
+    <p class="muted small" id="unetNote"></p>
+  </section>
+
+  <!-- 5 -->
+  <section class="card" id="sec-yolo">
+    <h2>5 · YOLO26-Seg: buildings, bridges and roads</h2>
+    <div class="grid2">
+      <img class="full" src="data/model/yolo/smoke.jpg" alt="YOLO26-Seg outlines on the sample image">
+      <div>
+        <p class="lead">YOLO26-Seg outlines each object it finds. The pipeline is tested on Ultralytics' sample image (left: <span id="yoloObjs"></span>). It is <b>not yet trained on buildings or bridges</b>: that needs labelled drone or high-resolution images of Pakistan, which are not free.</p>
+        <p>Its job in Khabardar: after a flood, find new buildings, damaged bridges and roads in drone surveys, and feed them to the exposure step. Today, exposure uses the existing AI building outlines (Microsoft) and OpenStreetMap.</p>
+        <p class="muted small">Licence: Ultralytics YOLO26 is AGPL-3.0 (fine while Khabardar's code is public; a closed government deployment needs Ultralytics' Enterprise licence or an Apache-2.0 model).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- how it reaches alerts -->
+  <section class="card" id="sec-alerts">
+    <h2>How the AI reaches the control room and phones</h2>
+    <div class="grid2">
+      <div>
+        <p>The AI forecast becomes an 8th risk signal, <b>“AI river forecast”</b>, for the places each gauge covers. It uses the same 0–100 scale as the other signals:</p>
+        <table class="tbl"><tr><th>Forecast peak</th><th>Score</th><th>Level</th></tr>
+          <tr><td>below the 2-year flood</td><td>under 30</td><td><span class="lvl normal">Normal</span></td></tr>
+          <tr><td>2-year flood</td><td>30</td><td><span class="lvl watch">Watch</span></td></tr>
+          <tr><td>5-year flood</td><td>55</td><td><span class="lvl warning">Warning</span></td></tr>
+          <tr><td>10-year flood or more</td><td>80+</td><td><span class="lvl evacuate">Evacuate</span></td></tr></table>
+        <p class="muted small">The place's risk is still the highest of all its signals, so rain, satellite and the other rules keep working when the AI says “normal”.</p>
+      </div>
+      <div>
+        <p><b>Gauges and the places they cover</b></p>
+        <table class="tbl" id="placesTable"></table>
+        <p><b>What a phone shows</b> when the AI forecast causes an alert:</p>
+        <div class="phone-reason" id="reasonEn"></div>
+        <div class="phone-reason ur" id="reasonUr" dir="rtl"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Honest limits</h2>
+    <ul>
+      <li><b>The river models learned GloFAS, not real gauges.</b> They can follow GloFAS but not beat it. With real daily gauge data (WAPDA / GRDC / IRSA) they can be retrained to do better.</li>
+      <li><b>Training weather (NASA MERRA-2) differs from live forecast weather (Open-Meteo).</b> The forecast blends the two and corrects the bias, but at low winter flows the Kabul and Chenab forecasts still drift upward.</li>
+      <li><b>The flood model is not HEC-RAS,</b> and the 30 m terrain includes buildings and trees, so towns flood a little less than they should. Depths are for planning, not exact.</li>
+      <li><b>Scenario flood sizes are scaled from a downstream gauge</b> (Munda Headworks) and are approximate.</li>
+      <li><b>The U-Net was trained on floods worldwide,</b> not Pakistan; its maps include rivers and lakes.</li>
+      <li><b>YOLO26-Seg is not trained on buildings yet.</b></li>
+    </ul>
+  </section>
+</main>
+<footer class="foot">Khabardar · AI models · data: NASA POWER, GloFAS v4 (Copernicus EMS) via Open-Meteo, Copernicus DEM, ESA WorldCover, OpenStreetMap, Microsoft building footprints, WorldPop, Sen1Floods11, Sentinel-1 RTC (Microsoft Planetary Computer)</footer>
+
+<script src="vendor/leaflet.js"></script>
+<script src="js/models.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{
+ "bounds": [
+  [
+   34.60839,
+   71.98693
+  ],
+  [
+   34.99173,
+   72.53059
+  ]
+ ],
+ "encoding": "R = arrival hours x 4, G = max depth m x 40, A = 255 where flooded",
+ "scenarios": [
+  {
+   "scenario": "2-year",
+   "png": "anim_2_year.png",
+   "max_arrival_h": 13.4
+  },
+  {
+   "scenario": "5-year",
+   "png": "anim_5_year.png",
+   "max_arrival_h": 27.2
+  },
+  {
+   "scenario": "10-year",
+   "png": "anim_10_year.png",
+   "max_arrival_h": 37.8
+  },
+  {
+   "scenario": "25-year",
+   "png": "anim_25_year.png",
+   "max_arrival_h": 21.8
+  },
+  {
+   "scenario": "50-year",
+   "png": "anim_50_year.png",
+   "max_arrival_h": 20.2
+  },
+  {
+   "scenario": "2010-type",
+   "png": "anim_2010_type.png",
+   "max_arrival_h": 27.2
+  }
+ ]
+}
