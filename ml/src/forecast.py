@@ -4,8 +4,9 @@ scenario library. Writes web/data/model/river_forecast.json for the control room
 
 Inputs, kept as close as possible to what the models were trained on:
   - past weather: NASA POWER (the training source) for every day it already has (it lags a few days);
-  - the last few days and the next 7 days: Open-Meteo forecast models, bias-corrected to NASA POWER using the days
-    both have (precipitation and snowfall by a ratio, temperatures by an offset);
+  - the last few days and the next 7 days: Open-Meteo forecast models, bias-corrected to NASA POWER with tables
+    learned from 2022-2026 (src/wx_qmap.py: rain and snow by quantile mapping, temperatures by an offset, per point
+    and month);
   - river flow up to today and GloFAS's own forecast: Open-Meteo Flood API.
 Real flows: for the 4 IRSA rim stations it also forecasts the REAL measured flow (models fine-tuned on IRSA reports by
 src/irsa_eval.py; their forecast rise or fall is applied to the latest IRSA figure in ml/data/irsa_daily.csv).
@@ -23,6 +24,7 @@ from config import CACHE, RUNS, ROOT, OUT_WEB, WEIGHTS, GAUGES, BASIN_POINTS, WX
 from dataset import GIDS, WX_FEATS
 from models import make
 from irsa import CSV as IRSA_CSV, GAUGE_OF
+from wx_qmap import correct, load_table
 
 UA = {"User-Agent": "khabardar-research/1.0 (flood early warning prototype)"}
 TAU = 2.0
@@ -44,7 +46,7 @@ def open_meteo():
     names = list(WX_POINTS)
     url = ("https://api.open-meteo.com/v1/forecast?latitude=" + ",".join(str(WX_POINTS[n][0]) for n in names) +
            "&longitude=" + ",".join(str(WX_POINTS[n][1]) for n in names) +
-           "&daily=precipitation_sum,snowfall_sum,temperature_2m_max,temperature_2m_min&past_days=92&forecast_days=7&timezone=Asia%2FKarachi")
+           "&daily=precipitation_sum,snowfall_sum,temperature_2m_max,temperature_2m_min&past_days=92&forecast_days=8&timezone=Asia%2FKarachi")   # 8 = today + the 7 days ahead
     js = get(url); js = js if isinstance(js, list) else [js]
     out = {}
     for n, r in zip(names, js):
@@ -69,15 +71,44 @@ def nasa_power(start, end):
     return out
 
 
-def blend(om, pw, idx):
-    """NASA POWER where it has data; otherwise Open-Meteo corrected towards POWER using the overlapping days."""
+def qmap(src, ref, x):
+    """Empirical quantile mapping: a value's rank among Open-Meteo's recent days -> the same rank among NASA POWER's
+    days (tied values, e.g. dry days, get the mean of their rank range, so dry days get POWER's usual drizzle).
+    Above Open-Meteo's recent range the excess is added unscaled: a dry season says nothing about storm sizes, so a
+    forecast storm is never multiplied (a ratio of 3 learned from autumn drizzle once tripled a forecast storm)."""
+    src, ref = np.sort(np.asarray(src, float)), np.sort(np.asarray(ref, float))
+    out = np.empty(len(x))
+    for i, v in enumerate(np.asarray(x, float)):
+        if v > src[-1]:
+            out[i] = ref[-1] + (v - src[-1])
+        else:
+            lo, hi = np.searchsorted(src, v, "left"), np.searchsorted(src, v, "right")
+            out[i] = ref[lo:max(hi, lo + 1)].mean()
+    return out
+
+
+def blend(om, pw, idx, name=None, table=None):
+    """NASA POWER where it has data; otherwise Open-Meteo corrected towards POWER. Normally with the tables learned
+    from 2022-2026 (src/wx_qmap.py: quantile mapping per point and month); if those are missing, with the overlapping
+    days of the last 3 months (rain and snow by quantile mapping, temperatures by an offset)."""
     om = om.reindex(idx).interpolate().ffill().bfill(); pw = pw.reindex(idx)
+    if table is not None and name in table:
+        fill = pw["p"].isna()
+        cor = correct(table, name, om.loc[fill, ["p", "snow", "tmax", "tmin"]])
+        out = pd.DataFrame(index=idx)
+        for v in ("p", "snow", "tmax", "tmin"):
+            out[v] = pw[v].where(~fill, cor[v].reindex(idx))
+        out["evap"] = pw["evap"]
+        return out
     both = pw["p"].notna() & om["p"].notna()
     out = pd.DataFrame(index=idx)
     for v in ("p", "snow"):
-        so, sp = om.loc[both, v].sum(), pw.loc[both, v].sum()
-        ratio = float(np.clip(sp / so, 0.3, 3.0)) if so > 5 else 1.0
-        out[v] = pw[v].where(pw[v].notna(), om[v] * ratio)
+        fill = pw[v].isna()
+        out[v] = pw[v]
+        if both.sum() > 20:
+            out.loc[fill, v] = qmap(om.loc[both, v].values, pw.loc[both, v].values, om.loc[fill, v].values)
+        else:
+            out.loc[fill, v] = om.loc[fill, v]
     for v in ("tmax", "tmin"):
         off = float((pw.loc[both, v] - om.loc[both, v]).mean()) if both.sum() > 10 else 0.0
         out[v] = pw[v].where(pw[v].notna(), om[v] + off)
@@ -95,7 +126,8 @@ def main():
     start = today - pd.Timedelta(days=LOOKBACK + 1)                      # one extra day for yesterday's forecast
     idx = pd.date_range(start, today + pd.Timedelta(days=HORIZON), freq="D")
     om = open_meteo(); pw = nasa_power(start, today)
-    wx = {n: blend(om[n], pw[n], idx) for n in WX_POINTS}
+    table = load_table()
+    wx = {n: blend(om[n], pw[n], idx, n, table) for n in WX_POINTS}
     last_power = max(pw[n]["p"].dropna().index.max() for n in pw)
     gids = list(GAUGES)
     js = get("https://flood-api.open-meteo.com/v1/flood?latitude=" + ",".join(str(GAUGES[g]["lat"]) for g in gids) +
@@ -120,7 +152,8 @@ def main():
     impacts_path = os.path.join(OUT_WEB, "swat", "impacts.json")
     impacts = json.load(open(impacts_path)) if os.path.exists(impacts_path) else None
     out = {"issued": today.strftime("%Y-%m-%d"), "lead_days": HORIZON,
-           "weather_inputs": f"NASA POWER up to {last_power:%Y-%m-%d}, then Open-Meteo forecast corrected to NASA POWER",
+           "weather_inputs": f"NASA POWER up to {last_power:%Y-%m-%d}, then Open-Meteo forecast corrected to NASA POWER" +
+                             (" (quantile mapping learned from 2022-2026)" if table else " (last 3 months)"),
            "note": "Trained on GloFAS v4 river flow (1997-2016) with NASA POWER weather; tested on 2021-2026. "
                    "'AI forecast' = average of LSTM and TCN with error correction. For the 4 IRSA rim stations, 'real' is "
                    "a forecast of the real measured flow: models fine-tuned on IRSA reports, anchored to the latest report.",

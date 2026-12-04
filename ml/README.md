@@ -59,6 +59,25 @@ Nowshera, Jhelum (Mangla inflow ↔ GloFAS at Kohala; Mangla also receives the P
   ahead) and this method was picked after seeing these scores, so treat them as indicative; the daily record will
   confirm or correct them. Full scores: `reports/irsa_metrics.json`; plot: `reports/irsa_vs_glofas.png`.
 
+**Live weather correction (December 2026 fix).** The live forecasts used to drift upward in winter (Kabul's 7-day
+forecast reached 321 m³/s against 199 from GloFAS). Two causes in the live weather input, neither in the models: (1) the
+request asked for 7 forecast days, but Open-Meteo counts today as day 1, so day +7 was a copy of day +6; (2) rain was
+bias-corrected by a ratio learned from the last 91 days, which after a dry autumn reached 3 and tripled a forecast
+storm. Now the request covers all 7 days, and rain, snow and temperatures are corrected with tables learned from
+**2022–2026** (Open-Meteo's archive of the same forecast models against NASA POWER, per point and month: quantile
+mapping for rain and snow, mean offsets for temperature). Hindcast December 2025 – November 2026 (same models and
+samples, only the weather changed; tables fitted on earlier years; `reports/weather_correction_check.json`):
+
+| Weather given to the models (7 days ahead) | NSE | Median bias | Forecast ≥ 1.5× actual | Worst overshoot |
+|---|---|---|---|---|
+| NASA POWER (as in training) | 0.965 | +0.5% | 1.3% | 4.5× |
+| Open-Meteo, uncorrected | 0.665 | +15.1% | 18.4% | 5.2× |
+| Open-Meteo, old 91-day ratio | 0.964 | −0.8% | 2.1% | 3.3× |
+| **Open-Meteo, 2022–2026 quantile mapping (now used)** | **0.963** | −3.5% | **1.7%** | **2.5×** |
+
+On 4 December 2026 the 7-day forecasts went from 605 → 409 m³/s (Indus; GloFAS 450), 321 → 183 (Kabul; 199),
+295 → 250 (Jhelum; 252) and 464 → 203 (Chenab; 196).
+
 **Swat 2D flood scenarios** (60 m cells, Khwazakhela to Chakdara):
 
 | Flood | Peak (m³/s) | Flooded (km²) | Buildings | People (est.) | Roads (km) | Bridges | Villages / towns |
@@ -99,6 +118,9 @@ ml/.venv/Scripts/python -I ml/src/exposure.py        # impacts + map overlays
 ml/.venv/Scripts/python -I ml/src/unet.py download   # Sen1Floods11 (about 1 GB)
 ml/.venv/Scripts/python -I ml/src/unet.py train
 ml/.venv/Scripts/python -I ml/src/unet.py infer      # Pakistan water maps from Sentinel-1
+ml/.venv/Scripts/python -I ml/src/wx_qmap.py download   # Open-Meteo archived forecasts 2022-2026 at the 23 points (paced)
+ml/.venv/Scripts/python -I ml/src/wx_qmap.py fit        # live weather correction tables -> ml/models/wx_qmap.json
+ml/.venv/Scripts/python -I ml/src/wx_qmap.py check      # hindcast of the correction (reports/weather_correction_check.json)
 ml/.venv/Scripts/python -m pip install pypdfium2     # reads IRSA's PDF reports
 ml/.venv/Scripts/python -I ml/src/irsa.py download   # 268 IRSA reports (Internet Archive copies + IRSA site), paced
 ml/.venv/Scripts/python -I ml/src/irsa.py parse      # -> ml/data/irsa_daily.csv (real flows, m³/s)
@@ -120,6 +142,7 @@ into `ml/data/irsa_daily.csv` (so the real record grows by one day a day) and co
 | Daily river flow 1996–2026 at 6 gauges | GloFAS v4 (Copernicus EMS) via the Open-Meteo Flood API | LSTM/TCN target (see limits) |
 | Real measured daily flow at 4 rim stations, 268 days 2020–2026 + every new day | IRSA Daily Water Situation reports (pakirsa.gov.pk; older days from Internet Archive copies) | Testing, fine-tuning, real-flow forecast |
 | Live weather (last 90 days + next 7) and live river flow | Open-Meteo forecast and flood APIs | Daily forecast |
+| Archived forecasts of the same weather models, 2022–2026, at the 23 points | Open-Meteo Historical Forecast API | Live weather correction tables |
 | Terrain | Copernicus DEM GLO-30 (AWS open data) | 2D flood model |
 | Land cover / roughness / farmland | ESA WorldCover 2021, 10 m (AWS open data) | 2D model roughness, farmland exposure |
 | Rivers, roads, bridges, villages | OpenStreetMap (Overpass API) | Channel, exposure |
@@ -136,9 +159,13 @@ into `ml/data/irsa_daily.csv` (so the real record grows by one day a day) and co
   archived days a year) and the Swat has no IRSA station. A full, continuous record (WAPDA request or GRDC account)
   would allow retraining from scratch; the daily IRSA archive builds one from now on. GloFAS also underestimates
   small steep rivers like the Swat.
-- **Training weather (NASA MERRA-2) differs from the live forecast weather (Open-Meteo models).** The forecast blends
-  the two and corrects the bias, but at low winter flows the live forecasts still drift upward (in December 2026 mostly
-  Kabul and Chenab); the real-flow forecast inherits this. The test scores (which use NASA weather) do not show it.
+- **Training weather (NASA MERRA-2) differs from the live forecast weather (Open-Meteo models).** The live forecast
+  corrects Open-Meteo towards NASA with tables learned from 2022–2026 (`src/wx_qmap.py`; see "Live weather
+  correction" above). The correction is tested on archived short-range forecasts, so it fixes the bias between the
+  two weather sources but not the error of a 7-day weather forecast itself.
+- **Mangla's IRSA inflow is noisy** (computed from the reservoir balance; winter day-to-day swings of about 10%, against
+  3–4% at the other stations), so the real-flow forecast for the Jhelum can jump on day 1 when the latest report is an
+  outlier.
 - **The 2D model is not HEC-RAS.** It solves the same kind of shallow-water equations (local inertial, as in
   LISFLOOD-FP) on 60 m cells. HEC-RAS 2D needs a Windows install whose licence the user must accept; its depth,
   arrival and duration rasters can replace these files without changing the app.

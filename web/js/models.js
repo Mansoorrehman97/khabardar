@@ -158,7 +158,7 @@
       RM.map(([k, lab]) => `<tr><td>${esc(lab)}</td>${cols.map(([c]) => { const v = rc.forecast_summary[c][k] || {};
         return `<td class="${v.mean_typical_error_pct === best[c] ? "best" : ""}">${v.mean_typical_error_pct ?? "–"}% · ${v.mean_NSE ?? "–"}</td>`; }).join("")}</tr>`).join("") +
       `<tr><td class="muted small">Test days (4 stations)</td>${cols.map(([c]) => `<td class="muted small">${rc.forecast_summary[c][RM[0][0]].days}</td>`).join("")}</tr>`;
-    $("realNote").innerHTML = `GloFAS reads lower than the real flow at all four stations. *Converted with a simple fit learned on reports up to 2023, scored on 2025–2026. Typical error = median of |forecast − real| ÷ real (lowest in green); NSE: 1 = perfect. Forecasts are scored on the same test days for every method, days on which today's real flow was also known. The archive is patchy (about 40 days a year, fewer in the flood season), so these scores are indicative and will firm up as the daily record grows. In the live forecast, the models can still drift upward at low winter flows (weather-input mismatch; see Honest limits).`;
+    $("realNote").innerHTML = `GloFAS reads lower than the real flow at all four stations. *Converted with a simple fit learned on reports up to 2023, scored on 2025–2026. Typical error = median of |forecast − real| ÷ real (lowest in green); NSE: 1 = perfect. Forecasts are scored on the same test days for every method, days on which today's real flow was also known. The archive is patchy (about 40 days a year, fewer in the flood season), so these scores are indicative and will firm up as the daily record grows.`;
     $("sec-real").hidden = false;
   }
 

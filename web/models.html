@@ -177,7 +177,8 @@
     <h2>Honest limits</h2>
     <ul>
       <li><b>The main river models learned GloFAS, which reads 23–45% below the real flow</b> at the four IRSA stations. For those four, a TCN fine-tuned on 268 real IRSA reports forecasts the real flow (section 1b). The real record is still patchy (about 40 days a year from archived copies; the Swat has no IRSA station), and the method used in the app was chosen after seeing the 2025–2026 scores, so it needs confirming on new days as the daily record grows.</li>
-      <li><b>Training weather (NASA MERRA-2) differs from live forecast weather (Open-Meteo).</b> The forecast blends the two and corrects the bias, but at low winter flows the forecasts still drift upward (in December 2026 mostly Kabul and Chenab, and the real-flow forecast inherits this).</li>
+      <li><b>Training weather (NASA MERRA-2) differs from live forecast weather (Open-Meteo).</b> The live forecast corrects Open-Meteo towards NASA with tables learned from 2022–2026 (fixed in December 2026: the old 91-day correction once tripled a forecast storm and made winter forecasts drift upward). This fixes the bias between the two weather sources, not the error of the weather forecast itself.</li>
+      <li><b>Mangla's IRSA inflow is noisy</b> (worked out from the reservoir balance), so the Jhelum real-flow forecast can jump on day 1 when the latest report is an outlier.</li>
       <li><b>The flood model is not HEC-RAS,</b> and the 30 m terrain includes buildings and trees, so towns flood a little less than they should. Depths are for planning, not exact.</li>
       <li><b>Scenario flood sizes are scaled from a downstream gauge</b> (Munda Headworks) and are approximate.</li>
       <li><b>The U-Net was trained on floods worldwide,</b> not Pakistan; its maps include rivers and lakes.</li>

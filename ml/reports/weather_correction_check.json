@@ -1,0 +1,121 @@
+{
+ "issue_dates": "2025-12-01 to 2026-11-17, every 3 days",
+ "samples": 708,
+ "methods": {
+  "NASA weather (as in training)": {
+   "lead1": {
+    "mean_NSE": 0.983,
+    "median_bias_pct": 0.0,
+    "winter_median_bias_pct": 0.7,
+    "false_big_rise_pct": 1.69,
+    "worst_overshoot_x": 3.48
+   },
+   "lead3": {
+    "mean_NSE": 0.976,
+    "median_bias_pct": 0.2,
+    "winter_median_bias_pct": -1.3,
+    "false_big_rise_pct": 0.85,
+    "worst_overshoot_x": 2.38
+   },
+   "lead7": {
+    "mean_NSE": 0.965,
+    "median_bias_pct": 0.5,
+    "winter_median_bias_pct": -0.4,
+    "false_big_rise_pct": 1.27,
+    "worst_overshoot_x": 4.54
+   }
+  },
+  "Open-Meteo, no correction": {
+   "lead1": {
+    "mean_NSE": 0.904,
+    "median_bias_pct": 5.9,
+    "winter_median_bias_pct": 3.1,
+    "false_big_rise_pct": 5.08,
+    "worst_overshoot_x": 5.14
+   },
+   "lead3": {
+    "mean_NSE": 0.826,
+    "median_bias_pct": 7.5,
+    "winter_median_bias_pct": 2.1,
+    "false_big_rise_pct": 7.2,
+    "worst_overshoot_x": 5.81
+   },
+   "lead7": {
+    "mean_NSE": 0.665,
+    "median_bias_pct": 15.1,
+    "winter_median_bias_pct": 8.9,
+    "false_big_rise_pct": 18.36,
+    "worst_overshoot_x": 5.15
+   }
+  },
+  "Open-Meteo, 91-day ratio (old)": {
+   "lead1": {
+    "mean_NSE": 0.982,
+    "median_bias_pct": -0.7,
+    "winter_median_bias_pct": -0.7,
+    "false_big_rise_pct": 2.12,
+    "worst_overshoot_x": 3.53
+   },
+   "lead3": {
+    "mean_NSE": 0.975,
+    "median_bias_pct": -0.9,
+    "winter_median_bias_pct": -2.1,
+    "false_big_rise_pct": 1.55,
+    "worst_overshoot_x": 2.33
+   },
+   "lead7": {
+    "mean_NSE": 0.964,
+    "median_bias_pct": -0.8,
+    "winter_median_bias_pct": -1.5,
+    "false_big_rise_pct": 2.12,
+    "worst_overshoot_x": 3.34
+   }
+  },
+  "Open-Meteo, 91-day quantile map": {
+   "lead1": {
+    "mean_NSE": 0.978,
+    "median_bias_pct": 1.0,
+    "winter_median_bias_pct": 1.9,
+    "false_big_rise_pct": 2.4,
+    "worst_overshoot_x": 3.42
+   },
+   "lead3": {
+    "mean_NSE": 0.97,
+    "median_bias_pct": 1.4,
+    "winter_median_bias_pct": 2.7,
+    "false_big_rise_pct": 2.68,
+    "worst_overshoot_x": 2.76
+   },
+   "lead7": {
+    "mean_NSE": 0.955,
+    "median_bias_pct": 2.2,
+    "winter_median_bias_pct": 6.5,
+    "false_big_rise_pct": 5.37,
+    "worst_overshoot_x": 3.87
+   }
+  },
+  "Open-Meteo, 5-year quantile map (new)": {
+   "lead1": {
+    "mean_NSE": 0.981,
+    "median_bias_pct": -2.8,
+    "winter_median_bias_pct": -1.9,
+    "false_big_rise_pct": 1.69,
+    "worst_overshoot_x": 2.74
+   },
+   "lead3": {
+    "mean_NSE": 0.978,
+    "median_bias_pct": -3.0,
+    "winter_median_bias_pct": -2.9,
+    "false_big_rise_pct": 0.99,
+    "worst_overshoot_x": 2.12
+   },
+   "lead7": {
+    "mean_NSE": 0.963,
+    "median_bias_pct": -3.5,
+    "winter_median_bias_pct": -2.8,
+    "false_big_rise_pct": 1.69,
+    "worst_overshoot_x": 2.49
+   }
+  }
+ }
+}

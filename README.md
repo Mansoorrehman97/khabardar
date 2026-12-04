@@ -317,6 +317,8 @@ The `ml/` folder adds AI and physics models on top of the same app (details, dat
 - **Real river flows (IRSA)**: 268 of IRSA's daily reports of measured flow (2020–2026) were collected, and every new
   one is saved daily. They show GloFAS reads 23–45% low at the four rim stations; a TCN fine-tuned on them roughly
   halves the forecast error against the real flow, and the AI Models page shows its forecast of the real flow.
+  The live weather input is corrected towards the models' training weather with tables learned from 2022–2026
+  (this fixed an upward drift of the winter forecasts).
 - A **2D flood model** of the Swat valley (an open stand-in for HEC-RAS 2D) gives flood depth, extent, arrival time and
   duration for six flood sizes, from a 2-year flood to a 2010-type flood.
 - **Exposure**: villages, buildings, roads, bridges, farmland and people inside each flood.
