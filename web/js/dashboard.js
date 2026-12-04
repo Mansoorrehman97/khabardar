@@ -96,7 +96,7 @@ $("newRoomBtn").addEventListener("click", (e) => confirmClick(e.currentTarget, (
 // ---------------------------------------------------------------- map + layers
 const map = L.map("map", { zoomControl: true, preferCanvas: false }).setView([30.2, 69.5], 5);
 const osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "© OpenStreetMap contributors" }).addTo(map);
-["danger", "flows", "alert", "villages", "safe", "teams", "events", "responders", "rescue"].forEach((k) => (S.layers[k] = L.layerGroup()));
+["danger", "flows", "alert", "villages", "safe", "teams", "events", "responders", "rescue", "ai_depth", "ai_arrival", "ai_unet"].forEach((k) => (S.layers[k] = L.layerGroup()));
 const NASA_LAYERS = ["flood", "rain", "soil", "hazard", "truecolor", "radar", "radarimg", "pop", "snow", "landslide"];
 map.createPane("dangerPane").style.zIndex = 380;
 
@@ -846,7 +846,7 @@ function recompute() {
   if (S.fx) {   // before-the-flood replay: forecast of that hour only
     S.live = liveView({ wx: fxWx(), nasa: null, radar: null, scenario: {}, replay: false });
     for (const d of Object.values(S.live.villages)) d.replay = true;
-  } else S.live = liveView({ wx: S.wx, nasa: S.nasa, radar: S.replay ? null : S.radar, scenario: S.scenario, replay: S.replay });
+  } else S.live = liveView({ wx: S.wx, nasa: S.nasa, radar: S.replay ? null : S.radar, scenario: S.scenario, replay: S.replay, ai: !S.replay });
   renderBadges(); renderRiskTable(); drawVillages(); drawDanger(); drawFlows(); renderImpact(); renderPreview();
   autoCheck();
 }

@@ -306,15 +306,32 @@ Live data (Open-Meteo, NASA) is fetched by each browser in both editions, so the
   Do not enter real personal details on the live link.
 - **GPS sharing needs HTTPS** (the online edition). On the local network, people pick their place instead.
 
+## AI flood prediction and impact models (new)
+
+The `ml/` folder adds AI and physics models on top of the same app (details, data and limits in
+[ml/README.md](ml/README.md)):
+
+- **LSTM** and **TCN** forecast daily river flow 1–7 days ahead at 6 gauges (Indus at Besham, Kabul at Nowshera,
+  Jhelum at Kohala, Chenab at Marala, Swat at Chakdara and near Mingora). The control room shows both, their average
+  and GloFAS, and the average becomes an 8th risk signal, **AI river forecast**, for the places each gauge covers.
+- A **2D flood model** of the Swat valley (an open stand-in for HEC-RAS 2D) gives flood depth, extent, arrival time and
+  duration for six flood sizes, from a 2-year flood to a 2010-type flood.
+- **Exposure**: villages, buildings, roads, bridges, farmland and people inside each flood.
+- **U-Net** maps water from Sentinel-1 radar images, which see through clouds.
+- **YOLO26-Seg** is a ready module for buildings, bridges and roads in drone or high-resolution images.
+
+The models run offline and write files to `web/data/model/`. If those files are missing, the app works as before.
+
 ## Use of AI assistants
 
 **Claude (Anthropic)** was used as an AI assistant for background research, for brainstorming and comparing
 project ideas, for writing the app code, and for drafting this README and the pitch materials. The team reviewed,
 tested and chose what to keep.
 
-**In the app**, no AI model runs. The risk score is the fixed rule above, the warnings are fixed templates, the
-dummy phones follow simple random rules, and the voice is the phone's built-in text-to-speech (or recordings, if
-added to `web/audio/`). No AI-generated images are used.
+**In the app**, the hackathon version ran no AI model: the risk score is the fixed rule above, the warnings are fixed
+templates, the dummy phones follow simple random rules, and the voice is the phone's built-in text-to-speech (or
+recordings, if added to `web/audio/`). The `ml/` models above add AI river forecasts (LSTM, TCN) and a U-Net water
+map; their outputs are labelled as AI in the control room. No AI-generated images are used.
 
 ## Disclosure: APIs, libraries and services
 

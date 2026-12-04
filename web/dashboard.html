@@ -58,6 +58,10 @@
         <label><input type="checkbox" data-layer="danger" checked> Danger zones around places</label>
         <label><input type="checkbox" data-layer="safe" checked> Safe points (suggested)</label>
         <label><input type="checkbox" data-layer="teams" checked> Rescue teams</label>
+        <div class="lg">Khabardar AI</div>
+        <label><input type="checkbox" data-layer="ai_depth"> Predicted flood depth <span class="muted">(Swat pilot, 2D model)</span></label>
+        <label><input type="checkbox" data-layer="ai_arrival"> Predicted arrival time <span class="muted">(Swat pilot)</span></label>
+        <label><input type="checkbox" data-layer="ai_unet"> U-Net flood map <span class="muted">(Sentinel-1 radar)</span></label>
       </div>
     </div>
     <div class="replay-banner" id="replayBanner" hidden></div>
@@ -173,7 +177,19 @@
           <tbody id="riskBody"></tbody>
         </table>
       </div>
-      <div class="muted small">Risk = the highest score of each place's flood types: rain (forecast + NASA rain, raised when NASA says the ground is wet), river rise (GloFAS), hill torrents (rain upstream), glacier melt (heatwave), coastal storm (wind), flood water coming from upstream, and satellite flood water (NASA). Click a place on the map for details or a TEST heavy-rain scenario.</div>
+      <div class="muted small">Risk = the highest score of each place's flood types: rain (forecast + NASA rain, raised when NASA says the ground is wet), river rise (GloFAS), hill torrents (rain upstream), glacier melt (heatwave), coastal storm (wind), flood water coming from upstream, satellite flood water (NASA), and the AI river forecast (LSTM + TCN) where a gauge covers the place. Click a place on the map for details or a TEST heavy-rain scenario.</div>
+    </div>
+
+    <div class="panel" id="aiPanel">
+      <div class="panel-h">4 · AI river forecast &amp; flood impact <span class="muted small" id="aiIssued"></span></div>
+      <div class="chips ai-gauges" id="aiGauges"></div>
+      <div class="ai-chart" id="aiChart"></div>
+      <div class="small" id="aiGaugeInfo"></div>
+      <div class="ai-sub">Swat valley pilot: predicted flooding
+        <select id="aiScenario" class="small-select"></select></div>
+      <div class="impact" id="aiImpact"></div>
+      <div class="risk-wrap ai-villages"><table class="risk" id="aiVillages"></table></div>
+      <div class="muted small" id="aiUnet"></div>
     </div>
   </aside>
 </main>
@@ -207,5 +223,6 @@
 <script src="js/dummies.js"></script>
 <script src="js/rescue.js"></script>
 <script src="js/dashboard.js"></script>
+<script src="js/ai.js"></script>
 </body>
 </html>

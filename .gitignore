@@ -3,3 +3,11 @@ __pycache__/
 .DS_Store
 Thumbs.db
 .env
+
+# AI models (ml/)
+ml/.venv/
+ml/data/raw/
+ml/data/cache/
+ml/runs/
+*.pt
+!ml/models/*.pt
