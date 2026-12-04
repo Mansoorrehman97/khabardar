@@ -1,0 +1,1518 @@
+{
+ "source": "IRSA Daily Water Situation reports (Wayback Machine copies + IRSA website)",
+ "days": {
+  "tarbela_inflow": 268,
+  "kabul_nowshera": 268,
+  "mangla_inflow": 268,
+  "marala": 268
+ },
+ "first": "2020-09-15",
+ "last": "2026-12-04",
+ "split": {
+  "fit": "up to 2023",
+  "early_stopping": "2024",
+  "test": "2025-2026"
+ },
+ "same_day": {
+  "tarbela_inflow": {
+   "gauge": "indus_besham",
+   "all_days": {
+    "n": 260,
+    "NSE": 0.787,
+    "typical_error_pct": 25.0,
+    "bias_pct": -22.6
+   },
+   "corr_log_by_lag": {
+    "-1": 0.923,
+    "0": 0.929,
+    "1": 0.934
+   },
+   "test_days_glofas": {
+    "n": 109,
+    "NSE": 0.762,
+    "typical_error_pct": 24.1,
+    "bias_pct": -32.2
+   },
+   "test_days_glofas_mapped": {
+    "n": 109,
+    "NSE": 0.85,
+    "typical_error_pct": 17.2,
+    "bias_pct": -13.3
+   },
+   "map_logR_eq_a_plus_b_logG": [
+    0.8285,
+    0.9247
+   ],
+   "mean_real_m3s": 2279.5,
+   "mean_glofas_m3s": 1765.2
+  },
+  "kabul_nowshera": {
+   "gauge": "kabul_nowshera",
+   "all_days": {
+    "n": 260,
+    "NSE": 0.567,
+    "typical_error_pct": 43.3,
+    "bias_pct": -35.4
+   },
+   "corr_log_by_lag": {
+    "-1": 0.793,
+    "0": 0.803,
+    "1": 0.808
+   },
+   "test_days_glofas": {
+    "n": 109,
+    "NSE": 0.409,
+    "typical_error_pct": 49.3,
+    "bias_pct": -35.6
+   },
+   "test_days_glofas_mapped": {
+    "n": 109,
+    "NSE": 0.625,
+    "typical_error_pct": 35.3,
+    "bias_pct": -15.1
+   },
+   "map_logR_eq_a_plus_b_logG": [
+    1.7004,
+    0.7736
+   ],
+   "mean_real_m3s": 736.5,
+   "mean_glofas_m3s": 475.5
+  },
+  "mangla_inflow": {
+   "gauge": "jhelum_kohala",
+   "all_days": {
+    "n": 260,
+    "NSE": 0.178,
+    "typical_error_pct": 48.8,
+    "bias_pct": -38.3
+   },
+   "corr_log_by_lag": {
+    "-1": 0.726,
+    "0": 0.737,
+    "1": 0.742
+   },
+   "test_days_glofas": {
+    "n": 109,
+    "NSE": 0.048,
+    "typical_error_pct": 59.5,
+    "bias_pct": -38.2
+   },
+   "test_days_glofas_mapped": {
+    "n": 109,
+    "NSE": 0.192,
+    "typical_error_pct": 55.2,
+    "bias_pct": -17.0
+   },
+   "map_logR_eq_a_plus_b_logG": [
+    -0.8044,
+    1.1808
+   ],
+   "mean_real_m3s": 693.8,
+   "mean_glofas_m3s": 428.1
+  },
+  "marala": {
+   "gauge": "chenab_marala",
+   "all_days": {
+    "n": 260,
+    "NSE": 0.424,
+    "typical_error_pct": 39.6,
+    "bias_pct": -44.7
+   },
+   "corr_log_by_lag": {
+    "-1": 0.756,
+    "0": 0.763,
+    "1": 0.768
+   },
+   "test_days_glofas": {
+    "n": 109,
+    "NSE": 0.224,
+    "typical_error_pct": 45.9,
+    "bias_pct": -45.0
+   },
+   "test_days_glofas_mapped": {
+    "n": 109,
+    "NSE": 0.472,
+    "typical_error_pct": 57.1,
+    "bias_pct": -12.6
+   },
+   "map_logR_eq_a_plus_b_logG": [
+    1.0606,
+    0.902
+   ],
+   "mean_real_m3s": 813.6,
+   "mean_glofas_m3s": 449.6
+  }
+ },
+ "forecast_test_2025_2026": {
+  "tarbela_inflow": {
+   "lead1": {
+    "AI forecast (trained on GloFAS)": {
+     "n": 91,
+     "NSE": 0.689,
+     "typical_error_pct": 27.3,
+     "bias_pct": -34.9
+    },
+    "AI forecast + GloFAS-to-real conversion": {
+     "n": 91,
+     "NSE": 0.784,
+     "typical_error_pct": 21.5,
+     "bias_pct": -15.6
+    },
+    "Fine-tuned on real flows": {
+     "n": 91,
+     "NSE": 0.901,
+     "typical_error_pct": 21.9,
+     "bias_pct": -5.0
+    },
+    "Fine-tuned + today's real flow": {
+     "n": 91,
+     "NSE": 0.971,
+     "typical_error_pct": 10.9,
+     "bias_pct": -3.1
+    },
+    "AI change applied to today's real flow": {
+     "n": 91,
+     "NSE": 0.989,
+     "typical_error_pct": 5.9,
+     "bias_pct": -2.5
+    },
+    "Fine-tuned change applied to today's real flow": {
+     "n": 91,
+     "NSE": 0.986,
+     "typical_error_pct": 6.1,
+     "bias_pct": -1.0
+    },
+    "No change (today's real flow)": {
+     "n": 91,
+     "NSE": 0.991,
+     "typical_error_pct": 5.5,
+     "bias_pct": -1.7
+    }
+   },
+   "lead1_flood_season": {
+    "AI forecast (trained on GloFAS)": {
+     "n": 15,
+     "NSE": 0.849,
+     "typical_error_pct": 13.9,
+     "bias_pct": -16.1
+    },
+    "AI forecast + GloFAS-to-real conversion": {
+     "n": 15,
+     "NSE": 0.944,
+     "typical_error_pct": 10.2,
+     "bias_pct": 1.6
+    },
+    "Fine-tuned on real flows": {
+     "n": 15,
+     "NSE": 0.907,
+     "typical_error_pct": 12.6,
+     "bias_pct": 10.3
+    },
+    "Fine-tuned + today's real flow": {
+     "n": 15,
+     "NSE": 0.977,
+     "typical_error_pct": 8.7,
+     "bias_pct": 3.4
+    },
+    "AI change applied to today's real flow": {
+     "n": 15,
+     "NSE": 0.991,
+     "typical_error_pct": 5.0,
+     "bias_pct": 0.0
+    },
+    "Fine-tuned change applied to today's real flow": {
+     "n": 15,
+     "NSE": 0.975,
+     "typical_error_pct": 6.9,
+     "bias_pct": -1.1
+    },
+    "No change (today's real flow)": {
+     "n": 15,
+     "NSE": 0.98,
+     "typical_error_pct": 7.6,
+     "bias_pct": -0.1
+    }
+   },
+   "lead3": {
+    "AI forecast (trained on GloFAS)": {
+     "n": 62,
+     "NSE": 0.543,
+     "typical_error_pct": 24.5,
+     "bias_pct": -37.3
+    },
+    "AI forecast + GloFAS-to-real conversion": {
+     "n": 62,
+     "NSE": 0.652,
+     "typical_error_pct": 21.8,
+     "bias_pct": -17.8
+    },
+    "Fine-tuned on real flows": {
+     "n": 62,
+     "NSE": 0.854,
+     "typical_error_pct": 20.7,
+     "bias_pct": -6.2
+    },
+    "Fine-tuned + today's real flow": {
+     "n": 62,
+     "NSE": 0.896,
+     "typical_error_pct": 16.2,
+     "bias_pct": -5.7
+    },
+    "AI change applied to today's real flow": {
+     "n": 62,
+     "NSE": 0.965,
+     "typical_error_pct": 9.8,
+     "bias_pct": -2.4
+    },
+    "Fine-tuned change applied to today's real flow": {
+     "n": 62,
+     "NSE": 0.967,
+     "typical_error_pct": 10.7,
+     "bias_pct": -2.9
+    },
+    "No change (today's real flow)": {
+     "n": 62,
+     "NSE": 0.928,
+     "typical_error_pct": 9.1,
+     "bias_pct": -6.0
+    }
+   },
+   "lead3_flood_season": {
+    "AI forecast (trained on GloFAS)": {
+     "n": 9,
+     "NSE": 0.871,
+     "typical_error_pct": 7.9,
+     "bias_pct": -10.8
+    },
+    "AI forecast + GloFAS-to-real conversion": {
+     "n": 9,
+     "NSE": 0.869,
+     "typical_error_pct": 13.7,
+     "bias_pct": 9.1
+    },
+    "Fine-tuned on real flows": {
+     "n": 9,
+     "NSE": 0.828,
+     "typical_error_pct": 24.3,
+     "bias_pct": 16.7
+    },
+    "Fine-tuned + today's real flow": {
+     "n": 9,
+     "NSE": 0.883,
+     "typical_error_pct": 16.2,
+     "bias_pct": 13.3
+    },
+    "AI change applied to today's real flow": {
+     "n": 9,
+     "NSE": 0.936,
+     "typical_error_pct": 12.5,
+     "bias_pct": 5.0
+    },
+    "Fine-tuned change applied to today's real flow": {
+     "n": 9,
+     "NSE": 0.934,
+     "typical_error_pct": 17.4,
+     "bias_pct": -0.8
+    },
+    "No change (today's real flow)": {
+     "n": 9,
+     "NSE": 0.836,
+     "typical_error_pct": 15.9,
+     "bias_pct": -0.0
+    }
+   },
+   "lead7": {
+    "AI forecast (trained on GloFAS)": {
+     "n": 17,
+     "NSE": 0.309,
+     "typical_error_pct": 32.2,
+     "bias_pct": -48.7
+    },
+    "AI forecast + GloFAS-to-real conversion": {
+     "n": 17,
+     "NSE": 0.535,
+     "typical_error_pct": 15.0,
+     "bias_pct": -32.5
+    },
+    "Fine-tuned on real flows": {
+     "n": 17,
+     "NSE": 0.811,
+     "typical_error_pct": 20.2,
+     "bias_pct": -20.0
+    },
+    "Fine-tuned + today's real flow": {
+     "n": 17,
+     "NSE": 0.815,
+     "typical_error_pct": 20.2,
+     "bias_pct": -19.7
+    },
+    "AI change applied to today's real flow": {
+     "n": 17,
+     "NSE": 0.86,
+     "typical_error_pct": 18.3,
+     "bias_pct": -5.1
+    },
+    "Fine-tuned change applied to today's real flow": {
+     "n": 17,
+     "NSE": 0.868,
+     "typical_error_pct": 19.1,
+     "bias_pct": -10.1
+    },
+    "No change (today's real flow)": {
+     "n": 17,
+     "NSE": 0.77,
+     "typical_error_pct": 13.9,
+     "bias_pct": -10.6
+    }
+   },
+   "lead7_flood_season": {
+    "AI forecast (trained on GloFAS)": {
+     "n": 3,
+     "NSE": 0.231,
+     "typical_error_pct": 24.9,
+     "bias_pct": -26.9
+    },
+    "AI forecast + GloFAS-to-real conversion": {
+     "n": 3,
+     "NSE": 0.895,
+     "typical_error_pct": 9.2,
+     "bias_pct": -9.3
+    },
+    "Fine-tuned on real flows": {
+     "n": 3,
+     "NSE": 0.935,
+     "typical_error_pct": 8.2,
+     "bias_pct": -8.0
+    },
+    "Fine-tuned + today's real flow": {
+     "n": 3,
+     "NSE": 0.935,
+     "typical_error_pct": 8.3,
+     "bias_pct": -8.0
+    },
+    "AI change applied to today's real flow": {
+     "n": 3,
+     "NSE": 0.934,
+     "typical_error_pct": 1.9,
+     "bias_pct": -5.5
+    },
+    "Fine-tuned change applied to today's real flow": {
+     "n": 3,
+     "NSE": 0.818,
+     "typical_error_pct": 12.9,
+     "bias_pct": -9.7
+    },
+    "No change (today's real flow)": {
+     "n": 3,
+     "NSE": 0.277,
+     "typical_error_pct": 22.1,
+     "bias_pct": -4.2
+    }
+   }
+  },
+  "kabul_nowshera": {
+   "lead1": {
+    "AI forecast (trained on GloFAS)": {
+     "n": 91,
+     "NSE": 0.33,
+     "typical_error_pct": 51.9,
+     "bias_pct": -39.1
+    },
+    "AI forecast + GloFAS-to-real conversion": {
+     "n": 91,
+     "NSE": 0.571,
+     "typical_error_pct": 35.9,
+     "bias_pct": -18.4
+    },
+    "Fine-tuned on real flows": {
+     "n": 91,
+     "NSE": 0.714,
+     "typical_error_pct": 30.4,
+     "bias_pct": -3.4
+    },
+    "Fine-tuned + today's real flow": {
+     "n": 91,
+     "NSE": 0.811,
+     "typical_error_pct": 13.2,
+     "bias_pct": -2.6
+    },
+    "AI change applied to today's real flow": {
+     "n": 91,
+     "NSE": 0.779,
+     "typical_error_pct": 5.8,
+     "bias_pct": -1.8
+    },
+    "Fine-tuned change applied to today's real flow": {
+     "n": 91,
+     "NSE": 0.774,
+     "typical_error_pct": 7.4,
+     "bias_pct": -1.8
+    },
+    "No change (today's real flow)": {
+     "n": 91,
+     "NSE": 0.786,
+     "typical_error_pct": 5.3,
+     "bias_pct": -3.0
+    }
+   },
+   "lead1_flood_season": {
+    "AI forecast (trained on GloFAS)": {
+     "n": 15,
+     "NSE": 0.614,
+     "typical_error_pct": 19.8,
+     "bias_pct": -15.4
+    },
+    "AI forecast + GloFAS-to-real conversion": {
+     "n": 15,
+     "NSE": 0.829,
+     "typical_error_pct": 7.4,
+     "bias_pct": 0.2
+    },
+    "Fine-tuned on real flows": {
+     "n": 15,
+     "NSE": -0.349,
+     "typical_error_pct": 40.0,
+     "bias_pct": 37.2
+    },
+    "Fine-tuned + today's real flow": {
+     "n": 15,
+     "NSE": 0.686,
+     "typical_error_pct": 18.3,
+     "bias_pct": 15.7
+    },
+    "AI change applied to today's real flow": {
+     "n": 15,
+     "NSE": 0.95,
+     "typical_error_pct": 5.1,
+     "bias_pct": 3.5
+    },
+    "Fine-tuned change applied to today's real flow": {
+     "n": 15,
+     "NSE": 0.906,
+     "typical_error_pct": 3.9,
+     "bias_pct": 2.3
+    },
+    "No change (today's real flow)": {
+     "n": 15,
+     "NSE": 0.959,
+     "typical_error_pct": 5.0,
+     "bias_pct": 2.9
+    }
+   },
+   "lead3": {
+    "AI forecast (trained on GloFAS)": {
+     "n": 62,
+     "NSE": 0.212,
+     "typical_error_pct": 52.5,
+     "bias_pct": -44.1
+    },
+    "AI forecast + GloFAS-to-real conversion": {
+     "n": 62,
+     "NSE": 0.488,
+     "typical_error_pct": 38.2,
+     "bias_pct": -23.6
+    },
+    "Fine-tuned on real flows": {
+     "n": 62,
+     "NSE": 0.672,
+     "typical_error_pct": 32.3,
+     "bias_pct": -9.3
+    },
+    "Fine-tuned + today's real flow": {
+     "n": 62,
+     "NSE": 0.753,
+     "typical_error_pct": 26.7,
+     "bias_pct": -8.7
+    },
+    "AI change applied to today's real flow": {
+     "n": 62,
+     "NSE": 0.832,
+     "typical_error_pct": 9.4,
+     "bias_pct": -2.9
+    },
+    "Fine-tuned change applied to today's real flow": {
+     "n": 62,
+     "NSE": 0.841,
+     "typical_error_pct": 11.0,
+     "bias_pct": -5.1
+    },
+    "No change (today's real flow)": {
+     "n": 62,
+     "NSE": 0.809,
+     "typical_error_pct": 9.3,
+     "bias_pct": -7.0
+    }
+   },
+   "lead3_flood_season": {
+    "AI forecast (trained on GloFAS)": {
+     "n": 9,
+     "NSE": 0.517,
+     "typical_error_pct": 24.3,
+     "bias_pct": -12.5
+    },
+    "AI forecast + GloFAS-to-real conversion": {
+     "n": 9,
+     "NSE": 0.724,
+     "typical_error_pct": 5.9,
+     "bias_pct": 6.0
+    },
+    "Fine-tuned on real flows": {
+     "n": 9,
+     "NSE": -2.097,
+     "typical_error_pct": 42.5,
+     "bias_pct": 46.7
+    },
+    "Fine-tuned + today's real flow": {
+     "n": 9,
+     "NSE": -1.032,
+     "typical_error_pct": 33.9,
+     "bias_pct": 37.2
+    },
+    "AI change applied to today's real flow": {
+     "n": 9,
+     "NSE": 0.52,
+     "typical_error_pct": 8.7,
+     "bias_pct": 8.7
+    },
+    "Fine-tuned change applied to today's real flow": {
+     "n": 9,
+     "NSE": 0.729,
+     "typical_error_pct": 5.2,
+     "bias_pct": 5.3
+    },
+    "No change (today's real flow)": {
+     "n": 9,
+     "NSE": 0.591,
+     "typical_error_pct": 13.5,
+     "bias_pct": 7.1
+    }
+   },
+   "lead7": {
+    "AI forecast (trained on GloFAS)": {
+     "n": 17,
+     "NSE": 0.04,
+     "typical_error_pct": 54.4,
+     "bias_pct": -42.5
+    },
+    "AI forecast + GloFAS-to-real conversion": {
+     "n": 17,
+     "NSE": 0.458,
+     "typical_error_pct": 40.6,
+     "bias_pct": -21.6
+    },
+    "Fine-tuned on real flows": {
+     "n": 17,
+     "NSE": 0.678,
+     "typical_error_pct": 38.3,
+     "bias_pct": 0.1
+    },
+    "Fine-tuned + today's real flow": {
+     "n": 17,
+     "NSE": 0.693,
+     "typical_error_pct": 38.6,
+     "bias_pct": 0.0
+    },
+    "AI change applied to today's real flow": {
+     "n": 17,
+     "NSE": 0.785,
+     "typical_error_pct": 19.0,
+     "bias_pct": 4.1
+    },
+    "Fine-tuned change applied to today's real flow": {
+     "n": 17,
+     "NSE": 0.909,
+     "typical_error_pct": 13.8,
+     "bias_pct": 0.1
+    },
+    "No change (today's real flow)": {
+     "n": 17,
+     "NSE": 0.761,
+     "typical_error_pct": 13.9,
+     "bias_pct": 1.1
+    }
+   },
+   "lead7_flood_season": {
+    "AI forecast (trained on GloFAS)": {
+     "n": 3,
+     "NSE": -13.448,
+     "typical_error_pct": 29.6,
+     "bias_pct": -5.9
+    },
+    "AI forecast + GloFAS-to-real conversion": {
+     "n": 3,
+     "NSE": -14.277,
+     "typical_error_pct": 5.9,
+     "bias_pct": 14.7
+    },
+    "Fine-tuned on real flows": {
+     "n": 3,
+     "NSE": -53.337,
+     "typical_error_pct": 47.3,
+     "bias_pct": 54.2
+    },
+    "Fine-tuned + today's real flow": {
+     "n": 3,
+     "NSE": -50.407,
+     "typical_error_pct": 46.1,
+     "bias_pct": 52.8
+    },
+    "AI change applied to today's real flow": {
+     "n": 3,
+     "NSE": -16.345,
+     "typical_error_pct": 6.7,
+     "bias_pct": 14.1
+    },
+    "Fine-tuned change applied to today's real flow": {
+     "n": 3,
+     "NSE": -2.529,
+     "typical_error_pct": 10.8,
+     "bias_pct": 11.3
+    },
+    "No change (today's real flow)": {
+     "n": 3,
+     "NSE": -31.954,
+     "typical_error_pct": 9.3,
+     "bias_pct": 22.2
+    }
+   }
+  },
+  "mangla_inflow": {
+   "lead1": {
+    "AI forecast (trained on GloFAS)": {
+     "n": 91,
+     "NSE": 0.042,
+     "typical_error_pct": 60.5,
+     "bias_pct": -40.8
+    },
+    "AI forecast + GloFAS-to-real conversion": {
+     "n": 91,
+     "NSE": 0.24,
+     "typical_error_pct": 54.7,
+     "bias_pct": -21.5
+    },
+    "Fine-tuned on real flows": {
+     "n": 91,
+     "NSE": 0.885,
+     "typical_error_pct": 22.3,
+     "bias_pct": 1.8
+    },
+    "Fine-tuned + today's real flow": {
+     "n": 91,
+     "NSE": 0.949,
+     "typical_error_pct": 11.5,
+     "bias_pct": 0.9
+    },
+    "AI change applied to today's real flow": {
+     "n": 91,
+     "NSE": 0.957,
+     "typical_error_pct": 6.6,
+     "bias_pct": 1.5
+    },
+    "Fine-tuned change applied to today's real flow": {
+     "n": 91,
+     "NSE": 0.952,
+     "typical_error_pct": 9.4,
+     "bias_pct": 0.2
+    },
+    "No change (today's real flow)": {
+     "n": 91,
+     "NSE": 0.956,
+     "typical_error_pct": 7.2,
+     "bias_pct": 0.6
+    }
+   },
+   "lead1_flood_season": {
+    "AI forecast (trained on GloFAS)": {
+     "n": 15,
+     "NSE": -7.075,
+     "typical_error_pct": 57.1,
+     "bias_pct": -38.6
+    },
+    "AI forecast + GloFAS-to-real conversion": {
+     "n": 15,
+     "NSE": -6.768,
+     "typical_error_pct": 49.5,
+     "bias_pct": -11.5
+    },
+    "Fine-tuned on real flows": {
+     "n": 15,
+     "NSE": -0.358,
+     "typical_error_pct": 8.9,
+     "bias_pct": 10.1
+    },
+    "Fine-tuned + today's real flow": {
+     "n": 15,
+     "NSE": 0.356,
+     "typical_error_pct": 7.2,
+     "bias_pct": 4.9
+    },
+    "AI change applied to today's real flow": {
+     "n": 15,
+     "NSE": 0.57,
+     "typical_error_pct": 2.7,
+     "bias_pct": 3.0
+    },
+    "Fine-tuned change applied to today's real flow": {
+     "n": 15,
+     "NSE": 0.33,
+     "typical_error_pct": 7.9,
+     "bias_pct": 1.9
+    },
+    "No change (today's real flow)": {
+     "n": 15,
+     "NSE": 0.555,
+     "typical_error_pct": 4.2,
+     "bias_pct": 3.2
+    }
+   },
+   "lead3": {
+    "AI forecast (trained on GloFAS)": {
+     "n": 62,
+     "NSE": 0.049,
+     "typical_error_pct": 61.6,
+     "bias_pct": -43.4
+    },
+    "AI forecast + GloFAS-to-real conversion": {
+     "n": 62,
+     "NSE": 0.285,
+     "typical_error_pct": 52.7,
+     "bias_pct": -25.6
+    },
+    "Fine-tuned on real flows": {
+     "n": 62,
+     "NSE": 0.894,
+     "typical_error_pct": 25.7,
+     "bias_pct": -0.8
+    },
+    "Fine-tuned + today's real flow": {
+     "n": 62,
+     "NSE": 0.914,
+     "typical_error_pct": 20.4,
+     "bias_pct": -1.3
+    },
+    "AI change applied to today's real flow": {
+     "n": 62,
+     "NSE": 0.913,
+     "typical_error_pct": 15.3,
+     "bias_pct": 3.1
+    },
+    "Fine-tuned change applied to today's real flow": {
+     "n": 62,
+     "NSE": 0.935,
+     "typical_error_pct": 15.1,
+     "bias_pct": -2.6
+    },
+    "No change (today's real flow)": {
+     "n": 62,
+     "NSE": 0.899,
+     "typical_error_pct": 14.8,
+     "bias_pct": -1.3
+    }
+   },
+   "lead3_flood_season": {
+    "AI forecast (trained on GloFAS)": {
+     "n": 9,
+     "NSE": -13.235,
+     "typical_error_pct": 62.2,
+     "bias_pct": -42.5
+    },
+    "AI forecast + GloFAS-to-real conversion": {
+     "n": 9,
+     "NSE": -13.598,
+     "typical_error_pct": 52.7,
+     "bias_pct": -18.6
+    },
+    "Fine-tuned on real flows": {
+     "n": 9,
+     "NSE": -1.862,
+     "typical_error_pct": 7.5,
+     "bias_pct": 9.6
+    },
+    "Fine-tuned + today's real flow": {
+     "n": 9,
+     "NSE": -1.081,
+     "typical_error_pct": 9.1,
+     "bias_pct": 7.9
+    },
+    "AI change applied to today's real flow": {
+     "n": 9,
+     "NSE": -0.841,
+     "typical_error_pct": 15.3,
+     "bias_pct": 8.2
+    },
+    "Fine-tuned change applied to today's real flow": {
+     "n": 9,
+     "NSE": 0.115,
+     "typical_error_pct": 9.6,
+     "bias_pct": 2.4
+    },
+    "No change (today's real flow)": {
+     "n": 9,
+     "NSE": -1.011,
+     "typical_error_pct": 11.9,
+     "bias_pct": 9.1
+    }
+   },
+   "lead7": {
+    "AI forecast (trained on GloFAS)": {
+     "n": 17,
+     "NSE": -0.028,
+     "typical_error_pct": 59.1,
+     "bias_pct": -46.8
+    },
+    "AI forecast + GloFAS-to-real conversion": {
+     "n": 17,
+     "NSE": 0.277,
+     "typical_error_pct": 51.5,
+     "bias_pct": -29.9
+    },
+    "Fine-tuned on real flows": {
+     "n": 17,
+     "NSE": 0.934,
+     "typical_error_pct": 20.6,
+     "bias_pct": 1.3
+    },
+    "Fine-tuned + today's real flow": {
+     "n": 17,
+     "NSE": 0.935,
+     "typical_error_pct": 19.0,
+     "bias_pct": 1.5
+    },
+    "AI change applied to today's real flow": {
+     "n": 17,
+     "NSE": 0.812,
+     "typical_error_pct": 13.5,
+     "bias_pct": 14.4
+    },
+    "Fine-tuned change applied to today's real flow": {
+     "n": 17,
+     "NSE": 0.857,
+     "typical_error_pct": 21.5,
+     "bias_pct": 7.7
+    },
+    "No change (today's real flow)": {
+     "n": 17,
+     "NSE": 0.817,
+     "typical_error_pct": 8.1,
+     "bias_pct": 8.4
+    }
+   },
+   "lead7_flood_season": {
+    "AI forecast (trained on GloFAS)": {
+     "n": 3,
+     "NSE": -109.764,
+     "typical_error_pct": 64.6,
+     "bias_pct": -48.0
+    },
+    "AI forecast + GloFAS-to-real conversion": {
+     "n": 3,
+     "NSE": -97.418,
+     "typical_error_pct": 54.7,
+     "bias_pct": -26.9
+    },
+    "Fine-tuned on real flows": {
+     "n": 3,
+     "NSE": -6.752,
+     "typical_error_pct": 15.9,
+     "bias_pct": 0.4
+    },
+    "Fine-tuned + today's real flow": {
+     "n": 3,
+     "NSE": -6.959,
+     "typical_error_pct": 16.1,
+     "bias_pct": 0.5
+    },
+    "AI change applied to today's real flow": {
+     "n": 3,
+     "NSE": -27.914,
+     "typical_error_pct": 10.0,
+     "bias_pct": 19.1
+    },
+    "Fine-tuned change applied to today's real flow": {
+     "n": 3,
+     "NSE": -13.692,
+     "typical_error_pct": 21.7,
+     "bias_pct": 2.9
+    },
+    "No change (today's real flow)": {
+     "n": 3,
+     "NSE": -46.875,
+     "typical_error_pct": 8.1,
+     "bias_pct": 19.1
+    }
+   }
+  },
+  "marala": {
+   "lead1": {
+    "AI forecast (trained on GloFAS)": {
+     "n": 91,
+     "NSE": 0.206,
+     "typical_error_pct": 43.1,
+     "bias_pct": -42.2
+    },
+    "AI forecast + GloFAS-to-real conversion": {
+     "n": 91,
+     "NSE": 0.437,
+     "typical_error_pct": 57.5,
+     "bias_pct": -7.5
+    },
+    "Fine-tuned on real flows": {
+     "n": 91,
+     "NSE": 0.738,
+     "typical_error_pct": 25.3,
+     "bias_pct": -3.9
+    },
+    "Fine-tuned + today's real flow": {
+     "n": 91,
+     "NSE": 0.877,
+     "typical_error_pct": 14.5,
+     "bias_pct": -2.4
+    },
+    "AI change applied to today's real flow": {
+     "n": 91,
+     "NSE": 0.859,
+     "typical_error_pct": 9.1,
+     "bias_pct": 2.1
+    },
+    "Fine-tuned change applied to today's real flow": {
+     "n": 91,
+     "NSE": 0.86,
+     "typical_error_pct": 10.8,
+     "bias_pct": -1.0
+    },
+    "No change (today's real flow)": {
+     "n": 91,
+     "NSE": 0.868,
+     "typical_error_pct": 9.1,
+     "bias_pct": -0.2
+    }
+   },
+   "lead1_flood_season": {
+    "AI forecast (trained on GloFAS)": {
+     "n": 15,
+     "NSE": -0.713,
+     "typical_error_pct": 67.0,
+     "bias_pct": -60.4
+    },
+    "AI forecast + GloFAS-to-real conversion": {
+     "n": 15,
+     "NSE": 0.195,
+     "typical_error_pct": 47.5,
+     "bias_pct": -40.0
+    },
+    "Fine-tuned on real flows": {
+     "n": 15,
+     "NSE": 0.706,
+     "typical_error_pct": 18.7,
+     "bias_pct": -15.5
+    },
+    "Fine-tuned + today's real flow": {
+     "n": 15,
+     "NSE": 0.879,
+     "typical_error_pct": 12.3,
+     "bias_pct": -6.5
+    },
+    "AI change applied to today's real flow": {
+     "n": 15,
+     "NSE": 0.888,
+     "typical_error_pct": 14.1,
+     "bias_pct": 3.8
+    },
+    "Fine-tuned change applied to today's real flow": {
+     "n": 15,
+     "NSE": 0.87,
+     "typical_error_pct": 18.7,
+     "bias_pct": -0.9
+    },
+    "No change (today's real flow)": {
+     "n": 15,
+     "NSE": 0.888,
+     "typical_error_pct": 14.9,
+     "bias_pct": 1.4
+    }
+   },
+   "lead3": {
+    "AI forecast (trained on GloFAS)": {
+     "n": 62,
+     "NSE": 0.171,
+     "typical_error_pct": 36.7,
+     "bias_pct": -40.7
+    },
+    "AI forecast + GloFAS-to-real conversion": {
+     "n": 62,
+     "NSE": 0.414,
+     "typical_error_pct": 57.0,
+     "bias_pct": -4.0
+    },
+    "Fine-tuned on real flows": {
+     "n": 62,
+     "NSE": 0.776,
+     "typical_error_pct": 28.9,
+     "bias_pct": -2.1
+    },
+    "Fine-tuned + today's real flow": {
+     "n": 62,
+     "NSE": 0.791,
+     "typical_error_pct": 26.8,
+     "bias_pct": -1.7
+    },
+    "AI change applied to today's real flow": {
+     "n": 62,
+     "NSE": 0.364,
+     "typical_error_pct": 14.2,
+     "bias_pct": 9.1
+    },
+    "Fine-tuned change applied to today's real flow": {
+     "n": 62,
+     "NSE": 0.571,
+     "typical_error_pct": 14.7,
+     "bias_pct": 0.6
+    },
+    "No change (today's real flow)": {
+     "n": 62,
+     "NSE": 0.537,
+     "typical_error_pct": 15.5,
+     "bias_pct": 2.0
+    }
+   },
+   "lead3_flood_season": {
+    "AI forecast (trained on GloFAS)": {
+     "n": 9,
+     "NSE": -0.635,
+     "typical_error_pct": 67.8,
+     "bias_pct": -59.4
+    },
+    "AI forecast + GloFAS-to-real conversion": {
+     "n": 9,
+     "NSE": 0.212,
+     "typical_error_pct": 44.5,
+     "bias_pct": -37.9
+    },
+    "Fine-tuned on real flows": {
+     "n": 9,
+     "NSE": 0.733,
+     "typical_error_pct": 16.3,
+     "bias_pct": -6.7
+    },
+    "Fine-tuned + today's real flow": {
+     "n": 9,
+     "NSE": 0.742,
+     "typical_error_pct": 17.9,
+     "bias_pct": -4.2
+    },
+    "AI change applied to today's real flow": {
+     "n": 9,
+     "NSE": 0.256,
+     "typical_error_pct": 29.3,
+     "bias_pct": 14.6
+    },
+    "Fine-tuned change applied to today's real flow": {
+     "n": 9,
+     "NSE": 0.535,
+     "typical_error_pct": 33.0,
+     "bias_pct": 3.8
+    },
+    "No change (today's real flow)": {
+     "n": 9,
+     "NSE": 0.46,
+     "typical_error_pct": 32.1,
+     "bias_pct": 3.8
+    }
+   },
+   "lead7": {
+    "AI forecast (trained on GloFAS)": {
+     "n": 17,
+     "NSE": 0.071,
+     "typical_error_pct": 51.6,
+     "bias_pct": -52.4
+    },
+    "AI forecast + GloFAS-to-real conversion": {
+     "n": 17,
+     "NSE": 0.409,
+     "typical_error_pct": 56.4,
+     "bias_pct": -23.1
+    },
+    "Fine-tuned on real flows": {
+     "n": 17,
+     "NSE": 0.819,
+     "typical_error_pct": 29.1,
+     "bias_pct": -10.3
+    },
+    "Fine-tuned + today's real flow": {
+     "n": 17,
+     "NSE": 0.825,
+     "typical_error_pct": 28.8,
+     "bias_pct": -10.1
+    },
+    "AI change applied to today's real flow": {
+     "n": 17,
+     "NSE": 0.84,
+     "typical_error_pct": 9.7,
+     "bias_pct": 3.5
+    },
+    "Fine-tuned change applied to today's real flow": {
+     "n": 17,
+     "NSE": 0.842,
+     "typical_error_pct": 16.9,
+     "bias_pct": -2.3
+    },
+    "No change (today's real flow)": {
+     "n": 17,
+     "NSE": 0.851,
+     "typical_error_pct": 12.3,
+     "bias_pct": -3.5
+    }
+   },
+   "lead7_flood_season": {
+    "AI forecast (trained on GloFAS)": {
+     "n": 3,
+     "NSE": -1.77,
+     "typical_error_pct": 78.2,
+     "bias_pct": -66.7
+    },
+    "AI forecast + GloFAS-to-real conversion": {
+     "n": 3,
+     "NSE": -0.545,
+     "typical_error_pct": 62.5,
+     "bias_pct": -49.6
+    },
+    "Fine-tuned on real flows": {
+     "n": 3,
+     "NSE": 0.586,
+     "typical_error_pct": 19.5,
+     "bias_pct": -20.9
+    },
+    "Fine-tuned + today's real flow": {
+     "n": 3,
+     "NSE": 0.597,
+     "typical_error_pct": 18.4,
+     "bias_pct": -20.3
+    },
+    "AI change applied to today's real flow": {
+     "n": 3,
+     "NSE": 0.747,
+     "typical_error_pct": 18.2,
+     "bias_pct": 9.7
+    },
+    "Fine-tuned change applied to today's real flow": {
+     "n": 3,
+     "NSE": 0.608,
+     "typical_error_pct": 21.2,
+     "bias_pct": 1.7
+    },
+    "No change (today's real flow)": {
+     "n": 3,
+     "NSE": 0.763,
+     "typical_error_pct": 14.4,
+     "bias_pct": -4.0
+    }
+   }
+  }
+ },
+ "forecast_summary": {
+  "lead1": {
+   "AI forecast (trained on GloFAS)": {
+    "mean_NSE": 0.317,
+    "mean_typical_error_pct": 45.7,
+    "days": 364
+   },
+   "AI forecast + GloFAS-to-real conversion": {
+    "mean_NSE": 0.508,
+    "mean_typical_error_pct": 42.4,
+    "days": 364
+   },
+   "Fine-tuned on real flows": {
+    "mean_NSE": 0.809,
+    "mean_typical_error_pct": 25.0,
+    "days": 364
+   },
+   "Fine-tuned + today's real flow": {
+    "mean_NSE": 0.902,
+    "mean_typical_error_pct": 12.5,
+    "days": 364
+   },
+   "AI change applied to today's real flow": {
+    "mean_NSE": 0.896,
+    "mean_typical_error_pct": 6.8,
+    "days": 364
+   },
+   "Fine-tuned change applied to today's real flow": {
+    "mean_NSE": 0.893,
+    "mean_typical_error_pct": 8.4,
+    "days": 364
+   },
+   "No change (today's real flow)": {
+    "mean_NSE": 0.9,
+    "mean_typical_error_pct": 6.8,
+    "days": 364
+   }
+  },
+  "lead1_flood_season": {
+   "AI forecast (trained on GloFAS)": {
+    "mean_NSE": -1.581,
+    "mean_typical_error_pct": 39.5,
+    "days": 60
+   },
+   "AI forecast + GloFAS-to-real conversion": {
+    "mean_NSE": -1.2,
+    "mean_typical_error_pct": 28.6,
+    "days": 60
+   },
+   "Fine-tuned on real flows": {
+    "mean_NSE": 0.227,
+    "mean_typical_error_pct": 20.1,
+    "days": 60
+   },
+   "Fine-tuned + today's real flow": {
+    "mean_NSE": 0.725,
+    "mean_typical_error_pct": 11.6,
+    "days": 60
+   },
+   "AI change applied to today's real flow": {
+    "mean_NSE": 0.85,
+    "mean_typical_error_pct": 6.7,
+    "days": 60
+   },
+   "Fine-tuned change applied to today's real flow": {
+    "mean_NSE": 0.77,
+    "mean_typical_error_pct": 9.4,
+    "days": 60
+   },
+   "No change (today's real flow)": {
+    "mean_NSE": 0.846,
+    "mean_typical_error_pct": 7.9,
+    "days": 60
+   }
+  },
+  "lead3": {
+   "AI forecast (trained on GloFAS)": {
+    "mean_NSE": 0.244,
+    "mean_typical_error_pct": 43.8,
+    "days": 248
+   },
+   "AI forecast + GloFAS-to-real conversion": {
+    "mean_NSE": 0.46,
+    "mean_typical_error_pct": 42.4,
+    "days": 248
+   },
+   "Fine-tuned on real flows": {
+    "mean_NSE": 0.799,
+    "mean_typical_error_pct": 26.9,
+    "days": 248
+   },
+   "Fine-tuned + today's real flow": {
+    "mean_NSE": 0.839,
+    "mean_typical_error_pct": 22.5,
+    "days": 248
+   },
+   "AI change applied to today's real flow": {
+    "mean_NSE": 0.768,
+    "mean_typical_error_pct": 12.2,
+    "days": 248
+   },
+   "Fine-tuned change applied to today's real flow": {
+    "mean_NSE": 0.829,
+    "mean_typical_error_pct": 12.9,
+    "days": 248
+   },
+   "No change (today's real flow)": {
+    "mean_NSE": 0.793,
+    "mean_typical_error_pct": 12.2,
+    "days": 248
+   }
+  },
+  "lead3_flood_season": {
+   "AI forecast (trained on GloFAS)": {
+    "mean_NSE": -3.12,
+    "mean_typical_error_pct": 40.5,
+    "days": 36
+   },
+   "AI forecast + GloFAS-to-real conversion": {
+    "mean_NSE": -2.948,
+    "mean_typical_error_pct": 29.2,
+    "days": 36
+   },
+   "Fine-tuned on real flows": {
+    "mean_NSE": -0.6,
+    "mean_typical_error_pct": 22.6,
+    "days": 36
+   },
+   "Fine-tuned + today's real flow": {
+    "mean_NSE": -0.122,
+    "mean_typical_error_pct": 19.3,
+    "days": 36
+   },
+   "AI change applied to today's real flow": {
+    "mean_NSE": 0.218,
+    "mean_typical_error_pct": 16.4,
+    "days": 36
+   },
+   "Fine-tuned change applied to today's real flow": {
+    "mean_NSE": 0.578,
+    "mean_typical_error_pct": 16.3,
+    "days": 36
+   },
+   "No change (today's real flow)": {
+    "mean_NSE": 0.219,
+    "mean_typical_error_pct": 18.4,
+    "days": 36
+   }
+  },
+  "lead7": {
+   "AI forecast (trained on GloFAS)": {
+    "mean_NSE": 0.098,
+    "mean_typical_error_pct": 49.3,
+    "days": 68
+   },
+   "AI forecast + GloFAS-to-real conversion": {
+    "mean_NSE": 0.42,
+    "mean_typical_error_pct": 40.9,
+    "days": 68
+   },
+   "Fine-tuned on real flows": {
+    "mean_NSE": 0.81,
+    "mean_typical_error_pct": 27.0,
+    "days": 68
+   },
+   "Fine-tuned + today's real flow": {
+    "mean_NSE": 0.817,
+    "mean_typical_error_pct": 26.6,
+    "days": 68
+   },
+   "AI change applied to today's real flow": {
+    "mean_NSE": 0.824,
+    "mean_typical_error_pct": 15.1,
+    "days": 68
+   },
+   "Fine-tuned change applied to today's real flow": {
+    "mean_NSE": 0.869,
+    "mean_typical_error_pct": 17.8,
+    "days": 68
+   },
+   "No change (today's real flow)": {
+    "mean_NSE": 0.8,
+    "mean_typical_error_pct": 12.1,
+    "days": 68
+   }
+  },
+  "lead7_flood_season": {
+   "AI forecast (trained on GloFAS)": {
+    "mean_NSE": -31.188,
+    "mean_typical_error_pct": 49.3,
+    "days": 12
+   },
+   "AI forecast + GloFAS-to-real conversion": {
+    "mean_NSE": -27.836,
+    "mean_typical_error_pct": 33.1,
+    "days": 12
+   },
+   "Fine-tuned on real flows": {
+    "mean_NSE": -14.642,
+    "mean_typical_error_pct": 22.7,
+    "days": 12
+   },
+   "Fine-tuned + today's real flow": {
+    "mean_NSE": -13.958,
+    "mean_typical_error_pct": 22.2,
+    "days": 12
+   },
+   "AI change applied to today's real flow": {
+    "mean_NSE": -10.645,
+    "mean_typical_error_pct": 9.2,
+    "days": 12
+   },
+   "Fine-tuned change applied to today's real flow": {
+    "mean_NSE": -3.699,
+    "mean_typical_error_pct": 16.7,
+    "days": 12
+   },
+   "No change (today's real flow)": {
+    "mean_NSE": -19.447,
+    "mean_typical_error_pct": 13.5,
+    "days": 12
+   }
+  }
+ },
+ "finetune_val_loss": {
+  "lstm_s1": [
+   3.2306,
+   2.5447,
+   2.3215,
+   2.2246,
+   2.2435,
+   2.2886,
+   2.3548,
+   2.4521,
+   2.4537,
+   2.4647
+  ],
+  "lstm_s2": [
+   3.3286,
+   2.6941,
+   2.3911,
+   2.1629,
+   2.1153,
+   2.1316,
+   2.1438,
+   2.1286,
+   2.1489,
+   2.1403,
+   2.1536
+  ],
+  "tcn_s1": [
+   3.3759,
+   2.8575,
+   2.5441,
+   2.3587,
+   2.1953,
+   2.0855,
+   1.9845,
+   1.9012,
+   1.8139,
+   1.7679,
+   1.7356,
+   1.6994,
+   1.6482,
+   1.6066,
+   1.5437,
+   1.4978,
+   1.4564,
+   1.4341,
+   1.4203,
+   1.4057,
+   1.3674,
+   1.3181,
+   1.3138,
+   1.2951,
+   1.2712,
+   1.2649,
+   1.2627,
+   1.2374,
+   1.1756,
+   1.1939,
+   1.1728,
+   1.1742,
+   1.1602,
+   1.1443,
+   1.1138,
+   1.1443,
+   1.1244,
+   1.1117,
+   1.1558,
+   1.1204,
+   1.1182,
+   1.0982,
+   1.1041,
+   1.0472,
+   1.0922,
+   1.0763,
+   1.0766,
+   1.0827,
+   1.0727,
+   1.0591
+  ]
+ },
+ "finetune_models_used": [
+  "tcn"
+ ]
+}

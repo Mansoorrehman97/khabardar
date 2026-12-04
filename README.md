@@ -314,6 +314,9 @@ The `ml/` folder adds AI and physics models on top of the same app (details, dat
 - **LSTM** and **TCN** forecast daily river flow 1–7 days ahead at 6 gauges (Indus at Besham, Kabul at Nowshera,
   Jhelum at Kohala, Chenab at Marala, Swat at Chakdara and near Mingora). The control room shows both, their average
   and GloFAS, and the average becomes an 8th risk signal, **AI river forecast**, for the places each gauge covers.
+- **Real river flows (IRSA)**: 268 of IRSA's daily reports of measured flow (2020–2026) were collected, and every new
+  one is saved daily. They show GloFAS reads 23–45% low at the four rim stations; a TCN fine-tuned on them roughly
+  halves the forecast error against the real flow, and the AI Models page shows its forecast of the real flow.
 - A **2D flood model** of the Swat valley (an open stand-in for HEC-RAS 2D) gives flood depth, extent, arrival time and
   duration for six flood sizes, from a 2-year flood to a 2010-type flood.
 - **Exposure**: villages, buildings, roads, bridges, farmland and people inside each flood.

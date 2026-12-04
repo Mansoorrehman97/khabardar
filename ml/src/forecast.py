@@ -7,6 +7,8 @@ Inputs, kept as close as possible to what the models were trained on:
   - the last few days and the next 7 days: Open-Meteo forecast models, bias-corrected to NASA POWER using the days
     both have (precipitation and snowfall by a ratio, temperatures by an offset);
   - river flow up to today and GloFAS's own forecast: Open-Meteo Flood API.
+Real flows: for the 4 IRSA rim stations it also forecasts the REAL measured flow (models fine-tuned on IRSA reports by
+src/irsa_eval.py; their forecast rise or fall is applied to the latest IRSA figure in ml/data/irsa_daily.csv).
 Error correction: yesterday's forecast for today is compared with today's flow, and that error is carried forward
 with an exponential fade (tau = 2 days). On the 2021-2026 test years this raised the 1-day skill to match the
 "no change" baseline while keeping the 3- and 7-day gains.
@@ -20,9 +22,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from config import CACHE, RUNS, ROOT, OUT_WEB, WEIGHTS, GAUGES, BASIN_POINTS, WX_POINTS, LOOKBACK, HORIZON, POWER_PARAMS
 from dataset import GIDS, WX_FEATS
 from models import make
+from irsa import CSV as IRSA_CSV, GAUGE_OF
 
 UA = {"User-Agent": "khabardar-research/1.0 (flood early warning prototype)"}
 TAU = 2.0
+REAL_NAME = {"tarbela_inflow": "Indus: Tarbela inflow", "kabul_nowshera": "Kabul at Nowshera",
+             "mangla_inflow": "Jhelum: Mangla inflow", "marala": "Chenab at Marala"}
 
 
 def get(url):
@@ -103,13 +108,22 @@ def main():
         for p in sorted(glob.glob(os.path.join(WEIGHTS, f"{k}_s*.pt")) or glob.glob(os.path.join(RUNS, f"{k}_s*.pt"))):
             m = make(k, len(WX_FEATS) + 4 + len(GIDS), HORIZON); m.load_state_dict(torch.load(p, weights_only=True)); m.eval()
             models[k].append(m)
+    # the same models fine-tuned on real IRSA flows (src/irsa_eval.py), for the 4 rim stations only
+    ftj = os.path.join(WEIGHTS, "irsa_finetune.json")
+    tuned = {k: [] for k in (json.load(open(ftj))["use"] if os.path.exists(ftj) else ())}
+    for k in tuned:
+        for p in sorted(glob.glob(os.path.join(WEIGHTS, f"{k}_irsa_s*.pt"))):
+            m = make(k, len(WX_FEATS) + 4 + len(GIDS), HORIZON); m.load_state_dict(torch.load(p, weights_only=True)); m.eval()
+            tuned[k].append(m)
+    real = pd.read_csv(IRSA_CSV, parse_dates=["date"]).set_index("date").sort_index() if os.path.exists(IRSA_CSV) else None
+    station_of = {g: s for s, g in GAUGE_OF.items()}
     impacts_path = os.path.join(OUT_WEB, "swat", "impacts.json")
     impacts = json.load(open(impacts_path)) if os.path.exists(impacts_path) else None
     out = {"issued": today.strftime("%Y-%m-%d"), "lead_days": HORIZON,
            "weather_inputs": f"NASA POWER up to {last_power:%Y-%m-%d}, then Open-Meteo forecast corrected to NASA POWER",
            "note": "Trained on GloFAS v4 river flow (1997-2016) with NASA POWER weather; tested on 2021-2026. "
-                   "'AI forecast' = average of LSTM and TCN with error correction. Replace GloFAS with real gauge data "
-                   "(IRSA/WAPDA/GRDC) to beat GloFAS.",
+                   "'AI forecast' = average of LSTM and TCN with error correction. For the 4 IRSA rim stations, 'real' is "
+                   "a forecast of the real measured flow: models fine-tuned on IRSA reports, anchored to the latest report.",
            "models": {k: len(v) for k, v in models.items()}, "gauges": {}}
     for gid in GIDS:
         mu, sd = st["q"][gid]["mean"], st["q"][gid]["std"]
@@ -177,6 +191,28 @@ def main():
             wi["tcn"].append([round(float(x), 1) for x in np.clip(pt, 0, None)])
             wi["ensemble"].append([round(float(x), 1) for x in ce])
         g["whatif"] = wi
+        if gid in station_of and real is not None and tuned and all(tuned.values()):
+            # forecast of the REAL flow: the fine-tuned models' rise or fall (ratio) applied to the latest IRSA figure
+            # (today or yesterday). On the 2025-2026 test days this beat both "no change" and the uncorrected models.
+            ser = real[station_of[gid]].dropna()
+
+            def ft(Xi):
+                with torch.no_grad():
+                    return np.mean([np.mean([m(Xi).numpy()[0] for m in tuned[k]], 0) for k in tuned], 0) * sd + mu
+            rf = ft(X)
+            recent = ser[ser.index <= today]
+            latest = None
+            if len(recent) and (today - recent.index[-1]).days <= 1:
+                dR, qR = recent.index[-1], float(recent.iloc[-1]); lag = (today - dR).days
+                Xr, _ = inputs(dR - pd.Timedelta(days=1))
+                rf = qR * rf / max(float(ft(Xr)[0]), 1.0)        # model's estimate for that day = its lead-1 forecast
+                latest = {"date": dR.strftime("%Y-%m-%d"), "q": round(qR, 1)}
+            g["real"] = {"station": REAL_NAME[station_of[gid]] + " (IRSA)", "latest": latest,
+                         "past_q": [None if d not in ser.index else round(float(ser[d]), 1) for d in past_idx],
+                         "forecast": [round(float(x), 1) for x in np.clip(rf, 0, None)],
+                         "method": " + ".join(k.upper() for k in tuned) + " fine-tuned on real IRSA flows" +
+                                   (": its forecast rise or fall applied to the latest IRSA report" if latest else
+                                    " (no IRSA report for today or yesterday, so not anchored to a real value)")}
         if gid == "swat_mingora" and impacts:
             names = [s["scenario"] for s in impacts["scenarios"]]
             pick = {2: "2-year", 5: "5-year", 10: "10-year", 25: "25-year"}.get(rp)

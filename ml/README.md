@@ -8,6 +8,7 @@ offline (on a laptop or a server) and write small files into `web/data/model/`. 
 |---|---|---|---|---|
 | 1 | **LSTM** | Forecasts daily river flow 1–7 days ahead at 6 gauges | `src/models.py`, `src/train.py` | `river_forecast.json` |
 | 2 | **TCN** | A second forecaster with the same inputs, compared with the LSTM; the app shows both and their average | same | `river_skill.json` |
+| 1+2 | **Real flows (IRSA)** | Collects IRSA's daily reports of real measured flow, tests GloFAS and the models against them, fine-tunes the TCN on them, and forecasts the real flow at the 4 rim stations | `src/irsa.py`, `src/irsa_eval.py` | `river_forecast.json` (`real`), `irsa_check.json` |
 | 3 | **2D flood model** (open stand-in for HEC-RAS 2D) | Spreads river water over the Swat valley: depth, extent, arrival time, duration for 6 flood sizes | `src/swat_prep.py`, `src/flood2d.py` | `swat/*.png`, `swat/impacts.json` |
 | 4 | **Exposure** | Villages, buildings, roads, bridges, farmland and people inside each flood | `src/exposure.py` | `swat/impacts.json` |
 | 5 | **U-Net** | Finds water in Sentinel-1 radar images (sees through clouds) | `src/unet.py` | `unet/*.png`, `unet/flood_maps.json` |
@@ -33,6 +34,31 @@ days caught, 18% false alarms) and weak elsewhere, partly because GloFAS itself 
 in August 2022 GloFAS barely rose on the Swat while the real flood was huge. Plots: `reports/events_lead1.png`,
 `reports/events_lead3.png`; all scores: `reports/metrics.json`.
 
+**Checked against real river flows (IRSA).** IRSA's Daily Water Situation report gives the real measured flow at the
+rim stations, but IRSA keeps only about 8 days online. We collected **268 daily reports** (Sept 2020 – Dec 2026, about
+40 days a year) from copies saved by the Internet Archive plus IRSA's site; every report is kept only if its four
+stations add up to its printed total (all 268 did). Stations: Indus (Tarbela inflow ↔ GloFAS at Besham), Kabul at
+Nowshera, Jhelum (Mangla inflow ↔ GloFAS at Kohala; Mangla also receives the Poonch, so it is larger) and Chenab at Marala.
+
+- **GloFAS reads low at all four**: on average 23% (Tarbela), 35% (Kabul), 38% (Mangla) and 45% (Marala) below the real
+  flow; typical same-day error 25–49%. So the models, which learned GloFAS, inherit that error.
+- **Fine-tuning on real flows** (fit on reports up to 2023, stopped on 2024, tested on 2025–2026; the TCN was chosen
+  over the LSTM on the 2024 validation days) roughly halves the error against the real flow:
+
+| Forecast of the real flow, test days 2025–2026 (mean of 4 stations) | 1 day | 3 days | 7 days | Jun–Sep, 3 days |
+|---|---|---|---|---|
+| AI trained on GloFAS only (typical error · NSE) | 46% · 0.32 | 44% · 0.24 | 49% · 0.10 | 41% · −3.1 |
+| AI fine-tuned on IRSA | 25% · 0.81 | 27% · 0.80 | 27% · 0.81 | 23% · −0.6 |
+| **AI fine-tuned + today's IRSA flow** (used in the app) | 8.4% · 0.89 | 12.9% · **0.83** | 17.8% · **0.87** | **16.3% · 0.58** |
+| No change (today's IRSA flow) | **6.8% · 0.90** | **12.2%** · 0.79 | **12.1%** · 0.80 | 18.4% · 0.22 |
+| Test days (4 stations together) | 364 | 248 | 68 | 36 |
+
+  "Today's IRSA flow" version: the fine-tuned forecast's rise or fall (as a ratio) is applied to the latest real
+  figure. It catches big changes better than "no change" (higher NSE at 3 and 7 days and in the flood season), while on
+  ordinary steady days "no change" is as good or better. The test days are few (only 36 flood-season days at 3 days
+  ahead) and this method was picked after seeing these scores, so treat them as indicative; the daily record will
+  confirm or correct them. Full scores: `reports/irsa_metrics.json`; plot: `reports/irsa_vs_glofas.png`.
+
 **Swat 2D flood scenarios** (60 m cells, Khwazakhela to Chakdara):
 
 | Flood | Peak (m³/s) | Flooded (km²) | Buildings | People (est.) | Roads (km) | Bridges | Villages / towns |
@@ -54,9 +80,6 @@ Pakistan maps: Swat valley 31 Aug – 1 Sep 2022 (17.3 km² water), Chenab at Si
 
 **YOLO26-Seg**: pipeline tested on Ultralytics' sample image (5 objects segmented); not yet trained on buildings.
 
-**Known weakness of the live forecast:** at low winter flows the models can drift upward over the week (Kabul and
-Chenab in December 2026), even after bias-correcting the weather; flood-season skill is what the test scores measure.
-
 ## Run it
 
 ```powershell
@@ -76,13 +99,18 @@ ml/.venv/Scripts/python -I ml/src/exposure.py        # impacts + map overlays
 ml/.venv/Scripts/python -I ml/src/unet.py download   # Sen1Floods11 (about 1 GB)
 ml/.venv/Scripts/python -I ml/src/unet.py train
 ml/.venv/Scripts/python -I ml/src/unet.py infer      # Pakistan water maps from Sentinel-1
-ml/.venv/Scripts/python -I ml/src/forecast.py        # today's forecast (+ rain what-if) -> web/data/model/river_forecast.json
+ml/.venv/Scripts/python -m pip install pypdfium2     # reads IRSA's PDF reports
+ml/.venv/Scripts/python -I ml/src/irsa.py download   # 268 IRSA reports (Internet Archive copies + IRSA site), paced
+ml/.venv/Scripts/python -I ml/src/irsa.py parse      # -> ml/data/irsa_daily.csv (real flows, m³/s)
+ml/.venv/Scripts/python -I ml/src/irsa_eval.py       # GloFAS + models vs real flows; fine-tuned TCN -> ml/models/tcn_irsa_s1.pt
+ml/.venv/Scripts/python -I ml/src/forecast.py        # today's forecast (+ rain what-if, + real-flow forecast) -> web/data/model/river_forecast.json
 ml/.venv/Scripts/python -I ml/src/page_assets.py     # files for the AI Models page (scores, flood animation, examples)
 ```
 
-`forecast.py` is the only step to repeat every day. It runs automatically every morning at 05:30 Pakistan time
-with the GitHub Action `.github/workflows/daily-forecast.yml`, which commits the new `river_forecast.json` so Vercel
-republishes the site. To run it by hand: GitHub → Actions → "Daily AI river forecast" → Run workflow.
+`irsa.py today` and `forecast.py` are the only steps to repeat every day. They run automatically every morning at
+05:30 Pakistan time with the GitHub Action `.github/workflows/daily-forecast.yml`, which saves IRSA's newest reports
+into `ml/data/irsa_daily.csv` (so the real record grows by one day a day) and commits it with the new
+`river_forecast.json`, so Vercel republishes the site. If IRSA's site cannot be reached, the forecast still runs. To run it by hand: GitHub → Actions → "Daily AI river forecast" → Run workflow.
 
 ## Data
 
@@ -90,6 +118,7 @@ republishes the site. To run it by hand: GitHub → Actions → "Daily AI river 
 |---|---|---|
 | Daily weather 1996–2026 (rain, snowfall, Tmax, Tmin, evapotranspiration) at 23 points upstream of the gauges | NASA POWER (MERRA-2) | LSTM/TCN inputs |
 | Daily river flow 1996–2026 at 6 gauges | GloFAS v4 (Copernicus EMS) via the Open-Meteo Flood API | LSTM/TCN target (see limits) |
+| Real measured daily flow at 4 rim stations, 268 days 2020–2026 + every new day | IRSA Daily Water Situation reports (pakirsa.gov.pk; older days from Internet Archive copies) | Testing, fine-tuning, real-flow forecast |
 | Live weather (last 90 days + next 7) and live river flow | Open-Meteo forecast and flood APIs | Daily forecast |
 | Terrain | Copernicus DEM GLO-30 (AWS open data) | 2D flood model |
 | Land cover / roughness / farmland | ESA WorldCover 2021, 10 m (AWS open data) | 2D model roughness, farmland exposure |
@@ -102,12 +131,14 @@ republishes the site. To run it by hand: GitHub → Actions → "Daily AI river 
 
 ## Honest limits
 
-- **The river forecasters learn GloFAS, not real gauges.** Real daily gauge data for Pakistan need a WAPDA request or
-  a GRDC account. Until then the LSTM and TCN learn to forecast GloFAS's flow from weather; they can track GloFAS but
-  cannot be more accurate than it. The code is ready for real data: replace the target series with IRSA / WAPDA /
-  GRDC gauge records and retrain. GloFAS also underestimates small steep rivers like the Swat.
-- **Training weather (NASA MERRA-2) differs from the live forecast weather (Open-Meteo models).** This adds error
-  to live forecasts; a later step is to correct the bias between the two.
+- **The main river forecasters learn GloFAS, which reads 23–45% below the real flow** at the IRSA stations. For those
+  four stations a TCN fine-tuned on real IRSA flows forecasts the real flow, but the real record is patchy (about 40
+  archived days a year) and the Swat has no IRSA station. A full, continuous record (WAPDA request or GRDC account)
+  would allow retraining from scratch; the daily IRSA archive builds one from now on. GloFAS also underestimates
+  small steep rivers like the Swat.
+- **Training weather (NASA MERRA-2) differs from the live forecast weather (Open-Meteo models).** The forecast blends
+  the two and corrects the bias, but at low winter flows the live forecasts still drift upward (in December 2026 mostly
+  Kabul and Chenab); the real-flow forecast inherits this. The test scores (which use NASA weather) do not show it.
 - **The 2D model is not HEC-RAS.** It solves the same kind of shallow-water equations (local inertial, as in
   LISFLOOD-FP) on 60 m cells. HEC-RAS 2D needs a Windows install whose licence the user must accept; its depth,
   arrival and duration rasters can replace these files without changing the app.

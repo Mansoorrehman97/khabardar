@@ -1,0 +1,10 @@
+{
+ "use": [
+  "tcn"
+ ],
+ "validation_loss_2024": {
+  "lstm": 2.17,
+  "tcn": 1.0472
+ },
+ "method": "fine-tuned forecast's rise or fall (ratio) applied to the latest real IRSA flow"
+}

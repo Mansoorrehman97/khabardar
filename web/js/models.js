@@ -18,7 +18,9 @@
   function chart(g) {
     const W = 640, H = 270, P = { l: 52, r: 10, t: 12, b: 26 };
     const s = series(g), past = g.past_q || [], n = past.length, all = n + g.dates.length;
-    const vals = [...past, ...s.lstm, ...s.tcn, ...s.ai, ...(g.glofas || []).filter((x) => x != null), g.thresholds.T2 * 0.5].filter((x) => x != null);
+    const rl = !S.rain && g.real ? g.real : null;          // real measured flow (IRSA) and the AI forecast of it
+    const vals = [...past, ...s.lstm, ...s.tcn, ...s.ai, ...(g.glofas || []).filter((x) => x != null), g.thresholds.T2 * 0.5,
+      ...(rl ? [...rl.past_q, ...rl.forecast] : [])].filter((x) => x != null);
     const ymax = Math.max(...vals) * 1.15;
     const X = (i) => P.l + (W - P.l - P.r) * i / (all - 1), Y = (v) => P.t + (H - P.t - P.b) * (1 - v / ymax);
     const path = (arr, off) => arr.map((v, i) => (v == null ? "" : `${i && arr[i - 1] != null ? "L" : "M"}${X(i + off).toFixed(1)},${Y(v).toFixed(1)}`)).join("");
@@ -37,18 +39,21 @@
       <path d="${path(link(s.lstm), n - 1)}" fill="none" stroke="#7fb2ff" stroke-width="2"/>
       <path d="${path(link(s.tcn), n - 1)}" fill="none" stroke="#f0592a" stroke-width="2"/>
       <path d="${path(link(s.ai), n - 1)}" fill="none" stroke="#fff" stroke-width="3"/>
+      ${rl ? `<path d="${path([rl.past_q[rl.past_q.length - 1], ...rl.forecast], n - 1)}" fill="none" stroke="#ff7b9c" stroke-width="2.4" stroke-dasharray="7 3"/>
+        ${rl.past_q.map((v, i) => (v == null ? "" : `<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="3.6" fill="#ff7b9c" stroke="#0b1726"/>`)).join("")}` : ""}
       <text x="14" y="${P.t + (H - P.t - P.b) / 2}" fill="#9fb1c6" font-size="11" transform="rotate(-90 14 ${P.t + (H - P.t - P.b) / 2})" text-anchor="middle">river flow (m³/s)</text>
     </svg>
-    <div class="legend-line"><span style="color:#c9d6e5">━ past 30 days</span><span style="color:#fff">━ AI forecast</span><span style="color:#7fb2ff">━ LSTM</span><span style="color:#f0592a">━ TCN</span>${S.rain ? "" : '<span style="color:#2bb673">┅ GloFAS forecast</span>'}</div>`;
+    <div class="legend-line"><span style="color:#c9d6e5">━ past 30 days</span><span style="color:#fff">━ AI forecast</span><span style="color:#7fb2ff">━ LSTM</span><span style="color:#f0592a">━ TCN</span>${S.rain ? "" : '<span style="color:#2bb673">┅ GloFAS forecast</span>'}${rl ? `<span style="color:#ff7b9c">● ${esc(rl.station)} measured &nbsp;╍ AI forecast of the real flow</span>` : ""}</div>`;
     const peak = Math.max(...s.ai), k = s.ai.indexOf(peak), t = g.thresholds;
     const lvl = peak >= t.T10 ? "evacuate" : peak >= t.T5 ? "warning" : peak >= t.T2 ? "watch" : "normal";
     const rp = peak >= t.T25 ? 25 : peak >= t.T10 ? 10 : peak >= t.T5 ? 5 : peak >= t.T2 ? 2 : 0;
     $("fcKpi").innerHTML = `<b>${esc(g.name)}</b> (${esc(g.river)} river)<br>
       AI forecast peak: <b>${fmt(peak)} m³/s</b> on ${g.dates[k]} · <span class="lvl ${lvl}">${LEVEL[lvl]}</span>
       ${rp ? `· about a ${rp}-year flood` : `· below the 2-year flood level (${fmt(t.T2)} m³/s)`}<br>
-      <span class="muted small">Today's flow ${fmt(past[n - 1])} m³/s · flood levels: 2-year ${fmt(t.T2)}, 5-year ${fmt(t.T5)}, 10-year ${fmt(t.T10)} m³/s</span>`;
-    $("fcTable").innerHTML = `<tr><th>Day</th><th>LSTM</th><th>TCN</th><th>AI forecast</th>${S.rain ? "" : "<th>GloFAS</th>"}</tr>` +
-      g.dates.map((d, i) => `<tr><td>${d}</td><td>${fmt(s.lstm[i])}</td><td>${fmt(s.tcn[i])}</td><td><b>${fmt(s.ai[i])}</b></td>${S.rain ? "" : `<td>${fmt(g.glofas[i])}</td>`}</tr>`).join("");
+      <span class="muted small">Today's flow ${fmt(past[n - 1])} m³/s (GloFAS) · flood levels: 2-year ${fmt(t.T2)}, 5-year ${fmt(t.T5)}, 10-year ${fmt(t.T10)} m³/s</span>
+      ${g.real ? `<br><span class="small" style="color:#ffb3c4">Real measured flow, ${esc(g.real.station)}: ${g.real.latest ? `<b>${fmt(g.real.latest.q)} m³/s</b> on ${g.real.latest.date}` : "no report for today or yesterday"} · AI forecast of the real flow in 7 days: <b>${fmt(g.real.forecast[6])} m³/s</b></span>` : ""}`;
+    $("fcTable").innerHTML = `<tr><th>Day</th><th>LSTM</th><th>TCN</th><th>AI forecast</th>${S.rain ? "" : "<th>GloFAS</th>"}${rl ? '<th style="color:#ffb3c4">Real flow (AI)</th>' : ""}</tr>` +
+      g.dates.map((d, i) => `<tr><td>${d}</td><td>${fmt(s.lstm[i])}</td><td>${fmt(s.tcn[i])}</td><td><b>${fmt(s.ai[i])}</b></td>${S.rain ? "" : `<td>${fmt(g.glofas[i])}</td>`}${rl ? `<td>${fmt(rl.forecast[i])}</td>` : ""}</tr>`).join("");
     $("rainVal").textContent = `${RAIN[S.rain]} mm`;
     $("whatifNote").textContent = S.rain ? `Both models were run again with ${RAIN[S.rain]} mm of extra rain spread over the next 3 days across the catchment. GloFAS is hidden because it was not re-run.`
       : "Runs the real models with extra rain added to their input. Move the slider to see how each model reacts.";
@@ -136,10 +141,32 @@
       <div class="muted small">Water level above low flow, from the 2D model during the 2010-type flood (rising and falling). This is how the AI's flow forecast can be turned into a water level.</div>`;
   }
 
+  // ------------------------------------------------------------------ 1b. checked against real flows (IRSA)
+  const STN = { tarbela_inflow: "Indus: Tarbela inflow", kabul_nowshera: "Kabul at Nowshera", mangla_inflow: "Jhelum: Mangla inflow", marala: "Chenab at Marala" };
+  const RM = [["AI forecast (trained on GloFAS)", "AI trained on GloFAS only"], ["Fine-tuned on real flows", "AI fine-tuned on IRSA"],
+    ["Fine-tuned change applied to today's real flow", "AI fine-tuned + today's IRSA flow (used in the app)"], ["No change (today's real flow)", "No change (today's IRSA flow)"]];
+  function realCheck(rc) {
+    const n = Object.values(rc.days)[0];
+    $("realLead").innerHTML = `IRSA (Indus River System Authority) publishes the <b>real measured flow</b> at the rim stations once a day but keeps only about 8 days online. We collected <b>${n} daily reports</b> (${rc.first} to ${rc.last}) from copies saved by the Internet Archive and from IRSA's site; each one is kept only if its four stations add up to the total printed on the report. The daily update now saves every new report, so the real record grows each day. The models were fine-tuned on real flows up to 2023, stopped using 2024, and tested on 2025–2026 only.`;
+    $("realSame").innerHTML = `<tr><th rowspan="2">Station</th><th rowspan="2">Days</th><th rowspan="2">GloFAS vs real (average)</th><th colspan="2">Typical error, 2025–2026</th></tr><tr><th>GloFAS</th><th>converted*</th></tr>` +
+      Object.entries(rc.same_day).map(([st, v]) => { const g = v.test_days_glofas.typical_error_pct, c = v.test_days_glofas_mapped.typical_error_pct;
+        return `<tr><td>${esc(STN[st] || st)}</td><td>${v.all_days.n}</td><td>${v.all_days.bias_pct > 0 ? "+" : ""}${v.all_days.bias_pct}%</td><td class="${g <= c ? "best" : ""}">${g}%</td><td class="${c < g ? "best" : ""}">${c}%</td></tr>`; }).join("");
+    const cols = [["lead1", "1 day"], ["lead3", "3 days"], ["lead7", "7 days"], ["lead3_flood_season", "Jun–Sep, 3 days"]];
+    const best = {};
+    cols.forEach(([c]) => { best[c] = Math.min(...RM.map(([k]) => (rc.forecast_summary[c][k] || {}).mean_typical_error_pct ?? 1e9)); });
+    $("realFc").innerHTML = `<tr><th>Typical error · NSE</th>${cols.map(([, l]) => `<th>${l}</th>`).join("")}</tr>` +
+      RM.map(([k, lab]) => `<tr><td>${esc(lab)}</td>${cols.map(([c]) => { const v = rc.forecast_summary[c][k] || {};
+        return `<td class="${v.mean_typical_error_pct === best[c] ? "best" : ""}">${v.mean_typical_error_pct ?? "–"}% · ${v.mean_NSE ?? "–"}</td>`; }).join("")}</tr>`).join("") +
+      `<tr><td class="muted small">Test days (4 stations)</td>${cols.map(([c]) => `<td class="muted small">${rc.forecast_summary[c][RM[0][0]].days}</td>`).join("")}</tr>`;
+    $("realNote").innerHTML = `GloFAS reads lower than the real flow at all four stations. *Converted with a simple fit learned on reports up to 2023, scored on 2025–2026. Typical error = median of |forecast − real| ÷ real (lowest in green); NSE: 1 = perfect. Forecasts are scored on the same test days for every method, days on which today's real flow was also known. The archive is patchy (about 40 days a year, fewer in the flood season), so these scores are indicative and will firm up as the daily record grows. In the live forecast, the models can still drift upward at low winter flows (weather-input mismatch; see Honest limits).`;
+    $("sec-real").hidden = false;
+  }
+
   // ------------------------------------------------------------------ init
   (async () => {
-    const [fc, m, impacts, anim, unet, ex, yolo] = await Promise.all([get("data/model/river_forecast.json"), get("data/model/river_metrics.json"),
-      get("data/model/swat/impacts.json"), get("data/model/swat/anim.json"), get("data/model/unet/flood_maps.json"), get("data/model/unet/examples.json"), get("data/model/yolo/smoke.json")]);
+    const [fc, m, impacts, anim, unet, ex, yolo, rc] = await Promise.all([get("data/model/river_forecast.json"), get("data/model/river_metrics.json"),
+      get("data/model/swat/impacts.json"), get("data/model/swat/anim.json"), get("data/model/unet/flood_maps.json"), get("data/model/unet/examples.json"), get("data/model/yolo/smoke.json"), get("data/model/irsa_check.json")]);
+    if (rc) realCheck(rc);
     $("issued").textContent = fc ? `forecast issued ${fc.issued}` : "forecast not available";
 
     if (fc && m) {

@@ -1,0 +1,22 @@
+{
+ "indus_besham": {
+  "a": 0.8284945962684984,
+  "b": 0.9246926351171745,
+  "station": "tarbela_inflow"
+ },
+ "kabul_nowshera": {
+  "a": 1.7003839862860606,
+  "b": 0.7735617396586517,
+  "station": "kabul_nowshera"
+ },
+ "jhelum_kohala": {
+  "a": -0.8043627872353796,
+  "b": 1.180798016379608,
+  "station": "mangla_inflow"
+ },
+ "chenab_marala": {
+  "a": 1.060578825240479,
+  "b": 0.9020358973050019,
+  "station": "marala"
+ }
+}
