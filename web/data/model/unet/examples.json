@@ -1,1 +1,1 @@
-[{"unet_iou": 0.783, "threshold_iou": 0.689}, {"unet_iou": 0.88, "threshold_iou": 0.888}, {"unet_iou": 0.933, "threshold_iou": 0.588}, {"unet_iou": 0.364, "threshold_iou": 0.307}]
+[{"unet_iou": 0.78, "threshold_iou": 0.689}, {"unet_iou": 0.873, "threshold_iou": 0.888}, {"unet_iou": 0.938, "threshold_iou": 0.588}, {"unet_iou": 0.351, "threshold_iou": 0.307}]

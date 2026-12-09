@@ -1,0 +1,32 @@
+{
+ "rule": "keep if Sen1Floods11 test IoU drops by at most 0.02 and the wide-flood share found rises by at least 0.25",
+ "first_unet_test": {
+  "iou": 0.624,
+  "f1": 0.768,
+  "precision": 0.793,
+  "recall": 0.745
+ },
+ "adapted_unet_test": {
+  "iou": 0.648,
+  "f1": 0.787,
+  "precision": 0.78,
+  "recall": 0.794
+ },
+ "wide_flood_check": {
+  "image": "the Chenab flood between Marala and Khanki (Sentinel-1, 2025-08-28)",
+  "threshold_water_km2": 496.2,
+  "weights": {
+   "unet.pt": {
+    "unet_water_km2": 74.3,
+    "share_of_threshold_water_found": 0.105,
+    "iou_with_threshold": 0.101
+   },
+   "unet_adapt.pt": {
+    "unet_water_km2": 401.3,
+    "share_of_threshold_water_found": 0.553,
+    "iou_with_threshold": 0.441
+   }
+  }
+ },
+ "kept": true
+}

@@ -127,16 +127,22 @@ Microsoft's outlines cover few of its buildings.
 People = flooded buildings × people per building (WorldPop 2020 ÷ Microsoft buildings: 12.1 on the Chenab, 9.9 on the
 Kabul). The Chenab's floodplain (the bela) is kilometres wide, so even a 2-year flood covers much of it.
 
-**U-Net** (Sen1Floods11 hand-labelled test chips, 90 chips never seen in training): IoU 0.624, F1 0.768,
-precision 0.793, recall 0.745 — against IoU 0.447, F1 0.618 for the classic radar threshold (VV below −15 dB).
-Pakistan maps: Swat valley 31 Aug – 1 Sep 2022 (17.3 km² water), Chenab at Sialkot–Narowal 4 Sep 2025 (86.5 km²).
+**U-Net** (Sen1Floods11 hand-labelled test chips, 90 chips never seen in training): IoU 0.648, F1 0.787,
+precision 0.780, recall 0.794 — against IoU 0.447, F1 0.618 for the classic radar threshold (VV below −15 dB). The first
+version scored IoU 0.624 but, on wide floods in Planetary Computer RTC images, marked mostly the edges of the water.
+It was retrained in December 2026 on GitHub Actions with harder examples (random radar gain, speckle, coarser pixels;
+`unet.py adapt`, 20 passes from the first version's weights) and kept by a fixed rule (`unet.py adopt`: test IoU may drop
+by at most 0.02, and the share of a wide flood found must rise by at least 25 points):
 
-**U-Net on wide floods (December 2026 check):** on the Chenab flood of 28 Aug 2025 (Planetary Computer RTC image), the
-U-Net marked mostly the edges of the water: 74 km², where the classic threshold (VV below −15 dB) found 496 km², so it
-found only 10.5% of the threshold's water. Its Pakistan maps therefore undercount big floods, and the HAND maps are
-tuned on the threshold instead. A retrain with harder examples (random radar gain, speckle, coarser pixels; `unet.py
-adapt`) runs on GitHub Actions and is kept only if it stays as good on the Sen1Floods11 test chips and finds much more
-of the wide flood (`unet.py adopt`, result in `reports/unet_adapt_check.json`).
+| Chenab flood, Marala – Khanki, 28 Aug 2025 (radar threshold: 496 km² of water) | U-Net water | Share of the threshold's water found |
+|---|---|---|
+| First U-Net | 74 km² | 10.5% |
+| **Retrained U-Net (in use)** | 401 km² | **55.3%** |
+
+It still misses parts of the widest river channels, and part of what it adds lies outside the threshold's water (flooded
+fields or false water; there is no survey to tell), so the HAND maps stay tuned on the threshold.
+Pakistan maps with the retrained U-Net: Swat valley 31 Aug – 1 Sep 2022 (36.8 km² water; first U-Net 17.3 km²), Chenab at
+Sialkot–Narowal 4 Sep 2025 (211.2 km²; first U-Net 86.5 km²).
 
 **YOLO26-Seg**: fine-tuned on GitHub Actions (see "Training on GitHub Actions" below); scores in
 `reports/yolo_metrics.json` and on the AI Models page. Microsoft's outlines are an imperfect yardstick: they often join
@@ -162,6 +168,8 @@ ml/.venv/Scripts/python -I ml/src/exposure.py        # impacts + map overlays
 ml/.venv/Scripts/python -I ml/src/unet.py download   # Sen1Floods11 (about 1 GB)
 ml/.venv/Scripts/python -I ml/src/unet.py train
 ml/.venv/Scripts/python -I ml/src/unet.py infer      # Pakistan water maps from Sentinel-1
+ml/.venv/Scripts/python -I ml/src/unet.py adapt      # retrain with harder examples (better on GitHub Actions, see below)
+ml/.venv/Scripts/python -I ml/src/unet.py adopt      # wide-flood check; keeps the retrained U-Net only if it passes, redoes the maps
 ml/.venv/Scripts/python -I ml/src/hand_fim.py prep          # terrain, rivers, HAND, buildings, roads for the 3 reaches
 ml/.venv/Scripts/python -I ml/src/hand_fim.py observe       # radar flood on the tuning day (VV < -15 dB)
 ml/.venv/Scripts/python -I ml/src/hand_fim.py observe-check # radar flood on the check day
@@ -237,7 +245,8 @@ training run as a download for 14 days.
   and channels are not surveyed. The river channel is carved 3 m deep so it carries about a 2-year flood.
 - **Scenario flood sizes are scaled from a downstream gauge** (Munda) and are approximate.
 - **U-Net was trained on Sen1Floods11 (11 flood events worldwide)**, not on Pakistan; the Pakistan maps show water
-  seen by radar, including rivers and lakes, and the first U-Net found only the edges of a wide flood (see above).
+  seen by radar, including rivers and lakes. Its wide-flood check is against the classic threshold, not a survey, and the
+  retrained U-Net still misses parts of the widest river channels.
 - **HAND maps** were tuned on one radar image (Chenab) and checked on the day before; the Kabul map borrows the
   Chenab's setting, and embankments are not in the 30 m terrain. A flat 3 m water level does about as well on the
   Chenab's wide floodplain; HAND's value is that it works for any flow without a radar image.

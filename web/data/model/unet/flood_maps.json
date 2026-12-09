@@ -14,7 +14,7 @@
      72.52
     ]
    ],
-   "water_km2": 17.3,
+   "water_km2": 36.8,
    "grid_3857": [
     8015003.337115697,
     4112359.8235614197,
@@ -40,7 +40,7 @@
      74.95
     ]
    ],
-   "water_km2": 86.5,
+   "water_km2": 211.2,
    "grid_3857": [
     8276604.140479889,
     3769875.695081889,
@@ -54,10 +54,10 @@
   }
  ],
  "test": {
-  "iou": 0.624,
-  "f1": 0.768,
-  "precision": 0.793,
-  "recall": 0.745
+  "iou": 0.648,
+  "f1": 0.787,
+  "precision": 0.78,
+  "recall": 0.794
  },
  "baseline": {
   "iou": 0.447,
@@ -65,5 +65,12 @@
   "precision": 0.62,
   "recall": 0.616
  },
- "note": "Water seen by Sentinel-1 radar (rivers and lakes included). Trained on Sen1Floods11 hand labels; Planetary Computer RTC images converted to approximate sigma0."
+ "wide_flood": {
+  "image": "the Chenab flood between Marala and Khanki (Sentinel-1, 2025-08-28)",
+  "threshold_water_km2": 496.2,
+  "first_share": 0.105,
+  "adapted_share": 0.553,
+  "kept": true
+ },
+ "note": "Water seen by Sentinel-1 radar (rivers and lakes included). Trained on Sen1Floods11 hand labels; Planetary Computer RTC images converted to approximate sigma0. Retrained in December 2026 to find the inside of wide floods: on the Chenab flood between Marala and Khanki (Sentinel-1, 2025-08-28) it finds 55% of the water the classic radar threshold marks (496.2 km\u00b2); the first U-Net, which marked mostly the edges of the water, found 10%. It still misses parts of the widest river channels."
 }

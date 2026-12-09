@@ -288,7 +288,7 @@ def prob_from_db(net, db, T=512):
 
 # Wide-flood check (December 2026): on the Chenab flood of 28 Aug 2025 the first U-Net marked only the edges of the
 # water (74 km2) where the classic threshold found 496 km2. This compares weights on that image.
-CHECK = ("Chenab at Marala-Khanki", (73.90, 32.33, 74.55, 32.75), "2025-08-28T00:00:00Z/2025-08-28T23:59:59Z")
+CHECK = ("the Chenab flood between Marala and Khanki", (73.90, 32.33, 74.55, 32.75), "2025-08-28T00:00:00Z/2025-08-28T23:59:59Z")
 
 
 def _load(w):
@@ -306,7 +306,7 @@ def wide_flood_check(weights):
     _, _, dates, valid, db = got
     thr = (ndimage.uniform_filter(((db[0] < -15) & valid).astype(np.float32), 3) > 0.5) & valid
     km2 = (RES * math.cos(math.radians((bbox[1] + bbox[3]) / 2))) ** 2 / 1e6
-    out = {"image": f"{name}, Sentinel-1 {', '.join(dates)}", "threshold_water_km2": round(float(thr.sum() * km2), 1), "weights": {}}
+    out = {"image": f"{name} (Sentinel-1, {', '.join(dates)})", "threshold_water_km2": round(float(thr.sum() * km2), 1), "weights": {}}
     for w in weights:
         m = (prob_from_db(_load(w), db) > 0.5) & valid
         out["weights"][os.path.basename(w)] = {"unet_water_km2": round(float(m.sum() * km2), 1),
@@ -377,7 +377,8 @@ def infer(check=None):
                 "kept": check["kept"]}
         if check["kept"]:
             note += (f" Retrained in December 2026 to find the inside of wide floods: on {c['image']} it finds {round(new * 100)}% "
-                     f"of the water the classic radar threshold marks ({c['threshold_water_km2']} km²); the first U-Net found {round(first * 100)}%.")
+                     f"of the water the classic radar threshold marks ({c['threshold_water_km2']} km²); the first U-Net, which marked mostly "
+                     f"the edges of the water, found {round(first * 100)}%. It still misses parts of the widest river channels.")
         else:
             note += (f" Be careful: on wide floods in these images the U-Net marks mostly the edges of the water. On {c['image']} it "
                      f"found {round(first * 100)}% of the water the classic radar threshold marks ({c['threshold_water_km2']} km²), so these maps "
