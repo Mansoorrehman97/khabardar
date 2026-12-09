@@ -1,0 +1,101 @@
+{
+ "model": "YOLO26n-seg, fine-tuned from the COCO weights",
+ "classes": [
+  "building"
+ ],
+ "images": "Maxar Open Data Program, Pakistan floods 2022 (WorldView-2/3, GeoEye-1; CC BY-NC 4.0)",
+ "labels": "Microsoft Global ML Building Footprints (ODbL)",
+ "epochs": 45,
+ "imgsz": 640,
+ "chips": {
+  "train": 351,
+  "val": 100,
+  "test": 120
+ },
+ "objects": {
+  "train": 12371,
+  "val": 5401,
+  "test": 5960
+ },
+ "acquisitions": {
+  "104001007CADF600": {
+   "place": "Nowshera, Kabul river (WV-3, 23 Sep 2022)",
+   "split": "test",
+   "tiles": 4,
+   "buildings": 29898
+  },
+  "10300100DA086700": {
+   "place": "Swat valley (WV-2, 5 Oct 2022)",
+   "split": "val",
+   "tiles": 4,
+   "buildings": 42282
+  },
+  "10300100DAB84400": {
+   "place": "Swat valley, Madyan side (WV-2, 14 Sep 2022)",
+   "split": "train",
+   "tiles": 4,
+   "buildings": 31068
+  },
+  "104001007D711B00": {
+   "place": "Mardan district (WV-3, 18 Sep 2022)",
+   "split": "train",
+   "tiles": 4,
+   "buildings": 48874
+  },
+  "104001007B8FCA00": {
+   "place": "Charsadda district (WV-3, 7 Oct 2022)",
+   "split": "train",
+   "tiles": 4,
+   "buildings": 15879
+  },
+  "105001002F3E6400": {
+   "place": "Upper Swat (GeoEye-1, 8 Oct 2022)",
+   "split": "train",
+   "tiles": 0,
+   "buildings": 0
+  },
+  "105001002F4D9B00": {
+   "place": "Upper Swat, Kalam side (GeoEye-1, 11 Oct 2022)",
+   "split": "train",
+   "tiles": 4,
+   "buildings": 4832
+  },
+  "105001002F4D9C00": {
+   "place": "Upper Swat (GeoEye-1, 11 Oct 2022)",
+   "split": "train",
+   "tiles": 4,
+   "buildings": 2839
+  },
+  "105001002F4D9A00": {
+   "place": "Upper Swat (GeoEye-1, 11 Oct 2022)",
+   "split": "train",
+   "tiles": 0,
+   "buildings": 0
+  }
+ },
+ "label_note": "The labels are Microsoft's own AI outlines, not a survey. They often join touching houses into one block, and in some places sit a few metres off Maxar's image (about 4 m at Charsadda; within 1 m at Nowshera, the test town). The per-building score (mAP50) needs each building matched one to one, so it reads low even where YOLO's outline sits on the roof; the pixel overlap measures the building area found.",
+ "val": {
+  "mask_map50": 0.057,
+  "mask_map50_95": 0.013,
+  "mask_precision": 0.151,
+  "mask_recall": 0.127,
+  "box_map50": 0.103,
+  "pixel_iou": 0.219,
+  "pixel_precision": 0.665,
+  "pixel_recall": 0.246,
+  "buildings_labelled": 5401,
+  "buildings_found": 1434
+ },
+ "test": {
+  "mask_map50": 0.298,
+  "mask_map50_95": 0.09,
+  "mask_precision": 0.406,
+  "mask_recall": 0.374,
+  "box_map50": 0.348,
+  "pixel_iou": 0.341,
+  "pixel_precision": 0.767,
+  "pixel_recall": 0.38,
+  "buildings_labelled": 5960,
+  "buildings_found": 1901
+ }
+}
