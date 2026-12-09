@@ -192,11 +192,22 @@ AREAS = [  # area, bbox (lon_min, lat_min, lon_max, lat_max), date window
 RES = 30.0          # Web-Mercator metres per pixel for the Pakistan maps
 
 
+def pc_json(req, tries=6):
+    """JSON from Planetary Computer; its servers sometimes answer 502/503 for a moment, so wait and try again."""
+    for i in range(tries):
+        try:
+            return json.load(urllib.request.urlopen(req, timeout=120))
+        except Exception as e:
+            if i == tries - 1:
+                raise
+            print("  Planetary Computer busy, retrying:", str(e)[:80], flush=True); time.sleep(20 * (i + 1))
+
+
 def pc_items(bbox, dt):
     q = json.dumps({"collections": ["sentinel-1-rtc"], "bbox": list(bbox), "datetime": dt, "limit": 20}).encode()
     req = urllib.request.Request("https://planetarycomputer.microsoft.com/api/stac/v1/search", data=q,
                                  headers={**UA, "Content-Type": "application/json"})
-    return json.load(urllib.request.urlopen(req, timeout=120))["features"]
+    return pc_json(req)["features"]
 
 
 def water_map(bbox, dt, net=None, res=RES, return_db=False):
@@ -212,8 +223,7 @@ def water_map(bbox, dt, net=None, res=RES, return_db=False):
         net = UNet(); net.load_state_dict(torch.load(wpath, weights_only=True)); net.eval()
 
     def new_token():
-        return json.load(urllib.request.urlopen(urllib.request.Request(
-            "https://planetarycomputer.microsoft.com/api/sas/v1/token/sentinel-1-rtc", headers=UA), timeout=60))["token"]
+        return pc_json(urllib.request.Request("https://planetarycomputer.microsoft.com/api/sas/v1/token/sentinel-1-rtc", headers=UA))["token"]
     token = new_token()
     items = pc_items(bbox, dt)
     print("  scenes", len(items), flush=True)

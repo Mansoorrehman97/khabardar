@@ -24,9 +24,9 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: train-models
-  cancel-in-progress: true
+concurrency:                  # each request runs on its own, so a U-Net-only run does not stop a YOLO run
+  group: train-models-${{ github.run_id }}
+  cancel-in-progress: false
 
 jobs:
   plan:

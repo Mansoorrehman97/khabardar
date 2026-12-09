@@ -1,7 +1,7 @@
 # Edit this file and push to main to train the heavy AI models on GitHub's free runners
 # (.github/workflows/train-models.yml). The results are committed back to the repo when training ends.
 # models: yolo, unet or both.  yolo_hours: time limit for YOLO training (a GitHub job may run at most 6 hours).
-models: both
+models: unet
 yolo_hours: 4.3
 unet_epochs: 20
-request: 2026-12-09, first training run on GitHub Actions
+request: 2026-12-09, U-Net again (Planetary Computer answered 502 during the wide-flood check)
