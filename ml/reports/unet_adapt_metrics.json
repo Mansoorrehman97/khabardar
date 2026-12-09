@@ -1,0 +1,20 @@
+{
+ "test": {
+  "iou": 0.648,
+  "f1": 0.787,
+  "precision": 0.78,
+  "recall": 0.794
+ },
+ "val_best_iou": 0.628,
+ "baseline_threshold_vv_-15dB": {
+  "iou": 0.447,
+  "f1": 0.618,
+  "precision": 0.62,
+  "recall": 0.616
+ },
+ "chips": {
+  "train": 252,
+  "valid": 89,
+  "test": 90
+ }
+}
