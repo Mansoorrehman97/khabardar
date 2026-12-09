@@ -154,7 +154,22 @@ jobs:
           set -o pipefail
           python -u -I -W ignore ml/src/unet.py adapt 2>&1 | tee unet_adapt.log
 
+      - name: Save the retrained U-Net as a candidate (ml/models/unet_adapt.pt)
+        run: |
+          cp ml/runs/unet_adapt.pt ml/models/unet_adapt.pt
+          echo "::notice title=U-Net retrained::$(python -c 'import json; print(json.load(open("ml/reports/unet_adapt_metrics.json"))["test"])')"
+          git config user.name "khabardar-training-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f ml/models/unet_adapt.pt ml/reports/unet_adapt_metrics.json
+          git commit -m "Retrained U-Net candidate from GitHub Actions (wide-flood check still to run)"
+          for i in 1 2 3 4 5; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep $((i * 15)); done
+          exit 1
+
+      # Planetary Computer sometimes refuses GitHub's machines (HTTP 502). Then run "python -I ml/src/unet.py adopt"
+      # on a laptop: it reads the candidate above and needs only a short download, no training.
       - name: Wide-flood check; keep the new U-Net only if it passes; redo the Pakistan maps
+        id: adopt
+        continue-on-error: true
         run: |
           set -o pipefail
           python -u -I -W ignore ml/src/unet.py adopt 2>&1 | tee unet_adopt.log
@@ -162,9 +177,11 @@ jobs:
           echo "::notice title=U-Net decision::$(python -c 'import json; d = json.load(open("ml/reports/unet_adapt_check.json")); print("kept" if d["kept"] else "not kept", "| test IoU first", d["first_unet_test"]["iou"], "adapted", d["adapted_unet_test"]["iou"], "| wide flood", d["wide_flood_check"]["weights"])')"
 
       - name: Commit the results
+        if: steps.adopt.outcome == 'success'
         run: |
           git config user.name "khabardar-training-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q --cached ml/models/unet_adapt.pt
           git add ml/reports/unet_adapt_metrics.json ml/reports/unet_adapt_check.json ml/reports/unet_metrics.json web/data/model/unet/
           git add -f ml/models/unet.pt
           git commit -m "Retrain the U-Net on GitHub Actions and check it on a wide flood"

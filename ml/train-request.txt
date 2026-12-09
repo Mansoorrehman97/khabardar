@@ -4,4 +4,4 @@
 models: unet
 yolo_hours: 4.3
 unet_epochs: 20
-request: 2026-12-09, U-Net again (Planetary Computer answered 502 during the wide-flood check)
+request: 2026-12-09, U-Net again; the runner saves the candidate first (Planetary Computer refuses GitHub's machines)

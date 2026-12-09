@@ -324,6 +324,9 @@ def adopt():
     old_m = json.load(open(os.path.join(rep, "unet_metrics.json")))
     new_m = json.load(open(os.path.join(rep, "unet_adapt_metrics.json")))
     old_w, new_w = os.path.join(WEIGHTS, "unet.pt"), os.path.join(RUNS, "unet_adapt.pt")
+    cand = os.path.join(WEIGHTS, "unet_adapt.pt")       # candidate committed by the GitHub training run
+    if os.path.exists(cand):
+        shutil.move(cand, new_w)
     chk = wide_flood_check([old_w, new_w])
     so = chk["weights"]["unet.pt"]["share_of_threshold_water_found"]
     sn = chk["weights"]["unet_adapt.pt"]["share_of_threshold_water_found"]
