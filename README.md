@@ -329,8 +329,9 @@ The `ml/` folder adds AI and physics models on top of the same app (details, dat
 - **U-Net** maps water from Sentinel-1 radar images, which see through clouds. Retrained on GitHub Actions in December
   2026, it now finds the inside of wide floods too: 55% of the radar-threshold water on the August 2025 Chenab flood,
   against 10.5% for the first version.
-- **YOLO26-Seg** outlines buildings in high-resolution satellite images; it was fine-tuned on free Maxar images of the
-  2022 floods and tested on Nowshera, a town it never saw.
+- **YOLO26-Seg** outlines buildings in high-resolution satellite images. Fine-tuned on GitHub Actions on free Maxar
+  images of the 2022 floods, it was tested on Nowshera, a town it never saw: it marks 74% of the labelled building area,
+  71% of what it marks is building, and it drew 5,805 outlines where the labels have 5,960 buildings.
 
 The models run offline and write files to `web/data/model/`. If those files are missing, the app works as before.
 

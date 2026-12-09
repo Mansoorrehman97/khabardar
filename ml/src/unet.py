@@ -367,8 +367,7 @@ def infer(check=None):
     cp = os.path.join(ROOT, "reports", "unet_adapt_check.json")
     if check is None and os.path.exists(cp):
         check = json.load(open(cp))
-    note = ("Water seen by Sentinel-1 radar (rivers and lakes included). Trained on Sen1Floods11 hand labels; "
-            "Planetary Computer RTC images converted to approximate sigma0.")
+    note = "Trained on Sen1Floods11 hand labels; Planetary Computer RTC images converted to approximate sigma0."
     wide = None
     if check:
         c = check["wide_flood_check"]; w = c["weights"]

@@ -144,10 +144,21 @@ fields or false water; there is no survey to tell), so the HAND maps stay tuned 
 Pakistan maps with the retrained U-Net: Swat valley 31 Aug – 1 Sep 2022 (36.8 km² water; first U-Net 17.3 km²), Chenab at
 Sialkot–Narowal 4 Sep 2025 (211.2 km²; first U-Net 86.5 km²).
 
-**YOLO26-Seg**: fine-tuned on GitHub Actions (see "Training on GitHub Actions" below); scores in
-`reports/yolo_metrics.json` and on the AI Models page. Microsoft's outlines are an imperfect yardstick: they often join
-touching houses into one block, and sit about 4 m off Maxar's image at Charsadda (within 1 m at Nowshera, the test
-town), so the per-building score reads low; the page also gives the pixel overlap of building area.
+**YOLO26-Seg** (buildings; fine-tuned on GitHub Actions for 45 passes at 640 px, see "Training on GitHub Actions"
+below). Images: Maxar Open Data of the 2022 floods; labels: Microsoft's building outlines. Split by place: trained on Swat,
+Mardan and Charsadda (351 chips, 12,371 buildings), validated on another Swat image (100 chips), tested on Nowshera
+(120 chips, 5,960 buildings), which it never saw:
+
+| Place | Building-area overlap (IoU) | Area precision / recall | Outlines drawn / labelled | mAP50 (per building) |
+|---|---|---|---|---|
+| Validation: Swat | 0.47 | 0.63 / 0.66 | 6,644 / 5,401 | 0.06 |
+| **Test: Nowshera** | **0.57** | **0.71 / 0.74** | 5,805 / 5,960 | 0.30 |
+
+Outlines count at confidence 0.10 or more, a cut-off chosen on the validation place only (the best area F1 among
+cut-offs that draw at most 25% more outlines than labelled buildings); YOLO's scores run low on these images, and at the
+default 0.25 it finds only 38% of the test building area. Microsoft's outlines are an imperfect yardstick: they often
+join touching houses into one block, and sit about 4 m off Maxar's image at Charsadda (within 1 m at Nowshera), so the
+per-building mAP reads low, worst in Swat's dense old towns. Weights: `models/yolo_buildings.pt` (6.6 MB).
 
 ## Run it
 

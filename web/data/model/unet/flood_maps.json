@@ -72,5 +72,5 @@
   "adapted_share": 0.553,
   "kept": true
  },
- "note": "Water seen by Sentinel-1 radar (rivers and lakes included). Trained on Sen1Floods11 hand labels; Planetary Computer RTC images converted to approximate sigma0. Retrained in December 2026 to find the inside of wide floods: on the Chenab flood between Marala and Khanki (Sentinel-1, 2025-08-28) it finds 55% of the water the classic radar threshold marks (496.2 km\u00b2); the first U-Net, which marked mostly the edges of the water, found 10%. It still misses parts of the widest river channels."
+ "note": "Trained on Sen1Floods11 hand labels; Planetary Computer RTC images converted to approximate sigma0. Retrained in December 2026 to find the inside of wide floods: on the Chenab flood between Marala and Khanki (Sentinel-1, 2025-08-28) it finds 55% of the water the classic radar threshold marks (496.2 km\u00b2); the first U-Net, which marked mostly the edges of the water, found 10%. It still misses parts of the widest river channels."
 }

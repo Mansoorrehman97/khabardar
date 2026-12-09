@@ -72,42 +72,67 @@ def evaluate(data_yaml, weights=None, imgsz=512):
     # Building AREA agreement, pixel by pixel. mAP needs each building matched one to one (overlap above 50%), but
     # Microsoft's outlines often join several touching houses into one block and can sit a few metres off Maxar's image,
     # so a per-building score punishes outlines that are right on the roof. Pixel overlap is the fairer second measure.
-    for split in ("val", "test"):
+    # YOLO's confidence scores run low on these images, so the cut-off is chosen on the VALIDATION place only (never on
+    # the test town): the best area F1 among cut-offs that draw at most 25% more outlines than there are labelled buildings.
+    CONFS = [0.05, 0.1, 0.15, 0.2, 0.25]
+
+    def pixel_scores(split):
         ld, idr = os.path.join(root, "labels", split), os.path.join(root, "images", split)
-        tp = fp = fn = 0; n_lab = n_pred = 0
+        acc = {c: [0, 0, 0, 0] for c in CONFS}; n_lab = 0
         for f in sorted(os.listdir(ld)):
             im = Image.open(os.path.join(idr, f[:-4] + ".jpg")).convert("RGB"); S = im.size[0]
             L = Image.new("L", (S, S), 0); d = ImageDraw.Draw(L)
             for line in open(os.path.join(ld, f)):
                 v = [float(x) * S for x in line.split()[1:]]
                 if len(v) >= 6: d.polygon(list(zip(v[0::2], v[1::2])), fill=1); n_lab += 1
-            P = Image.new("L", (S, S), 0); d = ImageDraw.Draw(P)
-            p = m.predict(im, imgsz=imgsz, conf=0.25, verbose=False, max_det=1000)[0]
-            for poly in (p.masks.xy if p.masks is not None else []):
-                if len(poly) >= 3: d.polygon([tuple(map(float, q)) for q in poly], fill=1); n_pred += 1
-            L, P = np.array(L, bool), np.array(P, bool)
-            tp += int((L & P).sum()); fp += int((P & ~L).sum()); fn += int((L & ~P).sum())
-        res[split].update({"pixel_iou": round(tp / max(1, tp + fp + fn), 3), "pixel_precision": round(tp / max(1, tp + fp), 3),
-                           "pixel_recall": round(tp / max(1, tp + fn), 3), "buildings_labelled": n_lab, "buildings_found": n_pred})
-        print(split, "pixels", res[split], flush=True)
+            L = np.array(L, bool)
+            p = m.predict(im, imgsz=imgsz, conf=min(CONFS), verbose=False, max_det=1000)[0]
+            polys = list(p.masks.xy) if p.masks is not None else []
+            cf = p.boxes.conf.numpy() if p.masks is not None else []
+            for c in CONFS:
+                P = Image.new("L", (S, S), 0); d = ImageDraw.Draw(P); n = 0
+                for poly, k in zip(polys, cf):
+                    if k >= c and len(poly) >= 3: d.polygon([tuple(map(float, q)) for q in poly], fill=1); n += 1
+                P = np.array(P, bool); t = acc[c]
+                t[0] += int((L & P).sum()); t[1] += int((P & ~L).sum()); t[2] += int((L & ~P).sum()); t[3] += n
+        out = {}
+        for c, (tp, fp, fn, n) in acc.items():
+            pr, rc = tp / max(1, tp + fp), tp / max(1, tp + fn)
+            out[c] = {"pixel_iou": round(tp / max(1, tp + fp + fn), 3), "pixel_precision": round(pr, 3), "pixel_recall": round(rc, 3),
+                      "pixel_f1": round(2 * pr * rc / max(1e-9, pr + rc), 3), "buildings_labelled": n_lab, "buildings_found": n}
+        return out
+
+    pv = pixel_scores("val")
+    ok = [c for c in CONFS if pv[c]["buildings_found"] <= 1.25 * pv[c]["buildings_labelled"]] or CONFS[-1:]
+    conf = max(ok, key=lambda c: pv[c]["pixel_f1"])
+    pt = pixel_scores("test")
+    res["val"].update(pv[conf]); res["test"].update(pt[conf])
+    res["conf_sweep_val"] = {str(c): v for c, v in pv.items()}
+    print("chosen cut-off", conf, "| val", pv[conf], "| test", pt[conf], flush=True)
     meta = json.load(open(os.path.join(root, "meta.json")))
     args = {}
+    prev = os.path.join(OUT_WEB, "yolo", "metrics.json")
     ap = os.path.join(OUT, "train", "args.yaml")
-    if os.path.exists(ap):
+    if weights and os.path.exists(prev):     # re-scoring published weights: keep the facts of the run that trained them
+        pm = json.load(open(prev)); args = {"epochs": str(pm.get("epochs", 0)), "imgsz": str(pm.get("imgsz", 640))}
+    elif os.path.exists(ap):
         for line in open(ap):
             k, _, v = line.partition(":"); args[k.strip()] = v.strip()
     rc = os.path.join(OUT, "train", "results.csv")          # epochs actually run (a time limit can end training early)
-    if os.path.exists(rc):
+    if not weights and os.path.exists(rc):
         args["epochs"] = str(max(0, sum(1 for _ in open(rc)) - 1))
     out = {"model": "YOLO26n-seg, fine-tuned from the COCO weights", "classes": ["building"],
            "images": "Maxar Open Data Program, Pakistan floods 2022 (WorldView-2/3, GeoEye-1; CC BY-NC 4.0)",
            "labels": "Microsoft Global ML Building Footprints (ODbL)", "epochs": int(args.get("epochs", 0) or 0),
-           "imgsz": int(args.get("imgsz", 640) or 640), "chips": meta["chips"], "objects": meta["objects"],
+           "imgsz": int(args.get("imgsz", 640) or 640), "conf": conf,
+           "conf_rule": "chosen on the validation place (Swat): best building-area F1 among cut-offs that draw at most 25% more outlines than labelled buildings",
+           "chips": meta["chips"], "objects": meta["objects"],
            "acquisitions": meta["acquisitions"],
            "label_note": ("The labels are Microsoft's own AI outlines, not a survey. They often join touching houses into one block, "
                           "and in some places sit a few metres off Maxar's image (about 4 m at Charsadda; within 1 m at Nowshera, "
                           "the test town). The per-building score (mAP50) needs each building matched one to one, so it reads low "
-                          "even where YOLO's outline sits on the roof; the pixel overlap measures the building area found."), **res}
+                          "even where YOLO's outline sits on the roof; the pixel overlap measures the building area found."),
+           **{k: v for k, v in res.items() if k in ("val", "test")}, "conf_sweep_val": res["conf_sweep_val"]}
     # demo picture from three test chips with the most buildings
     lab_dir, img_dir = os.path.join(root, "labels", "test"), os.path.join(root, "images", "test")
     names = sorted(os.listdir(lab_dir), key=lambda f: -sum(1 for _ in open(os.path.join(lab_dir, f))))[:3]
@@ -119,7 +144,7 @@ def evaluate(data_yaml, weights=None, imgsz=512):
             v = [float(x) * S for x in line.split()[1:]]
             if len(v) >= 6: d.polygon(list(zip(v[0::2], v[1::2])), outline=(255, 210, 0), width=2)
         pr = im.copy(); d = ImageDraw.Draw(pr)
-        p = m.predict(im, imgsz=imgsz, conf=0.25, verbose=False)[0]
+        p = m.predict(im, imgsz=imgsz, conf=conf, verbose=False, max_det=1000)[0]
         n = 0
         for poly in (p.masks.xy if p.masks is not None else []):
             if len(poly) >= 3: d.polygon([tuple(map(float, q)) for q in poly], outline=(0, 230, 255), width=2); n += 1
@@ -138,9 +163,14 @@ def evaluate(data_yaml, weights=None, imgsz=512):
     print("written", web)
 
 
-def detect(image, weights=None, tile=1024, conf=0.35):
-    """Detect on a (possibly huge) GeoTIFF by tiling; returns a GeoJSON FeatureCollection in WGS84."""
+def detect(image, weights=None, tile=1024, conf=None):
+    """Detect on a (possibly huge) GeoTIFF by tiling; returns a GeoJSON FeatureCollection in WGS84. The confidence
+    cut-off defaults to the one chosen on the validation place by evaluate()."""
     import numpy as np
+    if conf is None:
+        mp = os.path.join(OUT_WEB, "yolo", "metrics.json")
+        conf = json.load(open(mp)).get("conf", 0.25) if os.path.exists(mp) else 0.25
+    conf = float(conf)
     pub = os.path.join(WEIGHTS, "yolo_buildings.pt")
     m = _model(weights or (pub if os.path.exists(pub) else os.path.join(OUT, "train", "weights", "best.pt")))
     feats = []

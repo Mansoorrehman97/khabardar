@@ -7,6 +7,8 @@
  "labels": "Microsoft Global ML Building Footprints (ODbL)",
  "epochs": 45,
  "imgsz": 640,
+ "conf": 0.1,
+ "conf_rule": "chosen on the validation place (Swat): best building-area F1 among cut-offs that draw at most 25% more outlines than labelled buildings",
  "chips": {
   "train": 351,
   "val": 100,
@@ -80,11 +82,12 @@
   "mask_precision": 0.151,
   "mask_recall": 0.127,
   "box_map50": 0.103,
-  "pixel_iou": 0.219,
-  "pixel_precision": 0.665,
-  "pixel_recall": 0.246,
+  "pixel_iou": 0.471,
+  "pixel_precision": 0.625,
+  "pixel_recall": 0.657,
+  "pixel_f1": 0.64,
   "buildings_labelled": 5401,
-  "buildings_found": 1434
+  "buildings_found": 6644
  },
  "test": {
   "mask_map50": 0.298,
@@ -92,10 +95,53 @@
   "mask_precision": 0.406,
   "mask_recall": 0.374,
   "box_map50": 0.348,
-  "pixel_iou": 0.341,
-  "pixel_precision": 0.767,
-  "pixel_recall": 0.38,
+  "pixel_iou": 0.567,
+  "pixel_precision": 0.706,
+  "pixel_recall": 0.742,
+  "pixel_f1": 0.724,
   "buildings_labelled": 5960,
-  "buildings_found": 1901
+  "buildings_found": 5805
+ },
+ "conf_sweep_val": {
+  "0.05": {
+   "pixel_iou": 0.517,
+   "pixel_precision": 0.598,
+   "pixel_recall": 0.793,
+   "pixel_f1": 0.682,
+   "buildings_labelled": 5401,
+   "buildings_found": 13525
+  },
+  "0.1": {
+   "pixel_iou": 0.471,
+   "pixel_precision": 0.625,
+   "pixel_recall": 0.657,
+   "pixel_f1": 0.64,
+   "buildings_labelled": 5401,
+   "buildings_found": 6644
+  },
+  "0.15": {
+   "pixel_iou": 0.385,
+   "pixel_precision": 0.643,
+   "pixel_recall": 0.49,
+   "pixel_f1": 0.556,
+   "buildings_labelled": 5401,
+   "buildings_found": 3841
+  },
+  "0.2": {
+   "pixel_iou": 0.293,
+   "pixel_precision": 0.655,
+   "pixel_recall": 0.346,
+   "pixel_f1": 0.453,
+   "buildings_labelled": 5401,
+   "buildings_found": 2317
+  },
+  "0.25": {
+   "pixel_iou": 0.219,
+   "pixel_precision": 0.665,
+   "pixel_recall": 0.246,
+   "pixel_f1": 0.359,
+   "buildings_labelled": 5401,
+   "buildings_found": 1434
+  }
  }
 }
