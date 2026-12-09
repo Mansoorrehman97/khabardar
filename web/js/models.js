@@ -141,6 +141,72 @@
       <div class="muted small">Water level above low flow, from the 2D model during the 2010-type flood (rising and falling). This is how the AI's flow forecast can be turned into a water level.</div>`;
   }
 
+  // ------------------------------------------------------------------ 2b. HAND flood maps for the big rivers
+  function handMaps(hd) {
+    const H = { area: Object.keys(hd.areas)[0], scen: null };
+    $("sec-hand").hidden = false;          // show first: Leaflet needs the map's real size
+    const map = L.map("handMap", { scrollWheelZoom: false });
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "© OpenStreetMap contributors" }).addTo(map);
+    let depth = null, radar = null; const vl = L.layerGroup().addTo(map);
+    const pct = (x) => (x == null ? "–" : Math.round(x * 100) + "%");
+    const showScen = () => {
+      const a = hd.areas[H.area], s = a.scenarios.find((x) => x.scenario === H.scen) || a.scenarios[0]; H.scen = s.scenario;
+      document.querySelectorAll("#handScen button").forEach((b) => b.classList.toggle("on", b.dataset.s === H.scen));
+      if (depth) map.removeLayer(depth);
+      depth = L.imageOverlay("data/model/hand/" + s.png, s.bounds, { opacity: 0.95, interactive: false }).addTo(map);
+      if (radar) radar.bringToFront();
+      vl.clearLayers();
+      for (const v of s.villages) {
+        const c = colour(v.depth_m);
+        L.circleMarker([v.lat, v.lon], { radius: 6, color: "#0b1726", weight: 1.5, fillColor: `rgb(${c})`, fillOpacity: 1 })
+          .bindTooltip(`<b>${esc(v.name)}</b> (${esc(v.kind)})<br>water up to ${v.depth_m} m<br>${v.buildings_flooded} of ${v.buildings_total} buildings flooded`).addTo(vl);
+      }
+      $("handKpis").innerHTML = [[fmt(s.flow_m3s) + " m³/s", "river flow"], ["+" + s.level_m + " m", "water level above normal"], [s.flooded_km2 + " km²", "land flooded"],
+        [fmt(s.buildings), "buildings flooded"], [fmt(s.people), "people (estimate)"], [s.roads_km + " km", "main roads under water"],
+        [s.bridge_count, "bridges affected"], [fmt(s.cropland_ha) + " ha", "farmland flooded"], [s.village_count, "villages / towns"]]
+        .map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join("");
+      $("handVill").innerHTML = `<tr><th>Place</th><th>Depth</th><th>Buildings</th></tr>` + (s.villages.length
+        ? s.villages.map((v) => `<tr><td><b>${esc(v.name)}</b> <span class="muted small">${esc(v.kind)}</span></td><td>${v.depth_m} m</td><td>${v.buildings_flooded} / ${v.buildings_total}</td></tr>`).join("")
+        : `<tr><td colspan="3" class="muted">none</td></tr>`);
+      $("handBridges").textContent = s.bridge_count ? (s.bridges.join(" · ") || "") + (s.bridges_unnamed ? `${s.bridges.length ? " · plus " : ""}${s.bridges_unnamed} unnamed` : "") + ` (${s.bridge_count} OSM bridge sections; a dual carriageway counts twice)` : "none";
+    };
+    const showArea = () => {
+      const a = hd.areas[H.area];
+      document.querySelectorAll("#handAreas button").forEach((b) => b.classList.toggle("on", b.dataset.a === H.area));
+      if (radar) { map.removeLayer(radar); radar = null; }
+      $("handRadarBox").hidden = !a.radar; $("handRadar").checked = false;
+      $("handScen").innerHTML = a.scenarios.map((s) => `<button data-s="${esc(s.scenario)}">${esc(s.scenario)} · ${fmt(s.flow_m3s)} m³/s</button>`).join("");
+      if (!a.scenarios.some((s) => s.scenario === H.scen)) H.scen = a.scenarios[Math.min(2, a.scenarios.length - 1)].scenario;
+      map.fitBounds(a.scenarios[0].bounds);
+      showScen();
+      $("handTable").innerHTML = `<tr><th>${esc(a.title)}</th><th>Flow</th><th>Level</th><th>Flooded</th><th>Buildings</th><th>People (est.)</th><th>Main roads</th><th>Bridges</th><th>Farmland</th><th>Villages</th></tr>` +
+        a.scenarios.map((s) => `<tr><td><b>${esc(s.scenario)}</b></td><td>${fmt(s.flow_m3s)} m³/s</td><td>+${s.level_m} m</td><td>${s.flooded_km2} km²</td><td>${fmt(s.buildings)}</td><td>${fmt(s.people)}</td><td>${s.roads_km} km</td><td>${s.bridge_count}</td><td>${fmt(s.cropland_ha)} ha</td><td>${s.village_count}</td></tr>`).join("");
+      $("handNote").textContent = `Flows are on the GloFAS scale, the same scale as the app's forecast for ${a.gauge_name}; 2- to 25-year floods from the 1996–2026 GloFAS record (Gumbel fit). Roughness factor ${a.factor} (${a.factor_source}). ${a.caveat ? a.caveat + " " : ""} Reach about ${a.reach_km} km long, river slope ${(a.slope * 1000).toFixed(2)} m per km. People = ${a.people_method === "WorldPop 2020 in the flooded cells" ? "WorldPop 2020 estimate in the flooded cells" : `flooded buildings × ${a.people_per_building} people per building (WorldPop 2020 ÷ Microsoft buildings in the area)`}. ${a.buildings_note ? a.buildings_note + ". " : ""}${hd.method}.`;
+    };
+    $("handAreas").innerHTML = Object.entries(hd.areas).map(([k, a]) => `<button data-a="${k}">${esc(a.title.split(":")[0])}</button>`).join("");
+    $("handAreas").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { H.area = b.dataset.a; showArea(); } });
+    $("handScen").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { H.scen = b.dataset.s; showScen(); } });
+    $("handRadar").addEventListener("change", (e) => {
+      const a = hd.areas[H.area];
+      if (radar) { map.removeLayer(radar); radar = null; }
+      if (e.target.checked && a.radar) {
+        radar = L.imageOverlay("data/model/hand/" + a.radar.png, a.radar.bounds, { opacity: 0.75, interactive: false }).addTo(map);
+        const rs = a.scenarios.find((s) => /radar date/.test(s.scenario)); if (rs) { H.scen = rs.scenario; showScen(); }
+      }
+    });
+    const cal = Object.entries(hd.areas).filter(([, a]) => a.radar);
+    $("handCal").innerHTML = cal.length ? `<tr><th>River · radar image</th><th>Flow that day</th><th>Radar flood on land</th><th>HAND map, tuned</th><th>Flat height, best case</th><th>Check: another day</th></tr>` +
+      cal.map(([k, a]) => { const r = a.radar, ck = r.check;
+        const tuned = r.used ? `<td class="best">${pct(r.csi)}</td>` : `<td>${pct(r.csi)} <span class="muted small">not used: the water had drained</span></td>`;
+        const chk = ck ? `${pct(ck.csi)} <span class="muted small">(${esc(ck.dates.join(", "))}, ${fmt(ck.flow_m3s)} m³/s; flat height: ${pct(ck.csi_fixed_height_from_calibration)})</span>` : "–";
+        return `<tr><td><b>${esc(a.title.split(":")[0])}</b> <span class="muted small">${esc(r.dates.join(", "))}</span></td><td>${fmt(r.flow_m3s)} m³/s</td><td>${fmt(r.radar_water_land_km2)} km²</td>${tuned}<td>${pct(r.best_fixed_height_csi)} <span class="muted small">(below ${r.best_fixed_height_m} m)</span></td><td>${chk}</td></tr>`; }).join("") +
+      `<tr><td colspan="6" class="muted small">Score = critical success index on land: area flooded in both ÷ area flooded in either (the river itself is left out; 100% = perfect, 30–60% is usual for this kind of map). Radar water: ${esc(hd.radar_water || "")}; radar misses water under trees and in towns, and sees some wet fields as water. "Flat height" floods everything below one height above the river, picked with hindsight on the same image, as a yardstick. "Check" scores the tuned map on a radar image of another day, at that day's flow, which it was not tuned on.</td></tr>` : "";
+    const nm = Object.values(hd.not_mapped || {});
+    if (nm.length) $("handCal").innerHTML += `<tr><td colspan="6" class="muted small">${nm.map((x) => `<b>Not mapped: ${esc(x.title)}.</b> ${esc(x.why_not)}.`).join(" ")}</td></tr>`;
+    map.invalidateSize();
+    showArea();
+  }
+
   // ------------------------------------------------------------------ 1b. checked against real flows (IRSA)
   const STN = { tarbela_inflow: "Indus: Tarbela inflow", kabul_nowshera: "Kabul at Nowshera", mangla_inflow: "Jhelum: Mangla inflow", marala: "Chenab at Marala" };
   const RM = [["AI forecast (trained on GloFAS)", "AI trained on GloFAS only"], ["Fine-tuned on real flows", "AI fine-tuned on IRSA"],
@@ -167,6 +233,7 @@
     const [fc, m, impacts, anim, unet, ex, yolo, rc] = await Promise.all([get("data/model/river_forecast.json"), get("data/model/river_metrics.json"),
       get("data/model/swat/impacts.json"), get("data/model/swat/anim.json"), get("data/model/unet/flood_maps.json"), get("data/model/unet/examples.json"), get("data/model/yolo/smoke.json"), get("data/model/irsa_check.json")]);
     if (rc) realCheck(rc);
+    get("data/model/hand/impacts.json").then((hd) => { if (hd && Object.keys(hd.areas || {}).length) handMaps(hd); });
     $("issued").textContent = fc ? `forecast issued ${fc.issued}` : "forecast not available";
 
     if (fc && m) {
@@ -224,5 +291,15 @@
       showU(0);
     }
     if (yolo) $("yoloObjs").textContent = `${yolo.objects.length} objects: ${[...new Set(yolo.objects)].join(", ")}`;
+    get("data/model/yolo/metrics.json").then((ym) => {
+      if (!ym || !ym.test) return;
+      const ch = ym.chips, ob = ym.objects;
+      $("yoloLead").innerHTML = `YOLO26-Seg was fine-tuned to outline <b>buildings</b> on free high-resolution satellite images of the 2022 floods (Maxar Open Data, 30–50 cm per pixel), with Microsoft's AI building outlines as the labels. The split is by place: it learned from Swat, Mardan and Charsadda (${fmt(ch.train)} image chips, ${fmt(ob.train)} buildings), was tuned on another Swat image (${fmt(ch.val)} chips), and was tested on <b>Nowshera</b>, which it never saw (${fmt(ch.test)} chips, ${fmt(ob.test)} buildings). Its job in Khabardar: count buildings in new images after a flood or new construction, so the exposure numbers stay current.`;
+      const px = (v) => (v == null ? "–" : v);
+      const row = (k, l) => `<tr><td>${l}</td><td>${px(ym[k].pixel_iou)}</td><td>${px(ym[k].pixel_precision)} / ${px(ym[k].pixel_recall)}</td><td>${ym[k].buildings_found != null ? fmt(ym[k].buildings_found) + " / " + fmt(ym[k].buildings_labelled) : "–"}</td><td>${ym[k].mask_map50}</td><td>${ym[k].mask_map50_95}</td></tr>`;
+      $("yoloTable").innerHTML = `<tr><th>Building outlines</th><th>Building area overlap (IoU)</th><th>Area precision / recall</th><th>Outlines found / labelled</th><th>mAP50 (per building)</th><th>mAP50–95</th></tr>` + row("val", "Validation (Swat)") + row("test", "<b>Test (Nowshera, never seen)</b>");
+      $("yoloNote").textContent = `Building area overlap = the building area both YOLO and the labels mark, divided by the area either marks (1 = perfect). mAP50 = average precision when each outline must match one labelled building by at least half; mAP50–95 asks for tighter overlaps. ${ym.label_note || "The labels are Microsoft's own AI outlines, so the score measures agreement with them, not with a ground survey."} ${ym.epochs} training passes on a laptop CPU, ${ym.imgsz}-pixel chips. Bridges and roads need labelled images and are the next step. Licence: Ultralytics YOLO26 is AGPL-3.0 (fine while Khabardar's code is public); Maxar images CC BY-NC 4.0; Microsoft outlines ODbL.`;
+      $("yoloTrained").hidden = false; $("yoloSmoke").hidden = true;
+    });
   })();
 })();

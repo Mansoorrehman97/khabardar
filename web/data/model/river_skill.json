@@ -8,17 +8,17 @@
   "tcn": {
    "lead1": 0.974,
    "lead3": 0.955,
-   "lead7": 0.929
+   "lead7": 0.927
   },
   "ensemble": {
-   "lead1": 0.973,
+   "lead1": 0.972,
    "lead3": 0.956,
-   "lead7": 0.931
+   "lead7": 0.93
   },
   "ensemble_corrected": {
    "lead1": 0.986,
    "lead3": 0.959,
-   "lead7": 0.931
+   "lead7": 0.93
   },
   "persistence": {
    "lead1": 0.986,
@@ -44,17 +44,17 @@
    },
    "NSE_lead3": {
     "lstm": 0.959,
-    "tcn": 0.966,
-    "ensemble": 0.966,
-    "ensemble_corrected": 0.968,
+    "tcn": 0.969,
+    "ensemble": 0.968,
+    "ensemble_corrected": 0.97,
     "persistence": 0.934,
     "climatology": 0.899
    },
    "CSI_lead3": {
     "lstm": 0.19,
-    "tcn": 0.21,
+    "tcn": 0.24,
     "ensemble": 0.23,
-    "ensemble_corrected": 0.22,
+    "ensemble_corrected": 0.23,
     "persistence": 0.16,
     "climatology": 0.0
    }
@@ -70,17 +70,17 @@
    },
    "NSE_lead3": {
     "lstm": 0.966,
-    "tcn": 0.968,
-    "ensemble": 0.974,
+    "tcn": 0.971,
+    "ensemble": 0.973,
     "ensemble_corrected": 0.977,
     "persistence": 0.971,
     "climatology": 0.713
    },
    "CSI_lead3": {
     "lstm": 0.63,
-    "tcn": 0.61,
-    "ensemble": 0.7,
-    "ensemble_corrected": 0.65,
+    "tcn": 0.54,
+    "ensemble": 0.69,
+    "ensemble_corrected": 0.67,
     "persistence": 0.53,
     "climatology": 0.0
    }
@@ -96,9 +96,9 @@
    },
    "NSE_lead3": {
     "lstm": 0.919,
-    "tcn": 0.942,
-    "ensemble": 0.939,
-    "ensemble_corrected": 0.943,
+    "tcn": 0.936,
+    "ensemble": 0.935,
+    "ensemble_corrected": 0.94,
     "persistence": 0.925,
     "climatology": 0.727
    },
@@ -124,15 +124,15 @@
     "lstm": 0.877,
     "tcn": 0.888,
     "ensemble": 0.891,
-    "ensemble_corrected": 0.895,
+    "ensemble_corrected": 0.894,
     "persistence": 0.839,
     "climatology": 0.695
    },
    "CSI_lead3": {
     "lstm": 0.33,
-    "tcn": 0.21,
-    "ensemble": 0.27,
-    "ensemble_corrected": 0.23,
+    "tcn": 0.04,
+    "ensemble": 0.17,
+    "ensemble_corrected": 0.22,
     "persistence": 0.27,
     "climatology": 0.0
    }
@@ -148,17 +148,17 @@
    },
    "NSE_lead3": {
     "lstm": 0.975,
-    "tcn": 0.983,
-    "ensemble": 0.984,
+    "tcn": 0.982,
+    "ensemble": 0.983,
     "ensemble_corrected": 0.986,
     "persistence": 0.982,
     "climatology": 0.897
    },
    "CSI_lead3": {
     "lstm": 0.11,
-    "tcn": 0.1,
-    "ensemble": 0.15,
-    "ensemble_corrected": 0.18,
+    "tcn": 0.11,
+    "ensemble": 0.18,
+    "ensemble_corrected": 0.2,
     "persistence": 0.33,
     "climatology": 0.0
    }
@@ -174,7 +174,7 @@
    },
    "NSE_lead3": {
     "lstm": 0.975,
-    "tcn": 0.983,
+    "tcn": 0.984,
     "ensemble": 0.984,
     "ensemble_corrected": 0.987,
     "persistence": 0.984,
@@ -182,9 +182,9 @@
    },
    "CSI_lead3": {
     "lstm": 0.2,
-    "tcn": 0.14,
-    "ensemble": 0.27,
-    "ensemble_corrected": 0.27,
+    "tcn": 0.18,
+    "ensemble": 0.25,
+    "ensemble_corrected": 0.29,
     "persistence": 0.4,
     "climatology": 0.0
    }

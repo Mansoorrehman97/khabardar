@@ -111,4 +111,6 @@ def yolo_example():
 
 
 if __name__ == "__main__":
-    river_metrics(); flood_animation(); unet_examples(); yolo_example()
+    steps = {"river": river_metrics, "anim": flood_animation, "unet": unet_examples, "yolo": yolo_example}
+    for k in (sys.argv[1:] or steps):      # e.g. "page_assets.py unet" redoes only the U-Net examples
+        steps[k]()

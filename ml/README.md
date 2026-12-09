@@ -10,9 +10,10 @@ offline (on a laptop or a server) and write small files into `web/data/model/`. 
 | 2 | **TCN** | A second forecaster with the same inputs, compared with the LSTM; the app shows both and their average | same | `river_skill.json` |
 | 1+2 | **Real flows (IRSA)** | Collects IRSA's daily reports of real measured flow, tests GloFAS and the models against them, fine-tunes the TCN on them, and forecasts the real flow at the 4 rim stations | `src/irsa.py`, `src/irsa_eval.py` | `river_forecast.json` (`real`), `irsa_check.json` |
 | 3 | **2D flood model** (open stand-in for HEC-RAS 2D) | Spreads river water over the Swat valley: depth, extent, arrival time, duration for 6 flood sizes | `src/swat_prep.py`, `src/flood2d.py` | `swat/*.png`, `swat/impacts.json` |
-| 4 | **Exposure** | Villages, buildings, roads, bridges, farmland and people inside each flood | `src/exposure.py` | `swat/impacts.json` |
+| 3b | **HAND flood maps** | Flood extent, depth and impacts for any flow on two big-river reaches: the Kabul (Peshawar valley) and the Chenab (Marala – Khanki), tuned and checked on Sentinel-1 radar images of real floods | `src/hand_fim.py` | `hand/*.png`, `hand/impacts.json` |
+| 4 | **Exposure** | Villages, buildings, roads, bridges, farmland and people inside each flood | `src/exposure.py`, `src/hand_fim.py` | `swat/impacts.json`, `hand/impacts.json` |
 | 5 | **U-Net** | Finds water in Sentinel-1 radar images (sees through clouds) | `src/unet.py` | `unet/*.png`, `unet/flood_maps.json` |
-| 6 | **YOLO26-Seg** | Finds buildings, bridges and roads in drone / high-resolution images | `src/infra_yolo.py` | GeoJSON for the exposure step |
+| 6 | **YOLO26-Seg** | Outlines buildings in high-resolution satellite or drone images; fine-tuned on free Maxar images of the 2022 floods with Microsoft's outlines as labels, tested on a town it never saw | `src/yolo_data.py`, `src/infra_yolo.py` | `yolo/metrics.json`, GeoJSON for the exposure step |
 
 ## Results (December 2026)
 
@@ -23,14 +24,16 @@ error correction (yesterday's forecast for today vs today's flow, faded over abo
 | Model | 1 day ahead | 3 days ahead | 7 days ahead |
 |---|---|---|---|
 | LSTM | 0.959 | 0.945 | 0.915 |
-| TCN | 0.974 | 0.955 | 0.929 |
-| **AI forecast** (average + error correction) | **0.986** | **0.959** | **0.931** |
+| TCN | 0.974 | 0.955 | 0.927 |
+| **AI forecast** (average + error correction) | **0.986** | **0.959** | **0.930** |
 | "No change" (today's flow) | 0.986 | 0.939 | 0.862 |
 | Calendar average | 0.806 | 0.806 | 0.806 |
 
-The TCN beat the LSTM at every lead time (and was still improving when training was stopped at 15 passes; the LSTM
-had converged). Flood detection (above the 2-year level, 3 days ahead) is good on the Kabul (CSI 0.70: 82% of flood
-days caught, 18% false alarms) and weak elsewhere, partly because GloFAS itself misses floods on small steep rivers:
+The TCN beat the LSTM at every lead time. It was still improving when first stopped at 15 passes, so in December 2026
+its training was continued at half the learning rate until it stopped improving: validation loss fell 5% (0.0277 →
+0.0264) but the test scores did not change (7-day NSE 0.929 → 0.927). The continued model is kept, because it was
+chosen on validation, not on the test years. Flood detection (above the 2-year level, 3 days ahead) is good on the
+Kabul (CSI 0.67: 77% of flood days caught, 17% false alarms) and weak elsewhere, partly because GloFAS itself misses floods on small steep rivers:
 in August 2022 GloFAS barely rose on the Swat while the real flood was huge. Plots: `reports/events_lead1.png`,
 `reports/events_lead3.png`; all scores: `reports/metrics.json`.
 
@@ -47,9 +50,9 @@ Nowshera, Jhelum (Mangla inflow ↔ GloFAS at Kohala; Mangla also receives the P
 
 | Forecast of the real flow, test days 2025–2026 (mean of 4 stations) | 1 day | 3 days | 7 days | Jun–Sep, 3 days |
 |---|---|---|---|---|
-| AI trained on GloFAS only (typical error · NSE) | 46% · 0.32 | 44% · 0.24 | 49% · 0.10 | 41% · −3.1 |
-| AI fine-tuned on IRSA | 25% · 0.81 | 27% · 0.80 | 27% · 0.81 | 23% · −0.6 |
-| **AI fine-tuned + today's IRSA flow** (used in the app) | 8.4% · 0.89 | 12.9% · **0.83** | 17.8% · **0.87** | **16.3% · 0.58** |
+| AI trained on GloFAS only (typical error · NSE) | 45% · 0.32 | 42% · 0.25 | 49% · 0.11 | 41% · −3.1 |
+| AI fine-tuned on IRSA | 25% · 0.82 | 30% · 0.81 | 29% · 0.84 | 24% · −0.5 |
+| **AI fine-tuned + today's IRSA flow** (used in the app) | 8.7% · 0.90 | 12.8% · **0.85** | 14.3% · **0.90** | **16.2% · 0.64** |
 | No change (today's IRSA flow) | **6.8% · 0.90** | **12.2%** · 0.79 | **12.1%** · 0.80 | 18.4% · 0.22 |
 | Test days (4 stations together) | 364 | 248 | 68 | 36 |
 
@@ -93,11 +96,52 @@ Most affected in a 25-year flood: Chakdara, Barikot, Khwazakhela, Kanju, Manglaw
 Ninety per cent of flooded land lies within 420–720 m of the river. People = flooded buildings × 12.1 people per
 building (WorldPop 2020 / Microsoft buildings in the area).
 
+**HAND flood maps for the big rivers** (`src/hand_fim.py`, 30 m cells, flows on the GloFAS scale like the app's
+forecast). For every cell: its height above the nearest river cell (Copernicus DEM; river lines from OpenStreetMap
+plus the permanent water joined to them), then a synthetic rating curve for the reach (Manning's equation over the
+valley's shape, roughness from ESA WorldCover; the method behind NOAA's national flood maps, Nobre et al. 2011, Zheng
+et al. 2018) turns a flow into a water level, and every cell below that level and connected to the river is flooded.
+One roughness factor per reach is tuned on radar water seen in Sentinel-1 during a real flood (VV below −15 dB):
+
+| Reach | Radar image (GloFAS flow) | Radar flood on land | Tuned map (CSI) | Flat height, best case | Check on another day |
+|---|---|---|---|---|---|
+| Chenab, Marala – Wazirabad – Khanki | 28 Aug 2025 (3,054 m³/s) | 310 km² | **0.45** | 0.45 (3 m) | **0.61** on 27 Aug 2025 (3,706 m³/s); flat 3 m: 0.61 |
+| Kabul, Warsak – Charsadda – Nowshera | 6 Sep 2022 (1,351 m³/s) | 9 km² | 0.06, not used | 0.06 | – |
+
+CSI = area flooded in both ÷ area flooded in either, on land (30–60% is usual for this kind of map). The Chenab map
+matches the radar on 45% of the combined flood on the day it was tuned and on 61% the day before, which it was not
+tuned on. A flat height picked with hindsight does as well on these two days, whose flows are close, so they cannot
+show what the rating curve adds (different levels for different flows); radar images at other flows would. The
+Kabul's only radar image came nine days after the 2022 peak, when the water had drained, so the Kabul borrows the
+Chenab's factor and its maps are uncertain (embankments are not in the 30 m terrain, and GloFAS reads low at
+Nowshera). The Jhelum at Muzaffarabad is not mapped: it is a narrow gorge that 30 m terrain cannot resolve, and
+Microsoft's outlines cover few of its buildings.
+
+| Flood (GloFAS scale) | Chenab: flooded | buildings | people (est.) | main roads | villages | Kabul: flooded | buildings | people (est.) | main roads | villages |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2-year | 297 km² | 5,879 | 71,116 | 77 km | 117 | 135 km² | 9,533 | 94,352 | 28 km | 114 |
+| 5-year | 372 km² | 7,880 | 95,322 | 99 km | 149 | 190 km² | 16,736 | 165,643 | 49 km | 136 |
+| 10-year | 469 km² | 11,865 | 143,527 | 121 km | 214 | 216 km² | 21,089 | 208,726 | 63 km | 143 |
+| 25-year | 536 km² | 14,732 | 178,208 | 142 km | 236 | 240 km² | 25,788 | 255,234 | 74 km | 149 |
+
+People = flooded buildings × people per building (WorldPop 2020 ÷ Microsoft buildings: 12.1 on the Chenab, 9.9 on the
+Kabul). The Chenab's floodplain (the bela) is kilometres wide, so even a 2-year flood covers much of it.
+
 **U-Net** (Sen1Floods11 hand-labelled test chips, 90 chips never seen in training): IoU 0.624, F1 0.768,
 precision 0.793, recall 0.745 — against IoU 0.447, F1 0.618 for the classic radar threshold (VV below −15 dB).
 Pakistan maps: Swat valley 31 Aug – 1 Sep 2022 (17.3 km² water), Chenab at Sialkot–Narowal 4 Sep 2025 (86.5 km²).
 
-**YOLO26-Seg**: pipeline tested on Ultralytics' sample image (5 objects segmented); not yet trained on buildings.
+**U-Net on wide floods (December 2026 check):** on the Chenab flood of 28 Aug 2025 (Planetary Computer RTC image), the
+U-Net marked mostly the edges of the water: 74 km², where the classic threshold (VV below −15 dB) found 496 km², so it
+found only 10.5% of the threshold's water. Its Pakistan maps therefore undercount big floods, and the HAND maps are
+tuned on the threshold instead. A retrain with harder examples (random radar gain, speckle, coarser pixels; `unet.py
+adapt`) runs on GitHub Actions and is kept only if it stays as good on the Sen1Floods11 test chips and finds much more
+of the wide flood (`unet.py adopt`, result in `reports/unet_adapt_check.json`).
+
+**YOLO26-Seg**: fine-tuned on GitHub Actions (see "Training on GitHub Actions" below); scores in
+`reports/yolo_metrics.json` and on the AI Models page. Microsoft's outlines are an imperfect yardstick: they often join
+touching houses into one block, and sit about 4 m off Maxar's image at Charsadda (within 1 m at Nowshera, the test
+town), so the per-building score reads low; the page also gives the pixel overlap of building area.
 
 ## Run it
 
@@ -118,6 +162,10 @@ ml/.venv/Scripts/python -I ml/src/exposure.py        # impacts + map overlays
 ml/.venv/Scripts/python -I ml/src/unet.py download   # Sen1Floods11 (about 1 GB)
 ml/.venv/Scripts/python -I ml/src/unet.py train
 ml/.venv/Scripts/python -I ml/src/unet.py infer      # Pakistan water maps from Sentinel-1
+ml/.venv/Scripts/python -I ml/src/hand_fim.py prep          # terrain, rivers, HAND, buildings, roads for the 3 reaches
+ml/.venv/Scripts/python -I ml/src/hand_fim.py observe       # radar flood on the tuning day (VV < -15 dB)
+ml/.venv/Scripts/python -I ml/src/hand_fim.py observe-check # radar flood on the check day
+ml/.venv/Scripts/python -I ml/src/hand_fim.py run           # tune, check, scenarios, impacts -> web/data/model/hand/
 ml/.venv/Scripts/python -I ml/src/wx_qmap.py download   # Open-Meteo archived forecasts 2022-2026 at the 23 points (paced)
 ml/.venv/Scripts/python -I ml/src/wx_qmap.py fit        # live weather correction tables -> ml/models/wx_qmap.json
 ml/.venv/Scripts/python -I ml/src/wx_qmap.py check      # hindcast of the correction (reports/weather_correction_check.json)
@@ -127,12 +175,25 @@ ml/.venv/Scripts/python -I ml/src/irsa.py parse      # -> ml/data/irsa_daily.csv
 ml/.venv/Scripts/python -I ml/src/irsa_eval.py       # GloFAS + models vs real flows; fine-tuned TCN -> ml/models/tcn_irsa_s1.pt
 ml/.venv/Scripts/python -I ml/src/forecast.py        # today's forecast (+ rain what-if, + real-flow forecast) -> web/data/model/river_forecast.json
 ml/.venv/Scripts/python -I ml/src/page_assets.py     # files for the AI Models page (scores, flood animation, examples)
+# step 6 (optional, AGPL-3.0; several hours on a CPU)
+ml/.venv/Scripts/python -I ml/src/yolo_data.py         # Maxar chips + Microsoft outlines -> ml/data/raw/yolo (split by place)
+ml/.venv/Scripts/python -I ml/src/infra_yolo.py train ml/data/raw/yolo/data.yaml 20 512 4
+ml/.venv/Scripts/python -I ml/src/infra_yolo.py evaluate ml/data/raw/yolo/data.yaml   # val + Nowshera test -> web/data/model/yolo/
 ```
 
 `irsa.py today` and `forecast.py` are the only steps to repeat every day. They run automatically every morning at
 05:30 Pakistan time with the GitHub Action `.github/workflows/daily-forecast.yml`, which saves IRSA's newest reports
 into `ml/data/irsa_daily.csv` (so the real record grows by one day a day) and commits it with the new
 `river_forecast.json`, so Vercel republishes the site. If IRSA's site cannot be reached, the forecast still runs. To run it by hand: GitHub → Actions → "Daily AI river forecast" → Run workflow.
+
+### Training on GitHub Actions
+
+The two heavy models train on GitHub's free runners (4 CPUs, 16 GB memory; free for public repositories) with
+`.github/workflows/train-models.yml`: edit `ml/train-request.txt` and push, or GitHub → Actions → "Train AI models" →
+Run workflow. The YOLO job builds the dataset, trains within a time limit (at most about 5 hours, a GitHub job can run
+6) and scores it on Nowshera; the U-Net job retrains and checks the U-Net. Each job commits its results
+(`web/data/model/yolo/`, `ml/models/yolo_buildings.pt`, `web/data/model/unet/`, `ml/reports/`) and keeps the full
+training run as a download for 14 days.
 
 ## Data
 
@@ -150,7 +211,10 @@ into `ml/data/irsa_daily.csv` (so the real record grows by one day a day) and co
 | Population | WorldPop 2020 constrained, 100 m | Exposure |
 | Flood sizes for the Swat | Observed annual peaks at Munda Headworks 1999–2018 (KP Irrigation Department, in Ahmed et al. 2021) | Scenario peaks |
 | Radar flood labels | Sen1Floods11 hand-labelled chips (Cloud to Street / Google) | U-Net training |
-| Radar images of Pakistan | Sentinel-1 RTC, Microsoft Planetary Computer | U-Net maps |
+| Radar images of Pakistan | Sentinel-1 RTC, Microsoft Planetary Computer | U-Net maps; radar flood (VV below −15 dB) to tune and check the HAND maps |
+| Flood sizes for the Chenab and Kabul | GloFAS v4 annual peaks 1996–2026 (Gumbel fit) | HAND scenario flows (GloFAS scale) |
+| High-resolution satellite images | Maxar Open Data Program, Pakistan floods 2022 (WorldView-2/3, GeoEye-1), CC BY-NC 4.0 | YOLO training and test images |
+| Building outlines as labels | Microsoft Global ML Building Footprints (ODbL) | YOLO labels |
 
 ## Honest limits
 
@@ -173,6 +237,10 @@ into `ml/data/irsa_daily.csv` (so the real record grows by one day a day) and co
   and channels are not surveyed. The river channel is carved 3 m deep so it carries about a 2-year flood.
 - **Scenario flood sizes are scaled from a downstream gauge** (Munda) and are approximate.
 - **U-Net was trained on Sen1Floods11 (11 flood events worldwide)**, not on Pakistan; the Pakistan maps show water
-  seen by radar, including rivers and lakes.
-- **YOLO26-Seg needs a building/bridge training set and high-resolution images**, which are not free for Pakistan;
-  the module is ready and tested on a sample image only. Ultralytics YOLO is AGPL-3.0.
+  seen by radar, including rivers and lakes, and the first U-Net found only the edges of a wide flood (see above).
+- **HAND maps** were tuned on one radar image (Chenab) and checked on the day before; the Kabul map borrows the
+  Chenab's setting, and embankments are not in the 30 m terrain. A flat 3 m water level does about as well on the
+  Chenab's wide floodplain; HAND's value is that it works for any flow without a radar image.
+- **YOLO26-Seg learned from Microsoft's AI outlines**, not a survey, so its score measures agreement with them. It
+  outlines buildings only; bridges and roads need labelled images. Maxar's images are free for non-commercial use
+  (CC BY-NC 4.0): a government deployment would use SUPARCO or its own drone images. Ultralytics YOLO is AGPL-3.0.

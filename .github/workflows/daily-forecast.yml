@@ -6,6 +6,15 @@ on:
   schedule:
     - cron: "30 0 * * *"      # 00:30 UTC = 05:30 in Pakistan, every day
   workflow_dispatch:           # "Run workflow" button on the Actions tab
+  push:                        # and at once when the forecast models or the forecast code change
+    branches: [main]
+    paths:
+      - "ml/models/lstm_*.pt"
+      - "ml/models/tcn_*.pt"
+      - "ml/models/stats.json"
+      - "ml/models/wx_qmap.json"
+      - "ml/models/irsa_*.json"
+      - "ml/src/forecast.py"
 
 permissions:
   contents: write

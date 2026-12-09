@@ -315,15 +315,21 @@ The `ml/` folder adds AI and physics models on top of the same app (details, dat
   Jhelum at Kohala, Chenab at Marala, Swat at Chakdara and near Mingora). The control room shows both, their average
   and GloFAS, and the average becomes an 8th risk signal, **AI river forecast**, for the places each gauge covers.
 - **Real river flows (IRSA)**: 268 of IRSA's daily reports of measured flow (2020–2026) were collected, and every new
-  one is saved daily. They show GloFAS reads 23–45% low at the four rim stations; a TCN fine-tuned on them roughly
-  halves the forecast error against the real flow, and the AI Models page shows its forecast of the real flow.
+  one is saved daily. They show GloFAS reads 23–45% low at the four rim stations. A TCN fine-tuned on them, started
+  from today's real flow, has a typical error of 13% three days ahead against 42% for the AI trained on GloFAS alone
+  (on calm days "no change" is about as good); the AI Models page shows its forecast of the real flow.
   The live weather input is corrected towards the models' training weather with tables learned from 2022–2026
   (this fixed an upward drift of the winter forecasts).
 - A **2D flood model** of the Swat valley (an open stand-in for HEC-RAS 2D) gives flood depth, extent, arrival time and
   duration for six flood sizes, from a 2-year flood to a 2010-type flood.
+- **HAND flood maps** for two big-river reaches, the Chenab (Marala – Khanki) and the Kabul (Peshawar valley), turn
+  any flow into a flood map in seconds. The Chenab map was tuned on a Sentinel-1 radar image of the August 2025 flood
+  and matched the radar flood of the day before, which it was not tuned on, on 61% of the combined area.
 - **Exposure**: villages, buildings, roads, bridges, farmland and people inside each flood.
-- **U-Net** maps water from Sentinel-1 radar images, which see through clouds.
-- **YOLO26-Seg** is a ready module for buildings, bridges and roads in drone or high-resolution images.
+- **U-Net** maps water from Sentinel-1 radar images, which see through clouds (see ml/README.md for how it does on
+  real Pakistan floods).
+- **YOLO26-Seg** outlines buildings in high-resolution satellite images; it was fine-tuned on free Maxar images of the
+  2022 floods and tested on Nowshera, a town it never saw.
 
 The models run offline and write files to `web/data/model/`. If those files are missing, the app works as before.
 
@@ -355,6 +361,13 @@ map; their outputs are labelled as AI in the control room. No AI-generated image
 - **ntfy.sh** public relay (online edition only)
 - **Vercel** (free Hobby plan, static hosting of `web/`, redeploys on every push to GitHub) and **Hugging Face Spaces** (free static hosting, mirror)
 - Python 3 standard library only for the local server (no extra packages)
+- **Offline AI models (`ml/`, not needed to run the app)**: PyTorch (BSD-3), NumPy, SciPy, pandas, rasterio, shapely,
+  pyproj, Pillow, ONNX Runtime; **Ultralytics YOLO26** (AGPL-3.0, step 6 only). Data: NASA POWER (MERRA-2) weather,
+  GloFAS v4 river flow, IRSA daily reports of real flow (pakirsa.gov.pk, older days from Internet Archive copies),
+  Open-Meteo Historical Forecast API, Copernicus DEM GLO-30 and ESA WorldCover 2021 (AWS open data), OpenStreetMap
+  (ODbL), Microsoft Global ML Building Footprints (ODbL), WorldPop 2020 (CC BY 4.0), Sen1Floods11 (Cloud to Street /
+  Google), Sentinel-1 RTC from Microsoft Planetary Computer (Copernicus Sentinel data), and **Maxar Open Data Program**
+  images of the 2022 Pakistan floods (CC BY-NC 4.0, non-commercial; used only to train and test YOLO)
 - **AI assistant:** Claude (Anthropic), as described above
 
 ## Run it

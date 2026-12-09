@@ -1,0 +1,6594 @@
+{
+ "method": "HAND (Height Above Nearest Drainage) + synthetic rating curve (Manning), 30 m Copernicus DEM, flows on the GloFAS scale like the app's forecast",
+ "radar_water": "Sentinel-1 RTC images (Microsoft Planetary Computer), water where VV is below \u221215 dB, cleaned with a 3\u00d73 majority filter",
+ "shared_factor": 2.456,
+ "areas": {
+  "kabul": {
+   "title": "Kabul river: Peshawar valley (Warsak \u2013 Charsadda \u2013 Nowshera)",
+   "gauge": "kabul_nowshera",
+   "gauge_name": "Kabul at Nowshera",
+   "caveat": "Treat this map with care: the Kabul's only radar image (6 Sept 2022) came after the flood water had drained, so its roughness is borrowed from the Chenab; flood embankments around Nowshera and Charsadda are not in the 30 m terrain, so protected towns may show as flooded; and GloFAS reads low here (its whole 2022 peak was only about a 2-year flood on its own scale).",
+   "factor": 2.456,
+   "factor_source": "taken from Chenab river (no informative radar image here)",
+   "people_method": "flooded buildings x people per building",
+   "slope": 0.000783,
+   "reach_km": 68.5,
+   "base_flow_m3s": 392,
+   "people_per_building": 9.9,
+   "buildings_in_area": 805105,
+   "people_in_area": 7968430,
+   "buildings_note": "",
+   "rating": {
+    "q_m3s": [
+     392,
+     601,
+     1026,
+     1694,
+     2899,
+     4773,
+     7395,
+     10963,
+     15295,
+     20513,
+     26901,
+     34426,
+     43044,
+     52853,
+     63924,
+     76263,
+     89899,
+     104712,
+     120732,
+     138033,
+     156655,
+     176453,
+     197565,
+     219923,
+     243518,
+     268405,
+     294611,
+     322179,
+     351188,
+     381419,
+     412901
+    ],
+    "level_m": [
+     0.0,
+     1.0,
+     2.0,
+     3.0,
+     4.0,
+     5.0,
+     6.0,
+     7.0,
+     8.0,
+     9.0,
+     10.0,
+     11.0,
+     12.0,
+     13.0,
+     14.0,
+     15.0,
+     16.0,
+     17.0,
+     18.0,
+     19.0,
+     20.0,
+     21.0,
+     22.0,
+     23.0,
+     24.0,
+     25.0,
+     26.0,
+     27.0,
+     28.0,
+     29.0,
+     30.0
+    ]
+   },
+   "scenarios": [
+    {
+     "scenario": "2-year",
+     "flow_m3s": 1545,
+     "level_m": 2.83,
+     "flooded_km2": 134.9,
+     "typical_distance_m": 1168,
+     "buildings": 9533,
+     "buildings_over_1_5m": 2357,
+     "people": 94352,
+     "roads_km": 27.7,
+     "bridges": [
+      "Dildar Garhi Bridge",
+      "\u0627\u06cc\u0645 1 \u0645\u0648\u0679\u0631\u0648\u06d2",
+      "\u0645\u0631\u062f\u0627\u0646 - \u0645\u0627\u0644\u0627\u06a9\u0646\u0688 \u0631\u0648\u0688",
+      "\u0686\u0627\u0631\u0633\u062f\u06c1 \u0631\u0648\u0688"
+     ],
+     "bridge_count": 43,
+     "bridges_unnamed": 27,
+     "cropland_ha": 7129,
+     "villages": [
+      {
+       "name": "Prang",
+       "kind": "suburb",
+       "lat": 34.137,
+       "lon": 71.73672,
+       "depth_m": 2.8,
+       "buildings_flooded": 1156,
+       "buildings_total": 4962
+      },
+      {
+       "name": "Shahbara",
+       "kind": "village",
+       "lat": 34.12876,
+       "lon": 71.73343,
+       "depth_m": 2.8,
+       "buildings_flooded": 851,
+       "buildings_total": 909
+      },
+      {
+       "name": "Khazana Bala",
+       "kind": "village",
+       "lat": 34.08323,
+       "lon": 71.59983,
+       "depth_m": 2.8,
+       "buildings_flooded": 834,
+       "buildings_total": 2174
+      },
+      {
+       "name": "Islamabad Mian Gujjar",
+       "kind": "village",
+       "lat": 34.06981,
+       "lon": 71.66827,
+       "depth_m": 2.8,
+       "buildings_flooded": 546,
+       "buildings_total": 760
+      },
+      {
+       "name": "Bela Niko Khan",
+       "kind": "village",
+       "lat": 34.06509,
+       "lon": 71.66079,
+       "depth_m": 2.2,
+       "buildings_flooded": 386,
+       "buildings_total": 531
+      },
+      {
+       "name": "Charsadda",
+       "kind": "city",
+       "lat": 34.14615,
+       "lon": 71.73375,
+       "depth_m": 2.8,
+       "buildings_flooded": 366,
+       "buildings_total": 4396
+      },
+      {
+       "name": "Kashmiriyano Kalay",
+       "kind": "village",
+       "lat": 34.13213,
+       "lon": 71.7865,
+       "depth_m": 2.2,
+       "buildings_flooded": 277,
+       "buildings_total": 2168
+      },
+      {
+       "name": "Nahaqi",
+       "kind": "village",
+       "lat": 34.10275,
+       "lon": 71.61477,
+       "depth_m": 2.8,
+       "buildings_flooded": 259,
+       "buildings_total": 2019
+      },
+      {
+       "name": "Turangzai",
+       "kind": "village",
+       "lat": 34.21572,
+       "lon": 71.7476,
+       "depth_m": 2.6,
+       "buildings_flooded": 255,
+       "buildings_total": 4731
+      },
+      {
+       "name": "Mian Gujjar",
+       "kind": "village",
+       "lat": 34.08392,
+       "lon": 71.67751,
+       "depth_m": 2.3,
+       "buildings_flooded": 246,
+       "buildings_total": 1226
+      },
+      {
+       "name": "Garhi Momin",
+       "kind": "village",
+       "lat": 34.07406,
+       "lon": 71.71655,
+       "depth_m": 2.8,
+       "buildings_flooded": 218,
+       "buildings_total": 661
+      },
+      {
+       "name": "Utmanzai",
+       "kind": "town",
+       "lat": 34.18768,
+       "lon": 71.76484,
+       "depth_m": 2.8,
+       "buildings_flooded": 192,
+       "buildings_total": 7485
+      },
+      {
+       "name": "Shakarpura",
+       "kind": "village",
+       "lat": 34.09642,
+       "lon": 71.63096,
+       "depth_m": 2.7,
+       "buildings_flooded": 182,
+       "buildings_total": 1336
+      },
+      {
+       "name": "Dang Lakhta Bala",
+       "kind": "village",
+       "lat": 34.1509,
+       "lon": 71.52102,
+       "depth_m": 2.8,
+       "buildings_flooded": 165,
+       "buildings_total": 492
+      },
+      {
+       "name": "Jogani",
+       "kind": "village",
+       "lat": 34.16079,
+       "lon": 71.50446,
+       "depth_m": 2.8,
+       "buildings_flooded": 152,
+       "buildings_total": 485
+      },
+      {
+       "name": "Kharaka Daudzai",
+       "kind": "village",
+       "lat": 34.09798,
+       "lon": 71.661,
+       "depth_m": 2.6,
+       "buildings_flooded": 148,
+       "buildings_total": 728
+      },
+      {
+       "name": "Jangi Koruna",
+       "kind": "hamlet",
+       "lat": 34.10818,
+       "lon": 71.74901,
+       "depth_m": 2.8,
+       "buildings_flooded": 116,
+       "buildings_total": 150
+      },
+      {
+       "name": "Wahid Gari",
+       "kind": "village",
+       "lat": 34.08258,
+       "lon": 71.61927,
+       "depth_m": 2.8,
+       "buildings_flooded": 114,
+       "buildings_total": 2126
+      },
+      {
+       "name": "Awan Abad",
+       "kind": "village",
+       "lat": 34.1124,
+       "lon": 71.73343,
+       "depth_m": 2.8,
+       "buildings_flooded": 114,
+       "buildings_total": 120
+      },
+      {
+       "name": "\u0628\u0627\u0644\u0627 \u062a\u062e\u062a \u0622\u0628\u0627\u062f \u0627\u0648\u0644",
+       "kind": "village",
+       "lat": 34.11694,
+       "lon": 71.55767,
+       "depth_m": 2.8,
+       "buildings_flooded": 110,
+       "buildings_total": 963
+      },
+      {
+       "name": "Sarkhana",
+       "kind": "village",
+       "lat": 34.15746,
+       "lon": 71.51807,
+       "depth_m": 2.4,
+       "buildings_flooded": 108,
+       "buildings_total": 492
+      },
+      {
+       "name": "Chaghar Matti",
+       "kind": "village",
+       "lat": 34.13568,
+       "lon": 71.50683,
+       "depth_m": 2.8,
+       "buildings_flooded": 105,
+       "buildings_total": 980
+      },
+      {
+       "name": "Darussalam",
+       "kind": "village",
+       "lat": 34.14241,
+       "lon": 71.57715,
+       "depth_m": 2.3,
+       "buildings_flooded": 104,
+       "buildings_total": 323
+      },
+      {
+       "name": "Shagi Bala",
+       "kind": "village",
+       "lat": 34.14909,
+       "lon": 71.56158,
+       "depth_m": 1.4,
+       "buildings_flooded": 104,
+       "buildings_total": 558
+      },
+      {
+       "name": "Takht Abad",
+       "kind": "village",
+       "lat": 34.1121,
+       "lon": 71.56243,
+       "depth_m": 1.8,
+       "buildings_flooded": 99,
+       "buildings_total": 1134
+      },
+      {
+       "name": "Daman Afghani",
+       "kind": "village",
+       "lat": 34.08659,
+       "lon": 71.64774,
+       "depth_m": 1.9,
+       "buildings_flooded": 82,
+       "buildings_total": 989
+      },
+      {
+       "name": "Yaseen Zai",
+       "kind": "village",
+       "lat": 34.16062,
+       "lon": 71.7366,
+       "depth_m": 2.8,
+       "buildings_flooded": 75,
+       "buildings_total": 3244
+      },
+      {
+       "name": "Lakhta Payan",
+       "kind": "village",
+       "lat": 34.14533,
+       "lon": 71.53478,
+       "depth_m": 2.5,
+       "buildings_flooded": 71,
+       "buildings_total": 367
+      },
+      {
+       "name": "Shaghali Payan",
+       "kind": "village",
+       "lat": 34.16075,
+       "lon": 71.49776,
+       "depth_m": 2.8,
+       "buildings_flooded": 67,
+       "buildings_total": 426
+      },
+      {
+       "name": "Camp Koruna",
+       "kind": "village",
+       "lat": 34.08604,
+       "lon": 71.73633,
+       "depth_m": 2.8,
+       "buildings_flooded": 62,
+       "buildings_total": 488
+      },
+      {
+       "name": "Toda",
+       "kind": "village",
+       "lat": 34.08321,
+       "lon": 71.60868,
+       "depth_m": 2.8,
+       "buildings_flooded": 58,
+       "buildings_total": 1447
+      },
+      {
+       "name": "Highway Cottages",
+       "kind": "village",
+       "lat": 34.06408,
+       "lon": 71.70873,
+       "depth_m": 2.3,
+       "buildings_flooded": 58,
+       "buildings_total": 97
+      },
+      {
+       "name": "Hameed Mian Dheri",
+       "kind": "village",
+       "lat": 34.21701,
+       "lon": 71.7145,
+       "depth_m": 2.8,
+       "buildings_flooded": 56,
+       "buildings_total": 862
+      },
+      {
+       "name": "Qadir Abad",
+       "kind": "village",
+       "lat": 34.09215,
+       "lon": 71.57335,
+       "depth_m": 2.8,
+       "buildings_flooded": 54,
+       "buildings_total": 782
+      },
+      {
+       "name": "Shagi Payan",
+       "kind": "village",
+       "lat": 34.14591,
+       "lon": 71.56891,
+       "depth_m": 1.5,
+       "buildings_flooded": 53,
+       "buildings_total": 246
+      },
+      {
+       "name": "\u067e\u06cc\u0631 \u067e\u06cc\u0627\u0626\u06cc",
+       "kind": "village",
+       "lat": 33.99505,
+       "lon": 71.9031,
+       "depth_m": 1.4,
+       "buildings_flooded": 50,
+       "buildings_total": 4830
+      },
+      {
+       "name": "Shaghali Bala",
+       "kind": "village",
+       "lat": 34.1635,
+       "lon": 71.48746,
+       "depth_m": 2.4,
+       "buildings_flooded": 49,
+       "buildings_total": 508
+      },
+      {
+       "name": "Khwaji Payan",
+       "kind": "village",
+       "lat": 34.14311,
+       "lon": 71.54725,
+       "depth_m": 1.8,
+       "buildings_flooded": 49,
+       "buildings_total": 387
+      },
+      {
+       "name": "Jalabela",
+       "kind": "village",
+       "lat": 34.10417,
+       "lon": 71.69278,
+       "depth_m": 2.8,
+       "buildings_flooded": 46,
+       "buildings_total": 551
+      },
+      {
+       "name": "Banda Sheikh Ismail",
+       "kind": "village",
+       "lat": 34.07645,
+       "lon": 71.75924,
+       "depth_m": 2.8,
+       "buildings_flooded": 45,
+       "buildings_total": 1151
+      },
+      {
+       "name": "Dalazak",
+       "kind": "village",
+       "lat": 34.06125,
+       "lon": 71.67103,
+       "depth_m": 1.8,
+       "buildings_flooded": 42,
+       "buildings_total": 548
+      },
+      {
+       "name": "Naguman",
+       "kind": "village",
+       "lat": 34.12361,
+       "lon": 71.60877,
+       "depth_m": 2.8,
+       "buildings_flooded": 40,
+       "buildings_total": 818
+      },
+      {
+       "name": "Melugan",
+       "kind": "village",
+       "lat": 34.13964,
+       "lon": 71.58484,
+       "depth_m": 2.4,
+       "buildings_flooded": 40,
+       "buildings_total": 267
+      },
+      {
+       "name": "Landi Daudzai",
+       "kind": "hamlet",
+       "lat": 34.09379,
+       "lon": 71.6825,
+       "depth_m": 2.6,
+       "buildings_flooded": 38,
+       "buildings_total": 323
+      },
+      {
+       "name": "Pashtun Garhi",
+       "kind": "village",
+       "lat": 34.02072,
+       "lon": 71.83302,
+       "depth_m": 1.9,
+       "buildings_flooded": 38,
+       "buildings_total": 2572
+      },
+      {
+       "name": "Banda Farid Khan",
+       "kind": "village",
+       "lat": 34.16705,
+       "lon": 71.54246,
+       "depth_m": 1.5,
+       "buildings_flooded": 38,
+       "buildings_total": 279
+      },
+      {
+       "name": "Sardaryab",
+       "kind": "village",
+       "lat": 34.1337,
+       "lon": 71.6915,
+       "depth_m": 2.8,
+       "buildings_flooded": 35,
+       "buildings_total": 743
+      },
+      {
+       "name": "Garhi Chandan",
+       "kind": "village",
+       "lat": 34.13918,
+       "lon": 71.57174,
+       "depth_m": 2.8,
+       "buildings_flooded": 33,
+       "buildings_total": 249
+      },
+      {
+       "name": "Wazir QIla",
+       "kind": "village",
+       "lat": 34.16644,
+       "lon": 71.47671,
+       "depth_m": 2.8,
+       "buildings_flooded": 33,
+       "buildings_total": 518
+      },
+      {
+       "name": "Karyana",
+       "kind": "village",
+       "lat": 34.16518,
+       "lon": 71.53068,
+       "depth_m": 2.8,
+       "buildings_flooded": 33,
+       "buildings_total": 349
+      },
+      {
+       "name": "Haji Zai",
+       "kind": "village",
+       "lat": 34.16875,
+       "lon": 71.59754,
+       "depth_m": 2.8,
+       "buildings_flooded": 32,
+       "buildings_total": 931
+      },
+      {
+       "name": "Nowshera",
+       "kind": "city",
+       "lat": 34.01556,
+       "lon": 71.98128,
+       "depth_m": 2.8,
+       "buildings_flooded": 31,
+       "buildings_total": 12885
+      },
+      {
+       "name": "Gulabad",
+       "kind": "village",
+       "lat": 34.14052,
+       "lon": 71.68382,
+       "depth_m": 2.8,
+       "buildings_flooded": 30,
+       "buildings_total": 233
+      },
+      {
+       "name": "Khan Pur",
+       "kind": "village",
+       "lat": 34.14282,
+       "lon": 71.55865,
+       "depth_m": 2.8,
+       "buildings_flooded": 29,
+       "buildings_total": 172
+      },
+      {
+       "name": "Kheshgi Payan",
+       "kind": "village",
+       "lat": 34.04378,
+       "lon": 71.90169,
+       "depth_m": 2.8,
+       "buildings_flooded": 26,
+       "buildings_total": 5397
+      },
+      {
+       "name": "Rajjar",
+       "kind": "village",
+       "lat": 34.16885,
+       "lon": 71.75397,
+       "depth_m": 2.8,
+       "buildings_flooded": 22,
+       "buildings_total": 5249
+      },
+      {
+       "name": "Bhatiyan",
+       "kind": "village",
+       "lat": 34.13456,
+       "lon": 71.59519,
+       "depth_m": 2.8,
+       "buildings_flooded": 22,
+       "buildings_total": 871
+      },
+      {
+       "name": "Sahibi",
+       "kind": "village",
+       "lat": 34.06058,
+       "lon": 71.689,
+       "depth_m": 2.2,
+       "buildings_flooded": 22,
+       "buildings_total": 322
+      },
+      {
+       "name": "Niyami",
+       "kind": "village",
+       "lat": 34.1555,
+       "lon": 71.5387,
+       "depth_m": 1.2,
+       "buildings_flooded": 22,
+       "buildings_total": 591
+      },
+      {
+       "name": "Dheri Kalay",
+       "kind": "village",
+       "lat": 34.15587,
+       "lon": 71.4605,
+       "depth_m": 1.0,
+       "buildings_flooded": 22,
+       "buildings_total": 875
+      }
+     ],
+     "village_count": 114,
+     "png": "kabul_2_year.png",
+     "bounds": [
+      [
+       33.9119,
+       71.4065
+      ],
+      [
+       34.26845,
+       72.13067
+      ]
+     ]
+    },
+    {
+     "scenario": "5-year",
+     "flow_m3s": 2059,
+     "level_m": 3.35,
+     "flooded_km2": 190.0,
+     "typical_distance_m": 1455,
+     "buildings": 16736,
+     "buildings_over_1_5m": 5335,
+     "people": 165643,
+     "roads_km": 49.3,
+     "bridges": [
+      "Dildar Garhi Bridge",
+      "Peshawar Northern Bypass",
+      "\u0627\u06cc\u0645 1 \u0645\u0648\u0679\u0631\u0648\u06d2",
+      "\u0645\u0631\u062f\u0627\u0646 - \u0645\u0627\u0644\u0627\u06a9\u0646\u0688 \u0631\u0648\u0688",
+      "\u0686\u0627\u0631\u0633\u062f\u06c1 \u0631\u0648\u0688"
+     ],
+     "bridge_count": 59,
+     "bridges_unnamed": 37,
+     "cropland_ha": 10142,
+     "villages": [
+      {
+       "name": "Prang",
+       "kind": "suburb",
+       "lat": 34.137,
+       "lon": 71.73672,
+       "depth_m": 3.3,
+       "buildings_flooded": 1608,
+       "buildings_total": 4962
+      },
+      {
+       "name": "Khazana Bala",
+       "kind": "village",
+       "lat": 34.08323,
+       "lon": 71.59983,
+       "depth_m": 3.3,
+       "buildings_flooded": 963,
+       "buildings_total": 2174
+      },
+      {
+       "name": "Shahbara",
+       "kind": "village",
+       "lat": 34.12876,
+       "lon": 71.73343,
+       "depth_m": 3.3,
+       "buildings_flooded": 884,
+       "buildings_total": 909
+      },
+      {
+       "name": "Islamabad Mian Gujjar",
+       "kind": "village",
+       "lat": 34.06981,
+       "lon": 71.66827,
+       "depth_m": 3.3,
+       "buildings_flooded": 715,
+       "buildings_total": 760
+      },
+      {
+       "name": "Nasapa Payan",
+       "kind": "village",
+       "lat": 34.06165,
+       "lon": 71.59833,
+       "depth_m": 3.3,
+       "buildings_flooded": 618,
+       "buildings_total": 1189
+      },
+      {
+       "name": "Charsadda",
+       "kind": "city",
+       "lat": 34.14615,
+       "lon": 71.73375,
+       "depth_m": 3.3,
+       "buildings_flooded": 570,
+       "buildings_total": 4396
+      },
+      {
+       "name": "Khazana Payan",
+       "kind": "village",
+       "lat": 34.07419,
+       "lon": 71.60635,
+       "depth_m": 3.3,
+       "buildings_flooded": 559,
+       "buildings_total": 1163
+      },
+      {
+       "name": "Bela Niko Khan",
+       "kind": "village",
+       "lat": 34.06509,
+       "lon": 71.66079,
+       "depth_m": 2.8,
+       "buildings_flooded": 439,
+       "buildings_total": 531
+      },
+      {
+       "name": "Mian Gujjar",
+       "kind": "village",
+       "lat": 34.08392,
+       "lon": 71.67751,
+       "depth_m": 2.8,
+       "buildings_flooded": 397,
+       "buildings_total": 1226
+      },
+      {
+       "name": "Nahaqi",
+       "kind": "village",
+       "lat": 34.10275,
+       "lon": 71.61477,
+       "depth_m": 3.3,
+       "buildings_flooded": 345,
+       "buildings_total": 2019
+      },
+      {
+       "name": "Tarnab",
+       "kind": "village",
+       "lat": 34.21968,
+       "lon": 71.68147,
+       "depth_m": 3.0,
+       "buildings_flooded": 333,
+       "buildings_total": 2547
+      },
+      {
+       "name": "Turangzai",
+       "kind": "village",
+       "lat": 34.21572,
+       "lon": 71.7476,
+       "depth_m": 3.2,
+       "buildings_flooded": 326,
+       "buildings_total": 4731
+      },
+      {
+       "name": "Kashmiriyano Kalay",
+       "kind": "village",
+       "lat": 34.13213,
+       "lon": 71.7865,
+       "depth_m": 2.7,
+       "buildings_flooded": 324,
+       "buildings_total": 2168
+      },
+      {
+       "name": "Garhi Momin",
+       "kind": "village",
+       "lat": 34.07406,
+       "lon": 71.71655,
+       "depth_m": 3.3,
+       "buildings_flooded": 315,
+       "buildings_total": 661
+      },
+      {
+       "name": "Utmanzai",
+       "kind": "town",
+       "lat": 34.18768,
+       "lon": 71.76484,
+       "depth_m": 3.3,
+       "buildings_flooded": 311,
+       "buildings_total": 7485
+      },
+      {
+       "name": "Shakarpura",
+       "kind": "village",
+       "lat": 34.09642,
+       "lon": 71.63096,
+       "depth_m": 3.2,
+       "buildings_flooded": 305,
+       "buildings_total": 1336
+      },
+      {
+       "name": "Wahid Gari",
+       "kind": "village",
+       "lat": 34.08258,
+       "lon": 71.61927,
+       "depth_m": 3.3,
+       "buildings_flooded": 295,
+       "buildings_total": 2126
+      },
+      {
+       "name": "Dang Lakhta Bala",
+       "kind": "village",
+       "lat": 34.1509,
+       "lon": 71.52102,
+       "depth_m": 3.3,
+       "buildings_flooded": 237,
+       "buildings_total": 492
+      },
+      {
+       "name": "Jogani",
+       "kind": "village",
+       "lat": 34.16079,
+       "lon": 71.50446,
+       "depth_m": 3.3,
+       "buildings_flooded": 223,
+       "buildings_total": 485
+      },
+      {
+       "name": "Kharaka Daudzai",
+       "kind": "village",
+       "lat": 34.09798,
+       "lon": 71.661,
+       "depth_m": 3.1,
+       "buildings_flooded": 200,
+       "buildings_total": 728
+      },
+      {
+       "name": "Nowshera",
+       "kind": "city",
+       "lat": 34.01556,
+       "lon": 71.98128,
+       "depth_m": 3.3,
+       "buildings_flooded": 195,
+       "buildings_total": 12885
+      },
+      {
+       "name": "Kankola",
+       "kind": "village",
+       "lat": 34.07572,
+       "lon": 71.62642,
+       "depth_m": 1.8,
+       "buildings_flooded": 190,
+       "buildings_total": 631
+      },
+      {
+       "name": "\u0628\u0627\u0644\u0627 \u062a\u062e\u062a \u0622\u0628\u0627\u062f \u0627\u0648\u0644",
+       "kind": "village",
+       "lat": 34.11694,
+       "lon": 71.55767,
+       "depth_m": 3.3,
+       "buildings_flooded": 188,
+       "buildings_total": 963
+      },
+      {
+       "name": "Kandaray",
+       "kind": "village",
+       "lat": 34.19454,
+       "lon": 71.70605,
+       "depth_m": 2.5,
+       "buildings_flooded": 174,
+       "buildings_total": 850
+      },
+      {
+       "name": "Samarbagh",
+       "kind": "suburb",
+       "lat": 34.05046,
+       "lon": 71.60534,
+       "depth_m": 2.9,
+       "buildings_flooded": 167,
+       "buildings_total": 2650
+      },
+      {
+       "name": "Sarkhana",
+       "kind": "village",
+       "lat": 34.15746,
+       "lon": 71.51807,
+       "depth_m": 2.9,
+       "buildings_flooded": 165,
+       "buildings_total": 492
+      },
+      {
+       "name": "Darussalam",
+       "kind": "village",
+       "lat": 34.14241,
+       "lon": 71.57715,
+       "depth_m": 2.8,
+       "buildings_flooded": 164,
+       "buildings_total": 323
+      },
+      {
+       "name": "Shagi Bala",
+       "kind": "village",
+       "lat": 34.14909,
+       "lon": 71.56158,
+       "depth_m": 1.9,
+       "buildings_flooded": 161,
+       "buildings_total": 558
+      },
+      {
+       "name": "Takht Abad",
+       "kind": "village",
+       "lat": 34.1121,
+       "lon": 71.56243,
+       "depth_m": 2.3,
+       "buildings_flooded": 149,
+       "buildings_total": 1134
+      },
+      {
+       "name": "Yaseen Zai",
+       "kind": "village",
+       "lat": 34.16062,
+       "lon": 71.7366,
+       "depth_m": 3.3,
+       "buildings_flooded": 145,
+       "buildings_total": 3244
+      },
+      {
+       "name": "Lakhta Payan",
+       "kind": "village",
+       "lat": 34.14533,
+       "lon": 71.53478,
+       "depth_m": 3.0,
+       "buildings_flooded": 141,
+       "buildings_total": 367
+      },
+      {
+       "name": "Toda",
+       "kind": "village",
+       "lat": 34.08321,
+       "lon": 71.60868,
+       "depth_m": 3.3,
+       "buildings_flooded": 138,
+       "buildings_total": 1447
+      },
+      {
+       "name": "Baziabad",
+       "kind": "village",
+       "lat": 34.1828,
+       "lon": 71.71792,
+       "depth_m": 3.3,
+       "buildings_flooded": 135,
+       "buildings_total": 848
+      },
+      {
+       "name": "Chaghar Matti",
+       "kind": "village",
+       "lat": 34.13568,
+       "lon": 71.50683,
+       "depth_m": 3.3,
+       "buildings_flooded": 130,
+       "buildings_total": 980
+      },
+      {
+       "name": "Daman Afghani",
+       "kind": "village",
+       "lat": 34.08659,
+       "lon": 71.64774,
+       "depth_m": 2.5,
+       "buildings_flooded": 128,
+       "buildings_total": 989
+      },
+      {
+       "name": "Jangi Koruna",
+       "kind": "hamlet",
+       "lat": 34.10818,
+       "lon": 71.74901,
+       "depth_m": 3.3,
+       "buildings_flooded": 120,
+       "buildings_total": 150
+      },
+      {
+       "name": "Karyana",
+       "kind": "village",
+       "lat": 34.16518,
+       "lon": 71.53068,
+       "depth_m": 3.3,
+       "buildings_flooded": 118,
+       "buildings_total": 349
+      },
+      {
+       "name": "Hameed Mian Dheri",
+       "kind": "village",
+       "lat": 34.21701,
+       "lon": 71.7145,
+       "depth_m": 3.3,
+       "buildings_flooded": 116,
+       "buildings_total": 862
+      },
+      {
+       "name": "Awan Abad",
+       "kind": "village",
+       "lat": 34.1124,
+       "lon": 71.73343,
+       "depth_m": 3.3,
+       "buildings_flooded": 114,
+       "buildings_total": 120
+      },
+      {
+       "name": "Banda Sheikh Ismail",
+       "kind": "village",
+       "lat": 34.07645,
+       "lon": 71.75924,
+       "depth_m": 3.3,
+       "buildings_flooded": 111,
+       "buildings_total": 1151
+      },
+      {
+       "name": "Dagai Ghulam Qadir",
+       "kind": "village",
+       "lat": 34.23756,
+       "lon": 71.67041,
+       "depth_m": 3.3,
+       "buildings_flooded": 109,
+       "buildings_total": 731
+      },
+      {
+       "name": "Shaghali Payan",
+       "kind": "village",
+       "lat": 34.16075,
+       "lon": 71.49776,
+       "depth_m": 3.3,
+       "buildings_flooded": 109,
+       "buildings_total": 426
+      },
+      {
+       "name": "Dagai Mukaram Khan",
+       "kind": "village",
+       "lat": 34.23184,
+       "lon": 71.66284,
+       "depth_m": 1.6,
+       "buildings_flooded": 105,
+       "buildings_total": 368
+      },
+      {
+       "name": "Sardaryab",
+       "kind": "village",
+       "lat": 34.1337,
+       "lon": 71.6915,
+       "depth_m": 3.3,
+       "buildings_flooded": 96,
+       "buildings_total": 743
+      },
+      {
+       "name": "Shaghali Bala",
+       "kind": "village",
+       "lat": 34.1635,
+       "lon": 71.48746,
+       "depth_m": 3.0,
+       "buildings_flooded": 93,
+       "buildings_total": 508
+      },
+      {
+       "name": "Bakhshi Pul",
+       "kind": "village",
+       "lat": 34.06008,
+       "lon": 71.58745,
+       "depth_m": 2.4,
+       "buildings_flooded": 92,
+       "buildings_total": 1958
+      },
+      {
+       "name": "Khwaji Payan",
+       "kind": "village",
+       "lat": 34.14311,
+       "lon": 71.54725,
+       "depth_m": 2.3,
+       "buildings_flooded": 92,
+       "buildings_total": 387
+      },
+      {
+       "name": "Pashtun Garhi",
+       "kind": "village",
+       "lat": 34.02072,
+       "lon": 71.83302,
+       "depth_m": 2.4,
+       "buildings_flooded": 89,
+       "buildings_total": 2572
+      },
+      {
+       "name": "Jalabela",
+       "kind": "village",
+       "lat": 34.10417,
+       "lon": 71.69278,
+       "depth_m": 3.3,
+       "buildings_flooded": 84,
+       "buildings_total": 551
+      },
+      {
+       "name": "Camp Koruna",
+       "kind": "village",
+       "lat": 34.08604,
+       "lon": 71.73633,
+       "depth_m": 3.3,
+       "buildings_flooded": 84,
+       "buildings_total": 488
+      },
+      {
+       "name": "Qadir Abad",
+       "kind": "village",
+       "lat": 34.09215,
+       "lon": 71.57335,
+       "depth_m": 3.3,
+       "buildings_flooded": 84,
+       "buildings_total": 782
+      },
+      {
+       "name": "\u067e\u06cc\u0631 \u067e\u06cc\u0627\u0626\u06cc",
+       "kind": "village",
+       "lat": 33.99505,
+       "lon": 71.9031,
+       "depth_m": 1.9,
+       "buildings_flooded": 84,
+       "buildings_total": 4830
+      },
+      {
+       "name": "Shagi Payan",
+       "kind": "village",
+       "lat": 34.14591,
+       "lon": 71.56891,
+       "depth_m": 2.0,
+       "buildings_flooded": 83,
+       "buildings_total": 246
+      },
+      {
+       "name": "Landi Daudzai",
+       "kind": "hamlet",
+       "lat": 34.09379,
+       "lon": 71.6825,
+       "depth_m": 3.1,
+       "buildings_flooded": 80,
+       "buildings_total": 323
+      },
+      {
+       "name": "Jatti Payan",
+       "kind": "village",
+       "lat": 34.11021,
+       "lon": 71.57213,
+       "depth_m": 3.3,
+       "buildings_flooded": 77,
+       "buildings_total": 1873
+      },
+      {
+       "name": "Banda Farid Khan",
+       "kind": "village",
+       "lat": 34.16705,
+       "lon": 71.54246,
+       "depth_m": 2.0,
+       "buildings_flooded": 77,
+       "buildings_total": 279
+      },
+      {
+       "name": "Garhi Chandan",
+       "kind": "village",
+       "lat": 34.13918,
+       "lon": 71.57174,
+       "depth_m": 3.3,
+       "buildings_flooded": 69,
+       "buildings_total": 249
+      },
+      {
+       "name": "Wazir QIla",
+       "kind": "village",
+       "lat": 34.16644,
+       "lon": 71.47671,
+       "depth_m": 3.3,
+       "buildings_flooded": 64,
+       "buildings_total": 518
+      },
+      {
+       "name": "Nisatta",
+       "kind": "town",
+       "lat": 34.10187,
+       "lon": 71.79642,
+       "depth_m": 2.1,
+       "buildings_flooded": 64,
+       "buildings_total": 5751
+      },
+      {
+       "name": "Cheena",
+       "kind": "village",
+       "lat": 34.24095,
+       "lon": 71.68432,
+       "depth_m": 3.3,
+       "buildings_flooded": 61,
+       "buildings_total": 959
+      }
+     ],
+     "village_count": 136,
+     "png": "kabul_5_year.png",
+     "bounds": [
+      [
+       33.9119,
+       71.4065
+      ],
+      [
+       34.26845,
+       72.13067
+      ]
+     ]
+    },
+    {
+     "scenario": "10-year",
+     "flow_m3s": 2399,
+     "level_m": 3.64,
+     "flooded_km2": 215.9,
+     "typical_distance_m": 1490,
+     "buildings": 21089,
+     "buildings_over_1_5m": 7520,
+     "people": 208726,
+     "roads_km": 62.8,
+     "bridges": [
+      "Dildar Garhi Bridge",
+      "Peshawar Northern Bypass",
+      "\u0627\u06cc\u0645 1 \u0645\u0648\u0679\u0631\u0648\u06d2",
+      "\u0645\u0631\u062f\u0627\u0646 - \u0645\u0627\u0644\u0627\u06a9\u0646\u0688 \u0631\u0648\u0688",
+      "\u0686\u0627\u0631\u0633\u062f\u06c1 \u0631\u0648\u0688"
+     ],
+     "bridge_count": 69,
+     "bridges_unnamed": 45,
+     "cropland_ha": 11456,
+     "villages": [
+      {
+       "name": "Prang",
+       "kind": "suburb",
+       "lat": 34.137,
+       "lon": 71.73672,
+       "depth_m": 3.6,
+       "buildings_flooded": 1881,
+       "buildings_total": 4962
+      },
+      {
+       "name": "Khazana Bala",
+       "kind": "village",
+       "lat": 34.08323,
+       "lon": 71.59983,
+       "depth_m": 3.6,
+       "buildings_flooded": 1022,
+       "buildings_total": 2174
+      },
+      {
+       "name": "Shahbara",
+       "kind": "village",
+       "lat": 34.12876,
+       "lon": 71.73343,
+       "depth_m": 3.6,
+       "buildings_flooded": 889,
+       "buildings_total": 909
+      },
+      {
+       "name": "Islamabad Mian Gujjar",
+       "kind": "village",
+       "lat": 34.06981,
+       "lon": 71.66827,
+       "depth_m": 3.6,
+       "buildings_flooded": 737,
+       "buildings_total": 760
+      },
+      {
+       "name": "Nasapa Payan",
+       "kind": "village",
+       "lat": 34.06165,
+       "lon": 71.59833,
+       "depth_m": 3.6,
+       "buildings_flooded": 724,
+       "buildings_total": 1189
+      },
+      {
+       "name": "Charsadda",
+       "kind": "city",
+       "lat": 34.14615,
+       "lon": 71.73375,
+       "depth_m": 3.6,
+       "buildings_flooded": 718,
+       "buildings_total": 4396
+      },
+      {
+       "name": "Khazana Payan",
+       "kind": "village",
+       "lat": 34.07419,
+       "lon": 71.60635,
+       "depth_m": 3.6,
+       "buildings_flooded": 643,
+       "buildings_total": 1163
+      },
+      {
+       "name": "Utmanzai",
+       "kind": "town",
+       "lat": 34.18768,
+       "lon": 71.76484,
+       "depth_m": 3.6,
+       "buildings_flooded": 490,
+       "buildings_total": 7485
+      },
+      {
+       "name": "Mian Gujjar",
+       "kind": "village",
+       "lat": 34.08392,
+       "lon": 71.67751,
+       "depth_m": 3.1,
+       "buildings_flooded": 471,
+       "buildings_total": 1226
+      },
+      {
+       "name": "Bela Niko Khan",
+       "kind": "village",
+       "lat": 34.06509,
+       "lon": 71.66079,
+       "depth_m": 3.0,
+       "buildings_flooded": 449,
+       "buildings_total": 531
+      },
+      {
+       "name": "Nahaqi",
+       "kind": "village",
+       "lat": 34.10275,
+       "lon": 71.61477,
+       "depth_m": 3.6,
+       "buildings_flooded": 443,
+       "buildings_total": 2019
+      },
+      {
+       "name": "Tarnab",
+       "kind": "village",
+       "lat": 34.21968,
+       "lon": 71.68147,
+       "depth_m": 3.3,
+       "buildings_flooded": 413,
+       "buildings_total": 2547
+      },
+      {
+       "name": "Shakarpura",
+       "kind": "village",
+       "lat": 34.09642,
+       "lon": 71.63096,
+       "depth_m": 3.5,
+       "buildings_flooded": 394,
+       "buildings_total": 1336
+      },
+      {
+       "name": "Turangzai",
+       "kind": "village",
+       "lat": 34.21572,
+       "lon": 71.7476,
+       "depth_m": 3.4,
+       "buildings_flooded": 392,
+       "buildings_total": 4731
+      },
+      {
+       "name": "Garhi Momin",
+       "kind": "village",
+       "lat": 34.07406,
+       "lon": 71.71655,
+       "depth_m": 3.6,
+       "buildings_flooded": 380,
+       "buildings_total": 661
+      },
+      {
+       "name": "Kashmiriyano Kalay",
+       "kind": "village",
+       "lat": 34.13213,
+       "lon": 71.7865,
+       "depth_m": 3.0,
+       "buildings_flooded": 353,
+       "buildings_total": 2168
+      },
+      {
+       "name": "Wahid Gari",
+       "kind": "village",
+       "lat": 34.08258,
+       "lon": 71.61927,
+       "depth_m": 3.6,
+       "buildings_flooded": 350,
+       "buildings_total": 2126
+      },
+      {
+       "name": "Dang Lakhta Bala",
+       "kind": "village",
+       "lat": 34.1509,
+       "lon": 71.52102,
+       "depth_m": 3.6,
+       "buildings_flooded": 278,
+       "buildings_total": 492
+      },
+      {
+       "name": "Bakhshi Pul",
+       "kind": "village",
+       "lat": 34.06008,
+       "lon": 71.58745,
+       "depth_m": 2.7,
+       "buildings_flooded": 265,
+       "buildings_total": 1958
+      },
+      {
+       "name": "Jogani",
+       "kind": "village",
+       "lat": 34.16079,
+       "lon": 71.50446,
+       "depth_m": 3.6,
+       "buildings_flooded": 261,
+       "buildings_total": 485
+      },
+      {
+       "name": "Nowshera",
+       "kind": "city",
+       "lat": 34.01556,
+       "lon": 71.98128,
+       "depth_m": 3.6,
+       "buildings_flooded": 260,
+       "buildings_total": 12885
+      },
+      {
+       "name": "Kharaka Daudzai",
+       "kind": "village",
+       "lat": 34.09798,
+       "lon": 71.661,
+       "depth_m": 3.4,
+       "buildings_flooded": 248,
+       "buildings_total": 728
+      },
+      {
+       "name": "\u0628\u0627\u0644\u0627 \u062a\u062e\u062a \u0622\u0628\u0627\u062f \u0627\u0648\u0644",
+       "kind": "village",
+       "lat": 34.11694,
+       "lon": 71.55767,
+       "depth_m": 3.6,
+       "buildings_flooded": 238,
+       "buildings_total": 963
+      },
+      {
+       "name": "Kandaray",
+       "kind": "village",
+       "lat": 34.19454,
+       "lon": 71.70605,
+       "depth_m": 2.8,
+       "buildings_flooded": 228,
+       "buildings_total": 850
+      },
+      {
+       "name": "Toda",
+       "kind": "village",
+       "lat": 34.08321,
+       "lon": 71.60868,
+       "depth_m": 3.6,
+       "buildings_flooded": 226,
+       "buildings_total": 1447
+      },
+      {
+       "name": "Samarbagh",
+       "kind": "suburb",
+       "lat": 34.05046,
+       "lon": 71.60534,
+       "depth_m": 3.1,
+       "buildings_flooded": 218,
+       "buildings_total": 2650
+      },
+      {
+       "name": "Kankola",
+       "kind": "village",
+       "lat": 34.07572,
+       "lon": 71.62642,
+       "depth_m": 2.1,
+       "buildings_flooded": 210,
+       "buildings_total": 631
+      },
+      {
+       "name": "Yaseen Zai",
+       "kind": "village",
+       "lat": 34.16062,
+       "lon": 71.7366,
+       "depth_m": 3.6,
+       "buildings_flooded": 206,
+       "buildings_total": 3244
+      },
+      {
+       "name": "Umerabad",
+       "kind": "village",
+       "lat": 34.14247,
+       "lon": 71.70265,
+       "depth_m": 2.4,
+       "buildings_flooded": 202,
+       "buildings_total": 778
+      },
+      {
+       "name": "Shagi Bala",
+       "kind": "village",
+       "lat": 34.14909,
+       "lon": 71.56158,
+       "depth_m": 2.2,
+       "buildings_flooded": 200,
+       "buildings_total": 558
+      },
+      {
+       "name": "Sarkhana",
+       "kind": "village",
+       "lat": 34.15746,
+       "lon": 71.51807,
+       "depth_m": 3.2,
+       "buildings_flooded": 197,
+       "buildings_total": 492
+      },
+      {
+       "name": "Darussalam",
+       "kind": "village",
+       "lat": 34.14241,
+       "lon": 71.57715,
+       "depth_m": 3.1,
+       "buildings_flooded": 194,
+       "buildings_total": 323
+      },
+      {
+       "name": "Baziabad",
+       "kind": "village",
+       "lat": 34.1828,
+       "lon": 71.71792,
+       "depth_m": 3.6,
+       "buildings_flooded": 189,
+       "buildings_total": 848
+      },
+      {
+       "name": "Pashtun Garhi",
+       "kind": "village",
+       "lat": 34.02072,
+       "lon": 71.83302,
+       "depth_m": 2.7,
+       "buildings_flooded": 185,
+       "buildings_total": 2572
+      },
+      {
+       "name": "Takht Abad",
+       "kind": "village",
+       "lat": 34.1121,
+       "lon": 71.56243,
+       "depth_m": 2.6,
+       "buildings_flooded": 178,
+       "buildings_total": 1134
+      },
+      {
+       "name": "Shaghali Payan",
+       "kind": "village",
+       "lat": 34.16075,
+       "lon": 71.49776,
+       "depth_m": 3.6,
+       "buildings_flooded": 177,
+       "buildings_total": 426
+      },
+      {
+       "name": "Banda Sheikh Ismail",
+       "kind": "village",
+       "lat": 34.07645,
+       "lon": 71.75924,
+       "depth_m": 3.6,
+       "buildings_flooded": 175,
+       "buildings_total": 1151
+      },
+      {
+       "name": "Lakhta Payan",
+       "kind": "village",
+       "lat": 34.14533,
+       "lon": 71.53478,
+       "depth_m": 3.3,
+       "buildings_flooded": 170,
+       "buildings_total": 367
+      },
+      {
+       "name": "Hameed Mian Dheri",
+       "kind": "village",
+       "lat": 34.21701,
+       "lon": 71.7145,
+       "depth_m": 3.6,
+       "buildings_flooded": 166,
+       "buildings_total": 862
+      },
+      {
+       "name": "Gulbela",
+       "kind": "village",
+       "lat": 34.12102,
+       "lon": 71.65347,
+       "depth_m": 2.4,
+       "buildings_flooded": 164,
+       "buildings_total": 1567
+      },
+      {
+       "name": "Karyana",
+       "kind": "village",
+       "lat": 34.16518,
+       "lon": 71.53068,
+       "depth_m": 3.6,
+       "buildings_flooded": 149,
+       "buildings_total": 349
+      },
+      {
+       "name": "Sardaryab",
+       "kind": "village",
+       "lat": 34.1337,
+       "lon": 71.6915,
+       "depth_m": 3.6,
+       "buildings_flooded": 148,
+       "buildings_total": 743
+      },
+      {
+       "name": "Dagai Mukaram Khan",
+       "kind": "village",
+       "lat": 34.23184,
+       "lon": 71.66284,
+       "depth_m": 1.9,
+       "buildings_flooded": 146,
+       "buildings_total": 368
+      },
+      {
+       "name": "Chaghar Matti",
+       "kind": "village",
+       "lat": 34.13568,
+       "lon": 71.50683,
+       "depth_m": 3.6,
+       "buildings_flooded": 142,
+       "buildings_total": 980
+      },
+      {
+       "name": "Daman Afghani",
+       "kind": "village",
+       "lat": 34.08659,
+       "lon": 71.64774,
+       "depth_m": 2.7,
+       "buildings_flooded": 142,
+       "buildings_total": 989
+      },
+      {
+       "name": "Dagai Ghulam Qadir",
+       "kind": "village",
+       "lat": 34.23756,
+       "lon": 71.67041,
+       "depth_m": 3.6,
+       "buildings_flooded": 137,
+       "buildings_total": 731
+      },
+      {
+       "name": "Jangi Koruna",
+       "kind": "hamlet",
+       "lat": 34.10818,
+       "lon": 71.74901,
+       "depth_m": 3.6,
+       "buildings_flooded": 128,
+       "buildings_total": 150
+      },
+      {
+       "name": "Garhi Chiragh Shah Farman",
+       "kind": "village",
+       "lat": 34.14086,
+       "lon": 71.63488,
+       "depth_m": 2.1,
+       "buildings_flooded": 126,
+       "buildings_total": 469
+      },
+      {
+       "name": "Landi Daudzai",
+       "kind": "hamlet",
+       "lat": 34.09379,
+       "lon": 71.6825,
+       "depth_m": 3.4,
+       "buildings_flooded": 125,
+       "buildings_total": 323
+      },
+      {
+       "name": "Shaghali Bala",
+       "kind": "village",
+       "lat": 34.1635,
+       "lon": 71.48746,
+       "depth_m": 3.3,
+       "buildings_flooded": 123,
+       "buildings_total": 508
+      },
+      {
+       "name": "Khwaji Payan",
+       "kind": "village",
+       "lat": 34.14311,
+       "lon": 71.54725,
+       "depth_m": 2.6,
+       "buildings_flooded": 123,
+       "buildings_total": 387
+      },
+      {
+       "name": "Wazir QIla",
+       "kind": "village",
+       "lat": 34.16644,
+       "lon": 71.47671,
+       "depth_m": 3.6,
+       "buildings_flooded": 117,
+       "buildings_total": 518
+      },
+      {
+       "name": "Awan Abad",
+       "kind": "village",
+       "lat": 34.1124,
+       "lon": 71.73343,
+       "depth_m": 3.6,
+       "buildings_flooded": 115,
+       "buildings_total": 120
+      },
+      {
+       "name": "Camp Koruna",
+       "kind": "village",
+       "lat": 34.08604,
+       "lon": 71.73633,
+       "depth_m": 3.6,
+       "buildings_flooded": 105,
+       "buildings_total": 488
+      },
+      {
+       "name": "Haji Zai",
+       "kind": "village",
+       "lat": 34.16875,
+       "lon": 71.59754,
+       "depth_m": 3.6,
+       "buildings_flooded": 105,
+       "buildings_total": 931
+      },
+      {
+       "name": "Jalabela",
+       "kind": "village",
+       "lat": 34.10417,
+       "lon": 71.69278,
+       "depth_m": 3.6,
+       "buildings_flooded": 104,
+       "buildings_total": 551
+      },
+      {
+       "name": "Jatti Payan",
+       "kind": "village",
+       "lat": 34.11021,
+       "lon": 71.57213,
+       "depth_m": 3.6,
+       "buildings_flooded": 104,
+       "buildings_total": 1873
+      },
+      {
+       "name": "Qadir Abad",
+       "kind": "village",
+       "lat": 34.09215,
+       "lon": 71.57335,
+       "depth_m": 3.6,
+       "buildings_flooded": 97,
+       "buildings_total": 782
+      },
+      {
+       "name": "Banda Farid Khan",
+       "kind": "village",
+       "lat": 34.16705,
+       "lon": 71.54246,
+       "depth_m": 2.3,
+       "buildings_flooded": 97,
+       "buildings_total": 279
+      },
+      {
+       "name": "Shagi Payan",
+       "kind": "village",
+       "lat": 34.14591,
+       "lon": 71.56891,
+       "depth_m": 2.3,
+       "buildings_flooded": 96,
+       "buildings_total": 246
+      }
+     ],
+     "village_count": 143,
+     "png": "kabul_10_year.png",
+     "bounds": [
+      [
+       33.9119,
+       71.4065
+      ],
+      [
+       34.26845,
+       72.13067
+      ]
+     ]
+    },
+    {
+     "scenario": "25-year",
+     "flow_m3s": 2829,
+     "level_m": 3.95,
+     "flooded_km2": 240.2,
+     "typical_distance_m": 1553,
+     "buildings": 25788,
+     "buildings_over_1_5m": 10134,
+     "people": 255234,
+     "roads_km": 74.4,
+     "bridges": [
+      "Dildar Garhi Bridge",
+      "Mohallah Gulbahar, Shahkarpura Road",
+      "Nisatta Road",
+      "Peshawar Northern Bypass",
+      "\u0627\u06cc\u0645 1 \u0645\u0648\u0679\u0631\u0648\u06d2",
+      "\u0645\u0631\u062f\u0627\u0646 - \u0645\u0627\u0644\u0627\u06a9\u0646\u0688 \u0631\u0648\u0688",
+      "\u0686\u0627\u0631\u0633\u062f\u06c1 \u0631\u0648\u0688"
+     ],
+     "bridge_count": 75,
+     "bridges_unnamed": 49,
+     "cropland_ha": 12707,
+     "villages": [
+      {
+       "name": "Prang",
+       "kind": "suburb",
+       "lat": 34.137,
+       "lon": 71.73672,
+       "depth_m": 4.0,
+       "buildings_flooded": 2124,
+       "buildings_total": 4962
+      },
+      {
+       "name": "Khazana Bala",
+       "kind": "village",
+       "lat": 34.08323,
+       "lon": 71.59983,
+       "depth_m": 4.0,
+       "buildings_flooded": 1071,
+       "buildings_total": 2174
+      },
+      {
+       "name": "Shahbara",
+       "kind": "village",
+       "lat": 34.12876,
+       "lon": 71.73343,
+       "depth_m": 4.0,
+       "buildings_flooded": 899,
+       "buildings_total": 909
+      },
+      {
+       "name": "Charsadda",
+       "kind": "city",
+       "lat": 34.14615,
+       "lon": 71.73375,
+       "depth_m": 4.0,
+       "buildings_flooded": 846,
+       "buildings_total": 4396
+      },
+      {
+       "name": "Nasapa Payan",
+       "kind": "village",
+       "lat": 34.06165,
+       "lon": 71.59833,
+       "depth_m": 4.0,
+       "buildings_flooded": 804,
+       "buildings_total": 1189
+      },
+      {
+       "name": "Islamabad Mian Gujjar",
+       "kind": "village",
+       "lat": 34.06981,
+       "lon": 71.66827,
+       "depth_m": 4.0,
+       "buildings_flooded": 749,
+       "buildings_total": 760
+      },
+      {
+       "name": "Khazana Payan",
+       "kind": "village",
+       "lat": 34.07419,
+       "lon": 71.60635,
+       "depth_m": 4.0,
+       "buildings_flooded": 724,
+       "buildings_total": 1163
+      },
+      {
+       "name": "Utmanzai",
+       "kind": "town",
+       "lat": 34.18768,
+       "lon": 71.76484,
+       "depth_m": 4.0,
+       "buildings_flooded": 679,
+       "buildings_total": 7485
+      },
+      {
+       "name": "Mian Gujjar",
+       "kind": "village",
+       "lat": 34.08392,
+       "lon": 71.67751,
+       "depth_m": 3.4,
+       "buildings_flooded": 520,
+       "buildings_total": 1226
+      },
+      {
+       "name": "Shakarpura",
+       "kind": "village",
+       "lat": 34.09642,
+       "lon": 71.63096,
+       "depth_m": 3.8,
+       "buildings_flooded": 513,
+       "buildings_total": 1336
+      },
+      {
+       "name": "Tarnab",
+       "kind": "village",
+       "lat": 34.21968,
+       "lon": 71.68147,
+       "depth_m": 3.6,
+       "buildings_flooded": 504,
+       "buildings_total": 2547
+      },
+      {
+       "name": "Nahaqi",
+       "kind": "village",
+       "lat": 34.10275,
+       "lon": 71.61477,
+       "depth_m": 4.0,
+       "buildings_flooded": 484,
+       "buildings_total": 2019
+      },
+      {
+       "name": "Bela Niko Khan",
+       "kind": "village",
+       "lat": 34.06509,
+       "lon": 71.66079,
+       "depth_m": 3.4,
+       "buildings_flooded": 455,
+       "buildings_total": 531
+      },
+      {
+       "name": "Turangzai",
+       "kind": "village",
+       "lat": 34.21572,
+       "lon": 71.7476,
+       "depth_m": 3.8,
+       "buildings_flooded": 454,
+       "buildings_total": 4731
+      },
+      {
+       "name": "Garhi Momin",
+       "kind": "village",
+       "lat": 34.07406,
+       "lon": 71.71655,
+       "depth_m": 4.0,
+       "buildings_flooded": 451,
+       "buildings_total": 661
+      },
+      {
+       "name": "Wahid Gari",
+       "kind": "village",
+       "lat": 34.08258,
+       "lon": 71.61927,
+       "depth_m": 4.0,
+       "buildings_flooded": 415,
+       "buildings_total": 2126
+      },
+      {
+       "name": "Kashmiriyano Kalay",
+       "kind": "village",
+       "lat": 34.13213,
+       "lon": 71.7865,
+       "depth_m": 3.3,
+       "buildings_flooded": 398,
+       "buildings_total": 2168
+      },
+      {
+       "name": "Gulbela",
+       "kind": "village",
+       "lat": 34.12102,
+       "lon": 71.65347,
+       "depth_m": 2.7,
+       "buildings_flooded": 388,
+       "buildings_total": 1567
+      },
+      {
+       "name": "Bakhshi Pul",
+       "kind": "village",
+       "lat": 34.06008,
+       "lon": 71.58745,
+       "depth_m": 3.0,
+       "buildings_flooded": 316,
+       "buildings_total": 1958
+      },
+      {
+       "name": "Dang Lakhta Bala",
+       "kind": "village",
+       "lat": 34.1509,
+       "lon": 71.52102,
+       "depth_m": 4.0,
+       "buildings_flooded": 313,
+       "buildings_total": 492
+      },
+      {
+       "name": "Jogani",
+       "kind": "village",
+       "lat": 34.16079,
+       "lon": 71.50446,
+       "depth_m": 4.0,
+       "buildings_flooded": 307,
+       "buildings_total": 485
+      },
+      {
+       "name": "Nowshera",
+       "kind": "city",
+       "lat": 34.01556,
+       "lon": 71.98128,
+       "depth_m": 4.0,
+       "buildings_flooded": 305,
+       "buildings_total": 12885
+      },
+      {
+       "name": "Yaseen Zai",
+       "kind": "village",
+       "lat": 34.16062,
+       "lon": 71.7366,
+       "depth_m": 4.0,
+       "buildings_flooded": 295,
+       "buildings_total": 3244
+      },
+      {
+       "name": "Toda",
+       "kind": "village",
+       "lat": 34.08321,
+       "lon": 71.60868,
+       "depth_m": 4.0,
+       "buildings_flooded": 286,
+       "buildings_total": 1447
+      },
+      {
+       "name": "Kharaka Daudzai",
+       "kind": "village",
+       "lat": 34.09798,
+       "lon": 71.661,
+       "depth_m": 3.7,
+       "buildings_flooded": 277,
+       "buildings_total": 728
+      },
+      {
+       "name": "Kandaray",
+       "kind": "village",
+       "lat": 34.19454,
+       "lon": 71.70605,
+       "depth_m": 3.1,
+       "buildings_flooded": 265,
+       "buildings_total": 850
+      },
+      {
+       "name": "\u0628\u0627\u0644\u0627 \u062a\u062e\u062a \u0622\u0628\u0627\u062f \u0627\u0648\u0644",
+       "kind": "village",
+       "lat": 34.11694,
+       "lon": 71.55767,
+       "depth_m": 4.0,
+       "buildings_flooded": 259,
+       "buildings_total": 963
+      },
+      {
+       "name": "Samarbagh",
+       "kind": "suburb",
+       "lat": 34.05046,
+       "lon": 71.60534,
+       "depth_m": 3.5,
+       "buildings_flooded": 255,
+       "buildings_total": 2650
+      },
+      {
+       "name": "Pashtun Garhi",
+       "kind": "village",
+       "lat": 34.02072,
+       "lon": 71.83302,
+       "depth_m": 3.0,
+       "buildings_flooded": 255,
+       "buildings_total": 2572
+      },
+      {
+       "name": "Baziabad",
+       "kind": "village",
+       "lat": 34.1828,
+       "lon": 71.71792,
+       "depth_m": 4.0,
+       "buildings_flooded": 245,
+       "buildings_total": 848
+      },
+      {
+       "name": "Umerabad",
+       "kind": "village",
+       "lat": 34.14247,
+       "lon": 71.70265,
+       "depth_m": 2.7,
+       "buildings_flooded": 241,
+       "buildings_total": 778
+      },
+      {
+       "name": "Kankola",
+       "kind": "village",
+       "lat": 34.07572,
+       "lon": 71.62642,
+       "depth_m": 2.4,
+       "buildings_flooded": 241,
+       "buildings_total": 631
+      },
+      {
+       "name": "Banda Sheikh Ismail",
+       "kind": "village",
+       "lat": 34.07645,
+       "lon": 71.75924,
+       "depth_m": 4.0,
+       "buildings_flooded": 232,
+       "buildings_total": 1151
+      },
+      {
+       "name": "Darussalam",
+       "kind": "village",
+       "lat": 34.14241,
+       "lon": 71.57715,
+       "depth_m": 3.4,
+       "buildings_flooded": 216,
+       "buildings_total": 323
+      },
+      {
+       "name": "Shagi Bala",
+       "kind": "village",
+       "lat": 34.14909,
+       "lon": 71.56158,
+       "depth_m": 2.5,
+       "buildings_flooded": 216,
+       "buildings_total": 558
+      },
+      {
+       "name": "Niyami",
+       "kind": "village",
+       "lat": 34.1555,
+       "lon": 71.5387,
+       "depth_m": 3.0,
+       "buildings_flooded": 215,
+       "buildings_total": 591
+      },
+      {
+       "name": "Sarkhana",
+       "kind": "village",
+       "lat": 34.15746,
+       "lon": 71.51807,
+       "depth_m": 3.5,
+       "buildings_flooded": 212,
+       "buildings_total": 492
+      },
+      {
+       "name": "Shaghali Payan",
+       "kind": "village",
+       "lat": 34.16075,
+       "lon": 71.49776,
+       "depth_m": 4.0,
+       "buildings_flooded": 206,
+       "buildings_total": 426
+      },
+      {
+       "name": "Hameed Mian Dheri",
+       "kind": "village",
+       "lat": 34.21701,
+       "lon": 71.7145,
+       "depth_m": 4.0,
+       "buildings_flooded": 206,
+       "buildings_total": 862
+      },
+      {
+       "name": "Takht Abad",
+       "kind": "village",
+       "lat": 34.1121,
+       "lon": 71.56243,
+       "depth_m": 3.0,
+       "buildings_flooded": 202,
+       "buildings_total": 1134
+      },
+      {
+       "name": "Sardaryab",
+       "kind": "village",
+       "lat": 34.1337,
+       "lon": 71.6915,
+       "depth_m": 4.0,
+       "buildings_flooded": 200,
+       "buildings_total": 743
+      },
+      {
+       "name": "Lakhta Payan",
+       "kind": "village",
+       "lat": 34.14533,
+       "lon": 71.53478,
+       "depth_m": 3.6,
+       "buildings_flooded": 199,
+       "buildings_total": 367
+      },
+      {
+       "name": "Dagai Mukaram Khan",
+       "kind": "village",
+       "lat": 34.23184,
+       "lon": 71.66284,
+       "depth_m": 2.2,
+       "buildings_flooded": 195,
+       "buildings_total": 368
+      },
+      {
+       "name": "Landi Daudzai",
+       "kind": "hamlet",
+       "lat": 34.09379,
+       "lon": 71.6825,
+       "depth_m": 3.7,
+       "buildings_flooded": 180,
+       "buildings_total": 323
+      },
+      {
+       "name": "Garhi Chiragh Shah Farman",
+       "kind": "village",
+       "lat": 34.14086,
+       "lon": 71.63488,
+       "depth_m": 2.4,
+       "buildings_flooded": 176,
+       "buildings_total": 469
+      },
+      {
+       "name": "Karyana",
+       "kind": "village",
+       "lat": 34.16518,
+       "lon": 71.53068,
+       "depth_m": 4.0,
+       "buildings_flooded": 174,
+       "buildings_total": 349
+      },
+      {
+       "name": "Chaghar Matti",
+       "kind": "village",
+       "lat": 34.13568,
+       "lon": 71.50683,
+       "depth_m": 4.0,
+       "buildings_flooded": 170,
+       "buildings_total": 980
+      },
+      {
+       "name": "Khwaji Payan",
+       "kind": "village",
+       "lat": 34.14311,
+       "lon": 71.54725,
+       "depth_m": 2.9,
+       "buildings_flooded": 168,
+       "buildings_total": 387
+      },
+      {
+       "name": "Daman Afghani",
+       "kind": "village",
+       "lat": 34.08659,
+       "lon": 71.64774,
+       "depth_m": 3.1,
+       "buildings_flooded": 164,
+       "buildings_total": 989
+      },
+      {
+       "name": "Haji Zai",
+       "kind": "village",
+       "lat": 34.16875,
+       "lon": 71.59754,
+       "depth_m": 4.0,
+       "buildings_flooded": 158,
+       "buildings_total": 931
+      },
+      {
+       "name": "Mamo Khatki",
+       "kind": "village",
+       "lat": 34.16166,
+       "lon": 71.58502,
+       "depth_m": 4.0,
+       "buildings_flooded": 156,
+       "buildings_total": 770
+      },
+      {
+       "name": "Dagai Ghulam Qadir",
+       "kind": "village",
+       "lat": 34.23756,
+       "lon": 71.67041,
+       "depth_m": 4.0,
+       "buildings_flooded": 151,
+       "buildings_total": 731
+      },
+      {
+       "name": "Jatti Payan",
+       "kind": "village",
+       "lat": 34.11021,
+       "lon": 71.57213,
+       "depth_m": 4.0,
+       "buildings_flooded": 151,
+       "buildings_total": 1873
+      },
+      {
+       "name": "Wazir QIla",
+       "kind": "village",
+       "lat": 34.16644,
+       "lon": 71.47671,
+       "depth_m": 4.0,
+       "buildings_flooded": 149,
+       "buildings_total": 518
+      },
+      {
+       "name": "Shaghali Bala",
+       "kind": "village",
+       "lat": 34.1635,
+       "lon": 71.48746,
+       "depth_m": 3.6,
+       "buildings_flooded": 149,
+       "buildings_total": 508
+      },
+      {
+       "name": "Naguman",
+       "kind": "village",
+       "lat": 34.12361,
+       "lon": 71.60877,
+       "depth_m": 4.0,
+       "buildings_flooded": 148,
+       "buildings_total": 818
+      },
+      {
+       "name": "Jangi Koruna",
+       "kind": "hamlet",
+       "lat": 34.10818,
+       "lon": 71.74901,
+       "depth_m": 4.0,
+       "buildings_flooded": 134,
+       "buildings_total": 150
+      },
+      {
+       "name": "Nisatta",
+       "kind": "town",
+       "lat": 34.10187,
+       "lon": 71.79642,
+       "depth_m": 2.7,
+       "buildings_flooded": 132,
+       "buildings_total": 5751
+      },
+      {
+       "name": "Zakhi",
+       "kind": "village",
+       "lat": 34.06787,
+       "lon": 71.72571,
+       "depth_m": 2.4,
+       "buildings_flooded": 131,
+       "buildings_total": 1150
+      },
+      {
+       "name": "Chowki Drab",
+       "kind": "village",
+       "lat": 34.02612,
+       "lon": 71.8102,
+       "depth_m": 2.1,
+       "buildings_flooded": 129,
+       "buildings_total": 2323
+      }
+     ],
+     "village_count": 149,
+     "png": "kabul_25_year.png",
+     "bounds": [
+      [
+       33.9119,
+       71.4065
+      ],
+      [
+       34.26845,
+       72.13067
+      ]
+     ]
+    },
+    {
+     "scenario": "Sept 2022 flood (radar date)",
+     "flow_m3s": 1351,
+     "level_m": 2.57,
+     "flooded_km2": 110.4,
+     "typical_distance_m": 1110,
+     "buildings": 7385,
+     "buildings_over_1_5m": 1527,
+     "people": 73092,
+     "roads_km": 22.4,
+     "bridges": [
+      "Dildar Garhi Bridge",
+      "\u0627\u06cc\u0645 1 \u0645\u0648\u0679\u0631\u0648\u06d2",
+      "\u0645\u0631\u062f\u0627\u0646 - \u0645\u0627\u0644\u0627\u06a9\u0646\u0688 \u0631\u0648\u0688",
+      "\u0686\u0627\u0631\u0633\u062f\u06c1 \u0631\u0648\u0688"
+     ],
+     "bridge_count": 36,
+     "bridges_unnamed": 22,
+     "cropland_ha": 5807,
+     "villages": [
+      {
+       "name": "Prang",
+       "kind": "suburb",
+       "lat": 34.137,
+       "lon": 71.73672,
+       "depth_m": 2.6,
+       "buildings_flooded": 955,
+       "buildings_total": 4962
+      },
+      {
+       "name": "Shahbara",
+       "kind": "village",
+       "lat": 34.12876,
+       "lon": 71.73343,
+       "depth_m": 2.6,
+       "buildings_flooded": 840,
+       "buildings_total": 909
+      },
+      {
+       "name": "Khazana Bala",
+       "kind": "village",
+       "lat": 34.08323,
+       "lon": 71.59983,
+       "depth_m": 2.6,
+       "buildings_flooded": 765,
+       "buildings_total": 2174
+      },
+      {
+       "name": "Islamabad Mian Gujjar",
+       "kind": "village",
+       "lat": 34.06981,
+       "lon": 71.66827,
+       "depth_m": 2.6,
+       "buildings_flooded": 424,
+       "buildings_total": 760
+      },
+      {
+       "name": "Bela Niko Khan",
+       "kind": "village",
+       "lat": 34.06509,
+       "lon": 71.66079,
+       "depth_m": 2.0,
+       "buildings_flooded": 344,
+       "buildings_total": 531
+      },
+      {
+       "name": "Charsadda",
+       "kind": "city",
+       "lat": 34.14615,
+       "lon": 71.73375,
+       "depth_m": 2.6,
+       "buildings_flooded": 294,
+       "buildings_total": 4396
+      },
+      {
+       "name": "Kashmiriyano Kalay",
+       "kind": "village",
+       "lat": 34.13213,
+       "lon": 71.7865,
+       "depth_m": 2.0,
+       "buildings_flooded": 249,
+       "buildings_total": 2168
+      },
+      {
+       "name": "Turangzai",
+       "kind": "village",
+       "lat": 34.21572,
+       "lon": 71.7476,
+       "depth_m": 2.4,
+       "buildings_flooded": 221,
+       "buildings_total": 4731
+      },
+      {
+       "name": "Mian Gujjar",
+       "kind": "village",
+       "lat": 34.08392,
+       "lon": 71.67751,
+       "depth_m": 2.0,
+       "buildings_flooded": 183,
+       "buildings_total": 1226
+      },
+      {
+       "name": "Nahaqi",
+       "kind": "village",
+       "lat": 34.10275,
+       "lon": 71.61477,
+       "depth_m": 2.6,
+       "buildings_flooded": 176,
+       "buildings_total": 2019
+      },
+      {
+       "name": "Garhi Momin",
+       "kind": "village",
+       "lat": 34.07406,
+       "lon": 71.71655,
+       "depth_m": 2.6,
+       "buildings_flooded": 169,
+       "buildings_total": 661
+      },
+      {
+       "name": "Utmanzai",
+       "kind": "town",
+       "lat": 34.18768,
+       "lon": 71.76484,
+       "depth_m": 2.6,
+       "buildings_flooded": 149,
+       "buildings_total": 7485
+      },
+      {
+       "name": "Dang Lakhta Bala",
+       "kind": "village",
+       "lat": 34.1509,
+       "lon": 71.52102,
+       "depth_m": 2.6,
+       "buildings_flooded": 135,
+       "buildings_total": 492
+      },
+      {
+       "name": "Jogani",
+       "kind": "village",
+       "lat": 34.16079,
+       "lon": 71.50446,
+       "depth_m": 2.6,
+       "buildings_flooded": 126,
+       "buildings_total": 485
+      },
+      {
+       "name": "Awan Abad",
+       "kind": "village",
+       "lat": 34.1124,
+       "lon": 71.73343,
+       "depth_m": 2.6,
+       "buildings_flooded": 114,
+       "buildings_total": 120
+      },
+      {
+       "name": "Jangi Koruna",
+       "kind": "hamlet",
+       "lat": 34.10818,
+       "lon": 71.74901,
+       "depth_m": 2.6,
+       "buildings_flooded": 107,
+       "buildings_total": 150
+      },
+      {
+       "name": "Shakarpura",
+       "kind": "village",
+       "lat": 34.09642,
+       "lon": 71.63096,
+       "depth_m": 2.4,
+       "buildings_flooded": 102,
+       "buildings_total": 1336
+      },
+      {
+       "name": "Chaghar Matti",
+       "kind": "village",
+       "lat": 34.13568,
+       "lon": 71.50683,
+       "depth_m": 2.6,
+       "buildings_flooded": 97,
+       "buildings_total": 980
+      },
+      {
+       "name": "Sarkhana",
+       "kind": "village",
+       "lat": 34.15746,
+       "lon": 71.51807,
+       "depth_m": 2.1,
+       "buildings_flooded": 84,
+       "buildings_total": 492
+      },
+      {
+       "name": "\u0628\u0627\u0644\u0627 \u062a\u062e\u062a \u0622\u0628\u0627\u062f \u0627\u0648\u0644",
+       "kind": "village",
+       "lat": 34.11694,
+       "lon": 71.55767,
+       "depth_m": 2.6,
+       "buildings_flooded": 71,
+       "buildings_total": 963
+      },
+      {
+       "name": "Darussalam",
+       "kind": "village",
+       "lat": 34.14241,
+       "lon": 71.57715,
+       "depth_m": 2.0,
+       "buildings_flooded": 70,
+       "buildings_total": 323
+      },
+      {
+       "name": "Wahid Gari",
+       "kind": "village",
+       "lat": 34.08258,
+       "lon": 71.61927,
+       "depth_m": 2.6,
+       "buildings_flooded": 68,
+       "buildings_total": 2126
+      },
+      {
+       "name": "Yaseen Zai",
+       "kind": "village",
+       "lat": 34.16062,
+       "lon": 71.7366,
+       "depth_m": 2.6,
+       "buildings_flooded": 61,
+       "buildings_total": 3244
+      },
+      {
+       "name": "Takht Abad",
+       "kind": "village",
+       "lat": 34.1121,
+       "lon": 71.56243,
+       "depth_m": 1.6,
+       "buildings_flooded": 57,
+       "buildings_total": 1134
+      },
+      {
+       "name": "Shaghali Payan",
+       "kind": "village",
+       "lat": 34.16075,
+       "lon": 71.49776,
+       "depth_m": 2.6,
+       "buildings_flooded": 55,
+       "buildings_total": 426
+      },
+      {
+       "name": "Highway Cottages",
+       "kind": "village",
+       "lat": 34.06408,
+       "lon": 71.70873,
+       "depth_m": 2.0,
+       "buildings_flooded": 55,
+       "buildings_total": 97
+      },
+      {
+       "name": "Daman Afghani",
+       "kind": "village",
+       "lat": 34.08659,
+       "lon": 71.64774,
+       "depth_m": 1.3,
+       "buildings_flooded": 52,
+       "buildings_total": 989
+      },
+      {
+       "name": "Lakhta Payan",
+       "kind": "village",
+       "lat": 34.14533,
+       "lon": 71.53478,
+       "depth_m": 2.2,
+       "buildings_flooded": 49,
+       "buildings_total": 367
+      },
+      {
+       "name": "Camp Koruna",
+       "kind": "village",
+       "lat": 34.08604,
+       "lon": 71.73633,
+       "depth_m": 2.6,
+       "buildings_flooded": 41,
+       "buildings_total": 488
+      },
+      {
+       "name": "Naguman",
+       "kind": "village",
+       "lat": 34.12361,
+       "lon": 71.60877,
+       "depth_m": 2.6,
+       "buildings_flooded": 38,
+       "buildings_total": 818
+      },
+      {
+       "name": "Hameed Mian Dheri",
+       "kind": "village",
+       "lat": 34.21701,
+       "lon": 71.7145,
+       "depth_m": 2.6,
+       "buildings_flooded": 38,
+       "buildings_total": 862
+      },
+      {
+       "name": "Dalazak",
+       "kind": "village",
+       "lat": 34.06125,
+       "lon": 71.67103,
+       "depth_m": 1.6,
+       "buildings_flooded": 38,
+       "buildings_total": 548
+      },
+      {
+       "name": "\u067e\u06cc\u0631 \u067e\u06cc\u0627\u0626\u06cc",
+       "kind": "village",
+       "lat": 33.99505,
+       "lon": 71.9031,
+       "depth_m": 1.1,
+       "buildings_flooded": 37,
+       "buildings_total": 4830
+      },
+      {
+       "name": "Qadir Abad",
+       "kind": "village",
+       "lat": 34.09215,
+       "lon": 71.57335,
+       "depth_m": 2.6,
+       "buildings_flooded": 35,
+       "buildings_total": 782
+      },
+      {
+       "name": "Melugan",
+       "kind": "village",
+       "lat": 34.13964,
+       "lon": 71.58484,
+       "depth_m": 2.2,
+       "buildings_flooded": 35,
+       "buildings_total": 267
+      },
+      {
+       "name": "Khwaji Payan",
+       "kind": "village",
+       "lat": 34.14311,
+       "lon": 71.54725,
+       "depth_m": 1.5,
+       "buildings_flooded": 34,
+       "buildings_total": 387
+      },
+      {
+       "name": "Jalabela",
+       "kind": "village",
+       "lat": 34.10417,
+       "lon": 71.69278,
+       "depth_m": 2.6,
+       "buildings_flooded": 33,
+       "buildings_total": 551
+      },
+      {
+       "name": "Pashtun Garhi",
+       "kind": "village",
+       "lat": 34.02072,
+       "lon": 71.83302,
+       "depth_m": 1.7,
+       "buildings_flooded": 31,
+       "buildings_total": 2572
+      },
+      {
+       "name": "Shaghali Bala",
+       "kind": "village",
+       "lat": 34.1635,
+       "lon": 71.48746,
+       "depth_m": 2.2,
+       "buildings_flooded": 30,
+       "buildings_total": 508
+      },
+      {
+       "name": "Haji Zai",
+       "kind": "village",
+       "lat": 34.16875,
+       "lon": 71.59754,
+       "depth_m": 2.6,
+       "buildings_flooded": 23,
+       "buildings_total": 931
+      },
+      {
+       "name": "Kharaka Daudzai",
+       "kind": "village",
+       "lat": 34.09798,
+       "lon": 71.661,
+       "depth_m": 1.5,
+       "buildings_flooded": 23,
+       "buildings_total": 728
+      },
+      {
+       "name": "Wazir QIla",
+       "kind": "village",
+       "lat": 34.16644,
+       "lon": 71.47671,
+       "depth_m": 2.6,
+       "buildings_flooded": 22,
+       "buildings_total": 518
+      },
+      {
+       "name": "Sardaryab",
+       "kind": "village",
+       "lat": 34.1337,
+       "lon": 71.6915,
+       "depth_m": 2.6,
+       "buildings_flooded": 21,
+       "buildings_total": 743
+      },
+      {
+       "name": "Bhatiyan",
+       "kind": "village",
+       "lat": 34.13456,
+       "lon": 71.59519,
+       "depth_m": 2.6,
+       "buildings_flooded": 21,
+       "buildings_total": 871
+      },
+      {
+       "name": "Kheshgi Payan",
+       "kind": "village",
+       "lat": 34.04378,
+       "lon": 71.90169,
+       "depth_m": 2.6,
+       "buildings_flooded": 19,
+       "buildings_total": 5397
+      },
+      {
+       "name": "Gulabad",
+       "kind": "village",
+       "lat": 34.14052,
+       "lon": 71.68382,
+       "depth_m": 2.6,
+       "buildings_flooded": 19,
+       "buildings_total": 233
+      },
+      {
+       "name": "Khan Pur",
+       "kind": "village",
+       "lat": 34.14282,
+       "lon": 71.55865,
+       "depth_m": 2.6,
+       "buildings_flooded": 19,
+       "buildings_total": 172
+      },
+      {
+       "name": "Landi Daudzai",
+       "kind": "hamlet",
+       "lat": 34.09379,
+       "lon": 71.6825,
+       "depth_m": 2.4,
+       "buildings_flooded": 19,
+       "buildings_total": 323
+      },
+      {
+       "name": "Toda",
+       "kind": "village",
+       "lat": 34.08321,
+       "lon": 71.60868,
+       "depth_m": 2.6,
+       "buildings_flooded": 18,
+       "buildings_total": 1447
+      },
+      {
+       "name": "Sahibi",
+       "kind": "village",
+       "lat": 34.06058,
+       "lon": 71.689,
+       "depth_m": 2.0,
+       "buildings_flooded": 17,
+       "buildings_total": 322
+      },
+      {
+       "name": "Rajjar",
+       "kind": "village",
+       "lat": 34.16885,
+       "lon": 71.75397,
+       "depth_m": 2.6,
+       "buildings_flooded": 15,
+       "buildings_total": 5249
+      },
+      {
+       "name": "Nilavi",
+       "kind": "village",
+       "lat": 34.16662,
+       "lon": 71.5189,
+       "depth_m": 2.6,
+       "buildings_flooded": 15,
+       "buildings_total": 434
+      },
+      {
+       "name": "Jatti Payan",
+       "kind": "village",
+       "lat": 34.11021,
+       "lon": 71.57213,
+       "depth_m": 2.6,
+       "buildings_flooded": 15,
+       "buildings_total": 1873
+      },
+      {
+       "name": "Shagi Payan",
+       "kind": "village",
+       "lat": 34.14591,
+       "lon": 71.56891,
+       "depth_m": 1.0,
+       "buildings_flooded": 15,
+       "buildings_total": 246
+      },
+      {
+       "name": "Nowshera",
+       "kind": "city",
+       "lat": 34.01556,
+       "lon": 71.98128,
+       "depth_m": 2.6,
+       "buildings_flooded": 14,
+       "buildings_total": 12885
+      },
+      {
+       "name": "Nisatta",
+       "kind": "town",
+       "lat": 34.10187,
+       "lon": 71.79642,
+       "depth_m": 1.3,
+       "buildings_flooded": 12,
+       "buildings_total": 5751
+      },
+      {
+       "name": "Karari Kalay",
+       "kind": "village",
+       "lat": 34.12386,
+       "lon": 71.63289,
+       "depth_m": 2.6,
+       "buildings_flooded": 11,
+       "buildings_total": 774
+      },
+      {
+       "name": "Dheri Zardad",
+       "kind": "village",
+       "lat": 34.04537,
+       "lon": 71.83613,
+       "depth_m": 2.6,
+       "buildings_flooded": 11,
+       "buildings_total": 1411
+      },
+      {
+       "name": "Pir Sabak",
+       "kind": "village",
+       "lat": 34.02587,
+       "lon": 72.03933,
+       "depth_m": 2.6,
+       "buildings_flooded": 10,
+       "buildings_total": 3960
+      },
+      {
+       "name": "Safi Abad",
+       "kind": "village",
+       "lat": 34.1471,
+       "lon": 71.54999,
+       "depth_m": 1.3,
+       "buildings_flooded": 10,
+       "buildings_total": 320
+      }
+     ],
+     "village_count": 105,
+     "png": "kabul_sept_2022_flood_radar_date.png",
+     "bounds": [
+      [
+       33.9119,
+       71.4065
+      ],
+      [
+       34.26845,
+       72.13067
+      ]
+     ]
+    }
+   ],
+   "radar": {
+    "dates": [
+     "2022-09-06"
+    ],
+    "flow_m3s": 1351,
+    "png": "kabul_radar.png",
+    "bounds": [
+     [
+      33.9119,
+      71.4065
+     ],
+     [
+      34.26845,
+      72.13067
+     ]
+    ],
+    "k": 0.3504608431930436,
+    "csi": 0.06,
+    "used": false,
+    "radar_water_land_km2": 9.0,
+    "best_fixed_height_csi": 0.06,
+    "best_fixed_height_m": 0.5,
+    "csi_vs_unet_water": 0.032,
+    "csi_with_shared_factor": 0.039
+   }
+  },
+  "chenab": {
+   "title": "Chenab river: Marala \u2013 Wazirabad \u2013 Khanki (Gujrat, Sialkot districts)",
+   "gauge": "chenab_marala",
+   "gauge_name": "Chenab at Marala",
+   "caveat": "",
+   "factor": 2.456,
+   "factor_source": "tuned on this river's radar image",
+   "people_method": "flooded buildings x people per building",
+   "slope": 0.000412,
+   "reach_km": 71.0,
+   "base_flow_m3s": 301,
+   "people_per_building": 12.1,
+   "buildings_in_area": 474245,
+   "people_in_area": 5736795,
+   "buildings_note": "",
+   "rating": {
+    "q_m3s": [
+     301,
+     678,
+     1637,
+     3519,
+     6883,
+     11932,
+     18695,
+     27074,
+     36883,
+     48018,
+     60510,
+     74258,
+     89291,
+     105645,
+     123226,
+     142025,
+     161970,
+     182932,
+     204949,
+     227915,
+     251814,
+     276627,
+     302410,
+     329362,
+     357229,
+     386123,
+     415992,
+     446853,
+     478794,
+     511715,
+     545602
+    ],
+    "level_m": [
+     0.0,
+     1.0,
+     2.0,
+     3.0,
+     4.0,
+     5.0,
+     6.0,
+     7.0,
+     8.0,
+     9.0,
+     10.0,
+     11.0,
+     12.0,
+     13.0,
+     14.0,
+     15.0,
+     16.0,
+     17.0,
+     18.0,
+     19.0,
+     20.0,
+     21.0,
+     22.0,
+     23.0,
+     24.0,
+     25.0,
+     26.0,
+     27.0,
+     28.0,
+     29.0,
+     30.0
+    ]
+   },
+   "scenarios": [
+    {
+     "scenario": "2-year",
+     "flow_m3s": 1992,
+     "level_m": 2.26,
+     "flooded_km2": 297.3,
+     "typical_distance_m": 6582,
+     "buildings": 5879,
+     "buildings_over_1_5m": 1982,
+     "people": 71116,
+     "roads_km": 77.2,
+     "bridges": [
+      "Head Marala Bridge",
+      "Jalalpur Jattan Road",
+      "Khanki Barrage",
+      "Khanki Road",
+      "Old Chenab Bridge",
+      "Shahbaz Pur Bridge",
+      "Wazirabad Bypass",
+      "\u06af\u0631\u06cc\u0646\u0688 \u0679\u0631\u0646\u06a9 \u0631\u0648\u0688"
+     ],
+     "bridge_count": 40,
+     "bridges_unnamed": 28,
+     "cropland_ha": 21667,
+     "villages": [
+      {
+       "name": "Randhir Bagrian",
+       "kind": "village",
+       "lat": 32.52041,
+       "lon": 74.23626,
+       "depth_m": 2.3,
+       "buildings_flooded": 386,
+       "buildings_total": 682
+      },
+      {
+       "name": "Basti Ali Akbar",
+       "kind": "village",
+       "lat": 32.50193,
+       "lon": 74.24599,
+       "depth_m": 2.3,
+       "buildings_flooded": 361,
+       "buildings_total": 391
+      },
+      {
+       "name": "Pir Kot",
+       "kind": "village",
+       "lat": 32.50484,
+       "lon": 74.23141,
+       "depth_m": 2.3,
+       "buildings_flooded": 358,
+       "buildings_total": 378
+      },
+      {
+       "name": "Bhakre Wali",
+       "kind": "village",
+       "lat": 32.56219,
+       "lon": 74.30761,
+       "depth_m": 2.3,
+       "buildings_flooded": 288,
+       "buildings_total": 423
+      },
+      {
+       "name": "Chouke Kalan",
+       "kind": "village",
+       "lat": 32.50489,
+       "lon": 74.21736,
+       "depth_m": 2.3,
+       "buildings_flooded": 234,
+       "buildings_total": 246
+      },
+      {
+       "name": "Majra Kalan",
+       "kind": "village",
+       "lat": 32.53122,
+       "lon": 74.33486,
+       "depth_m": 2.3,
+       "buildings_flooded": 201,
+       "buildings_total": 512
+      },
+      {
+       "name": "Chak Ikhtiyar",
+       "kind": "village",
+       "lat": 32.55892,
+       "lon": 74.33012,
+       "depth_m": 2.3,
+       "buildings_flooded": 170,
+       "buildings_total": 328
+      },
+      {
+       "name": "Nalwah",
+       "kind": "village",
+       "lat": 32.5406,
+       "lon": 74.30856,
+       "depth_m": 2.3,
+       "buildings_flooded": 155,
+       "buildings_total": 239
+      },
+      {
+       "name": "Wazirabad",
+       "kind": "city",
+       "lat": 32.44174,
+       "lon": 74.11821,
+       "depth_m": 2.3,
+       "buildings_flooded": 149,
+       "buildings_total": 6808
+      },
+      {
+       "name": "Dogran Wala",
+       "kind": "village",
+       "lat": 32.5127,
+       "lon": 74.26774,
+       "depth_m": 2.3,
+       "buildings_flooded": 138,
+       "buildings_total": 171
+      },
+      {
+       "name": "Maddako",
+       "kind": "village",
+       "lat": 32.52095,
+       "lon": 74.22421,
+       "depth_m": 2.3,
+       "buildings_flooded": 131,
+       "buildings_total": 156
+      },
+      {
+       "name": "Mallianwala",
+       "kind": "village",
+       "lat": 32.52149,
+       "lon": 74.2692,
+       "depth_m": 2.2,
+       "buildings_flooded": 125,
+       "buildings_total": 284
+      },
+      {
+       "name": "Kotli Mughalan",
+       "kind": "village",
+       "lat": 32.46592,
+       "lon": 74.23257,
+       "depth_m": 2.3,
+       "buildings_flooded": 124,
+       "buildings_total": 345
+      },
+      {
+       "name": "Kot Maujdin",
+       "kind": "village",
+       "lat": 32.50743,
+       "lon": 74.27367,
+       "depth_m": 2.3,
+       "buildings_flooded": 117,
+       "buildings_total": 148
+      },
+      {
+       "name": "Kotli Khokhran",
+       "kind": "village",
+       "lat": 32.47971,
+       "lon": 74.26097,
+       "depth_m": 2.3,
+       "buildings_flooded": 107,
+       "buildings_total": 443
+      },
+      {
+       "name": "Bhaggal",
+       "kind": "village",
+       "lat": 32.53975,
+       "lon": 74.24909,
+       "depth_m": 2.3,
+       "buildings_flooded": 103,
+       "buildings_total": 182
+      },
+      {
+       "name": "Nougran",
+       "kind": "village",
+       "lat": 32.52627,
+       "lon": 74.21269,
+       "depth_m": 2.3,
+       "buildings_flooded": 98,
+       "buildings_total": 157
+      },
+      {
+       "name": "Bharthanwala",
+       "kind": "village",
+       "lat": 32.57597,
+       "lon": 74.42679,
+       "depth_m": 2.3,
+       "buildings_flooded": 94,
+       "buildings_total": 312
+      },
+      {
+       "name": "Mahota Kalan",
+       "kind": "hamlet",
+       "lat": 32.58419,
+       "lon": 74.29238,
+       "depth_m": 2.3,
+       "buildings_flooded": 90,
+       "buildings_total": 146
+      },
+      {
+       "name": "Kot Maharai",
+       "kind": "village",
+       "lat": 32.54262,
+       "lon": 74.35043,
+       "depth_m": 1.8,
+       "buildings_flooded": 88,
+       "buildings_total": 191
+      },
+      {
+       "name": "Kuthiala",
+       "kind": "village",
+       "lat": 32.55394,
+       "lon": 74.2891,
+       "depth_m": 2.3,
+       "buildings_flooded": 82,
+       "buildings_total": 509
+      },
+      {
+       "name": "Chani Gondal",
+       "kind": "village",
+       "lat": 32.56909,
+       "lon": 74.35624,
+       "depth_m": 1.6,
+       "buildings_flooded": 81,
+       "buildings_total": 265
+      },
+      {
+       "name": "Hussain Pur",
+       "kind": "village",
+       "lat": 32.52755,
+       "lon": 74.26201,
+       "depth_m": 2.3,
+       "buildings_flooded": 80,
+       "buildings_total": 129
+      },
+      {
+       "name": "Tikka",
+       "kind": "village",
+       "lat": 32.56373,
+       "lon": 74.39278,
+       "depth_m": 2.3,
+       "buildings_flooded": 75,
+       "buildings_total": 222
+      },
+      {
+       "name": "Saidowali",
+       "kind": "village",
+       "lat": 32.55466,
+       "lon": 74.37334,
+       "depth_m": 1.8,
+       "buildings_flooded": 73,
+       "buildings_total": 240
+      },
+      {
+       "name": "Miran Pind",
+       "kind": "village",
+       "lat": 32.53576,
+       "lon": 74.3446,
+       "depth_m": 2.3,
+       "buildings_flooded": 72,
+       "buildings_total": 145
+      },
+      {
+       "name": "\u0639\u0646\u0647",
+       "kind": "village",
+       "lat": 32.57345,
+       "lon": 74.29607,
+       "depth_m": 2.2,
+       "buildings_flooded": 72,
+       "buildings_total": 121
+      },
+      {
+       "name": "Bahram",
+       "kind": "village",
+       "lat": 32.50247,
+       "lon": 74.20117,
+       "depth_m": 2.3,
+       "buildings_flooded": 66,
+       "buildings_total": 187
+      },
+      {
+       "name": "Hamboke",
+       "kind": "village",
+       "lat": 32.54603,
+       "lon": 74.3598,
+       "depth_m": 1.7,
+       "buildings_flooded": 64,
+       "buildings_total": 269
+      },
+      {
+       "name": "Lalewali",
+       "kind": "village",
+       "lat": 32.59317,
+       "lon": 74.39758,
+       "depth_m": 1.5,
+       "buildings_flooded": 59,
+       "buildings_total": 308
+      },
+      {
+       "name": "Khasa",
+       "kind": "village",
+       "lat": 32.59044,
+       "lon": 74.33296,
+       "depth_m": 2.3,
+       "buildings_flooded": 54,
+       "buildings_total": 178
+      },
+      {
+       "name": "Kurl",
+       "kind": "village",
+       "lat": 32.5205,
+       "lon": 74.21646,
+       "depth_m": 2.3,
+       "buildings_flooded": 51,
+       "buildings_total": 55
+      },
+      {
+       "name": "Haripur Band",
+       "kind": "village",
+       "lat": 32.4634,
+       "lon": 74.13207,
+       "depth_m": 2.1,
+       "buildings_flooded": 50,
+       "buildings_total": 308
+      },
+      {
+       "name": "Kulluwal",
+       "kind": "village",
+       "lat": 32.58688,
+       "lon": 74.39145,
+       "depth_m": 1.6,
+       "buildings_flooded": 50,
+       "buildings_total": 360
+      },
+      {
+       "name": "Majra Khurd",
+       "kind": "village",
+       "lat": 32.52516,
+       "lon": 74.33032,
+       "depth_m": 2.3,
+       "buildings_flooded": 48,
+       "buildings_total": 256
+      },
+      {
+       "name": "Tahliwala",
+       "kind": "village",
+       "lat": 32.5028,
+       "lon": 74.18537,
+       "depth_m": 1.8,
+       "buildings_flooded": 47,
+       "buildings_total": 136
+      },
+      {
+       "name": "Rana",
+       "kind": "village",
+       "lat": 32.50056,
+       "lon": 74.19457,
+       "depth_m": 1.5,
+       "buildings_flooded": 45,
+       "buildings_total": 176
+      },
+      {
+       "name": "Machrala",
+       "kind": "village",
+       "lat": 32.64054,
+       "lon": 74.46583,
+       "depth_m": 1.3,
+       "buildings_flooded": 44,
+       "buildings_total": 742
+      },
+      {
+       "name": "Chauk Khurd",
+       "kind": "village",
+       "lat": 32.51968,
+       "lon": 74.20946,
+       "depth_m": 2.3,
+       "buildings_flooded": 42,
+       "buildings_total": 95
+      },
+      {
+       "name": "Goraya",
+       "kind": "village",
+       "lat": 32.49827,
+       "lon": 74.05372,
+       "depth_m": 1.8,
+       "buildings_flooded": 42,
+       "buildings_total": 290
+      },
+      {
+       "name": "Dera Gujran",
+       "kind": "village",
+       "lat": 32.53268,
+       "lon": 74.30597,
+       "depth_m": 2.3,
+       "buildings_flooded": 41,
+       "buildings_total": 201
+      },
+      {
+       "name": "Daur",
+       "kind": "village",
+       "lat": 32.5736,
+       "lon": 74.29023,
+       "depth_m": 1.8,
+       "buildings_flooded": 41,
+       "buildings_total": 135
+      },
+      {
+       "name": "Ratala",
+       "kind": "village",
+       "lat": 32.58718,
+       "lon": 74.40399,
+       "depth_m": 1.7,
+       "buildings_flooded": 41,
+       "buildings_total": 126
+      },
+      {
+       "name": "Kotli Pathanan",
+       "kind": "village",
+       "lat": 32.59752,
+       "lon": 74.40249,
+       "depth_m": 1.3,
+       "buildings_flooded": 40,
+       "buildings_total": 211
+      },
+      {
+       "name": "Basir",
+       "kind": "village",
+       "lat": 32.57758,
+       "lon": 74.38794,
+       "depth_m": 2.1,
+       "buildings_flooded": 37,
+       "buildings_total": 171
+      },
+      {
+       "name": "Dhingowal",
+       "kind": "village",
+       "lat": 32.59169,
+       "lon": 74.34228,
+       "depth_m": 1.6,
+       "buildings_flooded": 37,
+       "buildings_total": 97
+      },
+      {
+       "name": "Dittuwali",
+       "kind": "village",
+       "lat": 32.56405,
+       "lon": 74.37648,
+       "depth_m": 1.2,
+       "buildings_flooded": 37,
+       "buildings_total": 160
+      },
+      {
+       "name": "Kotli Khurd",
+       "kind": "village",
+       "lat": 32.56642,
+       "lon": 74.35037,
+       "depth_m": 1.4,
+       "buildings_flooded": 36,
+       "buildings_total": 82
+      },
+      {
+       "name": "Gaggar Mughlan",
+       "kind": "village",
+       "lat": 32.58036,
+       "lon": 74.37973,
+       "depth_m": 1.9,
+       "buildings_flooded": 35,
+       "buildings_total": 340
+      },
+      {
+       "name": "Kotha Rahmat Khan",
+       "kind": "village",
+       "lat": 32.56463,
+       "lon": 74.3587,
+       "depth_m": 1.7,
+       "buildings_flooded": 33,
+       "buildings_total": 93
+      },
+      {
+       "name": "Chak Khana",
+       "kind": "village",
+       "lat": 32.53224,
+       "lon": 74.34329,
+       "depth_m": 1.7,
+       "buildings_flooded": 32,
+       "buildings_total": 103
+      },
+      {
+       "name": "Jamal Pur",
+       "kind": "village",
+       "lat": 32.52859,
+       "lon": 74.26581,
+       "depth_m": 2.2,
+       "buildings_flooded": 29,
+       "buildings_total": 62
+      },
+      {
+       "name": "Bhaggal Sharqi",
+       "kind": "village",
+       "lat": 32.54036,
+       "lon": 74.25627,
+       "depth_m": 1.9,
+       "buildings_flooded": 29,
+       "buildings_total": 135
+      },
+      {
+       "name": "Charan",
+       "kind": "village",
+       "lat": 32.62341,
+       "lon": 74.46404,
+       "depth_m": 2.1,
+       "buildings_flooded": 26,
+       "buildings_total": 118
+      },
+      {
+       "name": "Chak Bhoga",
+       "kind": "village",
+       "lat": 32.63518,
+       "lon": 74.46344,
+       "depth_m": 1.6,
+       "buildings_flooded": 26,
+       "buildings_total": 115
+      },
+      {
+       "name": "Niyala",
+       "kind": "village",
+       "lat": 32.64846,
+       "lon": 74.48172,
+       "depth_m": 1.3,
+       "buildings_flooded": 26,
+       "buildings_total": 389
+      },
+      {
+       "name": "Chak Mughal",
+       "kind": "village",
+       "lat": 32.5893,
+       "lon": 74.40271,
+       "depth_m": 1.4,
+       "buildings_flooded": 25,
+       "buildings_total": 79
+      },
+      {
+       "name": "Bhattike",
+       "kind": "village",
+       "lat": 32.44102,
+       "lon": 74.10408,
+       "depth_m": 2.3,
+       "buildings_flooded": 24,
+       "buildings_total": 1456
+      },
+      {
+       "name": "Tibbi Shah Inayat",
+       "kind": "village",
+       "lat": 32.51209,
+       "lon": 74.28533,
+       "depth_m": 1.1,
+       "buildings_flooded": 23,
+       "buildings_total": 244
+      },
+      {
+       "name": "Chakrala",
+       "kind": "village",
+       "lat": 32.63662,
+       "lon": 74.45833,
+       "depth_m": 2.3,
+       "buildings_flooded": 20,
+       "buildings_total": 889
+      }
+     ],
+     "village_count": 117,
+     "png": "chenab_2_year.png",
+     "bounds": [
+      [
+       32.32613,
+       73.89487
+      ],
+      [
+       32.75402,
+       74.55189
+      ]
+     ]
+    },
+    {
+     "scenario": "5-year",
+     "flow_m3s": 2612,
+     "level_m": 2.61,
+     "flooded_km2": 372.4,
+     "typical_distance_m": 6480,
+     "buildings": 7880,
+     "buildings_over_1_5m": 2774,
+     "people": 95322,
+     "roads_km": 99.1,
+     "bridges": [
+      "Head Marala Bridge",
+      "Jalalpur Jattan Road",
+      "Khanki Barrage",
+      "Khanki Road",
+      "Old Chenab Bridge",
+      "Shahbaz Pur Bridge",
+      "Wazirabad Bypass",
+      "\u0633\u06cc\u0627\u0644\u06a9\u0648\u0679 \u0631\u0648\u0688",
+      "\u06af\u0631\u06cc\u0646\u0688 \u0679\u0631\u0646\u06a9 \u0631\u0648\u0688"
+     ],
+     "bridge_count": 45,
+     "bridges_unnamed": 31,
+     "cropland_ha": 27994,
+     "villages": [
+      {
+       "name": "Randhir Bagrian",
+       "kind": "village",
+       "lat": 32.52041,
+       "lon": 74.23626,
+       "depth_m": 2.6,
+       "buildings_flooded": 452,
+       "buildings_total": 682
+      },
+      {
+       "name": "Pir Kot",
+       "kind": "village",
+       "lat": 32.50484,
+       "lon": 74.23141,
+       "depth_m": 2.6,
+       "buildings_flooded": 373,
+       "buildings_total": 378
+      },
+      {
+       "name": "Basti Ali Akbar",
+       "kind": "village",
+       "lat": 32.50193,
+       "lon": 74.24599,
+       "depth_m": 2.6,
+       "buildings_flooded": 371,
+       "buildings_total": 391
+      },
+      {
+       "name": "Bhakre Wali",
+       "kind": "village",
+       "lat": 32.56219,
+       "lon": 74.30761,
+       "depth_m": 2.6,
+       "buildings_flooded": 323,
+       "buildings_total": 423
+      },
+      {
+       "name": "Chouke Kalan",
+       "kind": "village",
+       "lat": 32.50489,
+       "lon": 74.21736,
+       "depth_m": 2.6,
+       "buildings_flooded": 241,
+       "buildings_total": 246
+      },
+      {
+       "name": "Majra Kalan",
+       "kind": "village",
+       "lat": 32.53122,
+       "lon": 74.33486,
+       "depth_m": 2.6,
+       "buildings_flooded": 233,
+       "buildings_total": 512
+      },
+      {
+       "name": "Chak Ikhtiyar",
+       "kind": "village",
+       "lat": 32.55892,
+       "lon": 74.33012,
+       "depth_m": 2.6,
+       "buildings_flooded": 203,
+       "buildings_total": 328
+      },
+      {
+       "name": "Wazirabad",
+       "kind": "city",
+       "lat": 32.44174,
+       "lon": 74.11821,
+       "depth_m": 2.6,
+       "buildings_flooded": 176,
+       "buildings_total": 6808
+      },
+      {
+       "name": "Nalwah",
+       "kind": "village",
+       "lat": 32.5406,
+       "lon": 74.30856,
+       "depth_m": 2.6,
+       "buildings_flooded": 171,
+       "buildings_total": 239
+      },
+      {
+       "name": "Dogran Wala",
+       "kind": "village",
+       "lat": 32.5127,
+       "lon": 74.26774,
+       "depth_m": 2.6,
+       "buildings_flooded": 148,
+       "buildings_total": 171
+      },
+      {
+       "name": "Maddako",
+       "kind": "village",
+       "lat": 32.52095,
+       "lon": 74.22421,
+       "depth_m": 2.6,
+       "buildings_flooded": 141,
+       "buildings_total": 156
+      },
+      {
+       "name": "Mallianwala",
+       "kind": "village",
+       "lat": 32.52149,
+       "lon": 74.2692,
+       "depth_m": 2.5,
+       "buildings_flooded": 136,
+       "buildings_total": 284
+      },
+      {
+       "name": "Kotli Mughalan",
+       "kind": "village",
+       "lat": 32.46592,
+       "lon": 74.23257,
+       "depth_m": 2.6,
+       "buildings_flooded": 133,
+       "buildings_total": 345
+      },
+      {
+       "name": "Nougran",
+       "kind": "village",
+       "lat": 32.52627,
+       "lon": 74.21269,
+       "depth_m": 2.6,
+       "buildings_flooded": 127,
+       "buildings_total": 157
+      },
+      {
+       "name": "Kot Maujdin",
+       "kind": "village",
+       "lat": 32.50743,
+       "lon": 74.27367,
+       "depth_m": 2.6,
+       "buildings_flooded": 125,
+       "buildings_total": 148
+      },
+      {
+       "name": "Bhaggal",
+       "kind": "village",
+       "lat": 32.53975,
+       "lon": 74.24909,
+       "depth_m": 2.6,
+       "buildings_flooded": 117,
+       "buildings_total": 182
+      },
+      {
+       "name": "Bharthanwala",
+       "kind": "village",
+       "lat": 32.57597,
+       "lon": 74.42679,
+       "depth_m": 2.6,
+       "buildings_flooded": 117,
+       "buildings_total": 312
+      },
+      {
+       "name": "Chani Gondal",
+       "kind": "village",
+       "lat": 32.56909,
+       "lon": 74.35624,
+       "depth_m": 1.9,
+       "buildings_flooded": 112,
+       "buildings_total": 265
+      },
+      {
+       "name": "Kotli Khokhran",
+       "kind": "village",
+       "lat": 32.47971,
+       "lon": 74.26097,
+       "depth_m": 2.6,
+       "buildings_flooded": 107,
+       "buildings_total": 443
+      },
+      {
+       "name": "Mahota Kalan",
+       "kind": "hamlet",
+       "lat": 32.58419,
+       "lon": 74.29238,
+       "depth_m": 2.6,
+       "buildings_flooded": 104,
+       "buildings_total": 146
+      },
+      {
+       "name": "Kot Maharai",
+       "kind": "village",
+       "lat": 32.54262,
+       "lon": 74.35043,
+       "depth_m": 2.1,
+       "buildings_flooded": 103,
+       "buildings_total": 191
+      },
+      {
+       "name": "Bhullowal Kalan",
+       "kind": "village",
+       "lat": 32.59098,
+       "lon": 74.49471,
+       "depth_m": 1.5,
+       "buildings_flooded": 103,
+       "buildings_total": 461
+      },
+      {
+       "name": "Kuthiala",
+       "kind": "village",
+       "lat": 32.55394,
+       "lon": 74.2891,
+       "depth_m": 2.6,
+       "buildings_flooded": 101,
+       "buildings_total": 509
+      },
+      {
+       "name": "Bahram",
+       "kind": "village",
+       "lat": 32.50247,
+       "lon": 74.20117,
+       "depth_m": 2.6,
+       "buildings_flooded": 91,
+       "buildings_total": 187
+      },
+      {
+       "name": "Hussain Pur",
+       "kind": "village",
+       "lat": 32.52755,
+       "lon": 74.26201,
+       "depth_m": 2.6,
+       "buildings_flooded": 91,
+       "buildings_total": 129
+      },
+      {
+       "name": "Miran Pind",
+       "kind": "village",
+       "lat": 32.53576,
+       "lon": 74.3446,
+       "depth_m": 2.6,
+       "buildings_flooded": 91,
+       "buildings_total": 145
+      },
+      {
+       "name": "\u0639\u0646\u0647",
+       "kind": "village",
+       "lat": 32.57345,
+       "lon": 74.29607,
+       "depth_m": 2.5,
+       "buildings_flooded": 91,
+       "buildings_total": 121
+      },
+      {
+       "name": "Tikka",
+       "kind": "village",
+       "lat": 32.56373,
+       "lon": 74.39278,
+       "depth_m": 2.6,
+       "buildings_flooded": 86,
+       "buildings_total": 222
+      },
+      {
+       "name": "Haripur Band",
+       "kind": "village",
+       "lat": 32.4634,
+       "lon": 74.13207,
+       "depth_m": 2.4,
+       "buildings_flooded": 86,
+       "buildings_total": 308
+      },
+      {
+       "name": "Saidowali",
+       "kind": "village",
+       "lat": 32.55466,
+       "lon": 74.37334,
+       "depth_m": 2.2,
+       "buildings_flooded": 86,
+       "buildings_total": 240
+      },
+      {
+       "name": "Kulluwal",
+       "kind": "village",
+       "lat": 32.58688,
+       "lon": 74.39145,
+       "depth_m": 2.0,
+       "buildings_flooded": 82,
+       "buildings_total": 360
+      },
+      {
+       "name": "Gaggar Mughlan",
+       "kind": "village",
+       "lat": 32.58036,
+       "lon": 74.37973,
+       "depth_m": 2.3,
+       "buildings_flooded": 81,
+       "buildings_total": 340
+      },
+      {
+       "name": "Hamboke",
+       "kind": "village",
+       "lat": 32.54603,
+       "lon": 74.3598,
+       "depth_m": 2.0,
+       "buildings_flooded": 80,
+       "buildings_total": 269
+      },
+      {
+       "name": "Machrala",
+       "kind": "village",
+       "lat": 32.64054,
+       "lon": 74.46583,
+       "depth_m": 1.7,
+       "buildings_flooded": 77,
+       "buildings_total": 742
+      },
+      {
+       "name": "Sherpur",
+       "kind": "village",
+       "lat": 32.59817,
+       "lon": 74.49257,
+       "depth_m": 1.7,
+       "buildings_flooded": 74,
+       "buildings_total": 320
+      },
+      {
+       "name": "Goraya",
+       "kind": "village",
+       "lat": 32.49827,
+       "lon": 74.05372,
+       "depth_m": 2.1,
+       "buildings_flooded": 73,
+       "buildings_total": 290
+      },
+      {
+       "name": "Lalewali",
+       "kind": "village",
+       "lat": 32.59317,
+       "lon": 74.39758,
+       "depth_m": 1.8,
+       "buildings_flooded": 73,
+       "buildings_total": 308
+      },
+      {
+       "name": "Chak Chohar",
+       "kind": "village",
+       "lat": 32.63867,
+       "lon": 74.49375,
+       "depth_m": 1.6,
+       "buildings_flooded": 71,
+       "buildings_total": 208
+      },
+      {
+       "name": "Khasa",
+       "kind": "village",
+       "lat": 32.59044,
+       "lon": 74.33296,
+       "depth_m": 2.6,
+       "buildings_flooded": 68,
+       "buildings_total": 178
+      },
+      {
+       "name": "Hamun Ghakkar",
+       "kind": "village",
+       "lat": 32.6095,
+       "lon": 74.49533,
+       "depth_m": 1.4,
+       "buildings_flooded": 65,
+       "buildings_total": 307
+      },
+      {
+       "name": "Mahal Logaiwan",
+       "kind": "hamlet",
+       "lat": 32.58689,
+       "lon": 74.48979,
+       "depth_m": 2.3,
+       "buildings_flooded": 64,
+       "buildings_total": 154
+      },
+      {
+       "name": "Chauk Khurd",
+       "kind": "village",
+       "lat": 32.51968,
+       "lon": 74.20946,
+       "depth_m": 2.6,
+       "buildings_flooded": 62,
+       "buildings_total": 95
+      },
+      {
+       "name": "Rana",
+       "kind": "village",
+       "lat": 32.50056,
+       "lon": 74.19457,
+       "depth_m": 1.8,
+       "buildings_flooded": 62,
+       "buildings_total": 176
+      },
+      {
+       "name": "Kotli Pathanan",
+       "kind": "village",
+       "lat": 32.59752,
+       "lon": 74.40249,
+       "depth_m": 1.7,
+       "buildings_flooded": 61,
+       "buildings_total": 211
+      },
+      {
+       "name": "Niyala",
+       "kind": "village",
+       "lat": 32.64846,
+       "lon": 74.48172,
+       "depth_m": 1.6,
+       "buildings_flooded": 61,
+       "buildings_total": 389
+      },
+      {
+       "name": "Tahliwala",
+       "kind": "village",
+       "lat": 32.5028,
+       "lon": 74.18537,
+       "depth_m": 2.2,
+       "buildings_flooded": 58,
+       "buildings_total": 136
+      },
+      {
+       "name": "Basir",
+       "kind": "village",
+       "lat": 32.57758,
+       "lon": 74.38794,
+       "depth_m": 2.4,
+       "buildings_flooded": 57,
+       "buildings_total": 171
+      },
+      {
+       "name": "Ratala",
+       "kind": "village",
+       "lat": 32.58718,
+       "lon": 74.40399,
+       "depth_m": 2.0,
+       "buildings_flooded": 56,
+       "buildings_total": 126
+      },
+      {
+       "name": "Kurl",
+       "kind": "village",
+       "lat": 32.5205,
+       "lon": 74.21646,
+       "depth_m": 2.6,
+       "buildings_flooded": 54,
+       "buildings_total": 55
+      },
+      {
+       "name": "Dittuwali",
+       "kind": "village",
+       "lat": 32.56405,
+       "lon": 74.37648,
+       "depth_m": 1.5,
+       "buildings_flooded": 54,
+       "buildings_total": 160
+      },
+      {
+       "name": "Dhingowal",
+       "kind": "village",
+       "lat": 32.59169,
+       "lon": 74.34228,
+       "depth_m": 1.9,
+       "buildings_flooded": 53,
+       "buildings_total": 97
+      },
+      {
+       "name": "Chakrala",
+       "kind": "village",
+       "lat": 32.63662,
+       "lon": 74.45833,
+       "depth_m": 2.6,
+       "buildings_flooded": 52,
+       "buildings_total": 889
+      },
+      {
+       "name": "Majra Khurd",
+       "kind": "village",
+       "lat": 32.52516,
+       "lon": 74.33032,
+       "depth_m": 2.6,
+       "buildings_flooded": 52,
+       "buildings_total": 256
+      },
+      {
+       "name": "Daur",
+       "kind": "village",
+       "lat": 32.5736,
+       "lon": 74.29023,
+       "depth_m": 2.2,
+       "buildings_flooded": 52,
+       "buildings_total": 135
+      },
+      {
+       "name": "Dera Gujran",
+       "kind": "village",
+       "lat": 32.53268,
+       "lon": 74.30597,
+       "depth_m": 2.6,
+       "buildings_flooded": 46,
+       "buildings_total": 201
+      },
+      {
+       "name": "Kotli Khurd",
+       "kind": "village",
+       "lat": 32.56642,
+       "lon": 74.35037,
+       "depth_m": 1.7,
+       "buildings_flooded": 42,
+       "buildings_total": 82
+      },
+      {
+       "name": "Qasim Pur",
+       "kind": "village",
+       "lat": 32.64603,
+       "lon": 74.47039,
+       "depth_m": 0.8,
+       "buildings_flooded": 41,
+       "buildings_total": 736
+      },
+      {
+       "name": "Chak Bhoga",
+       "kind": "village",
+       "lat": 32.63518,
+       "lon": 74.46344,
+       "depth_m": 1.9,
+       "buildings_flooded": 37,
+       "buildings_total": 115
+      },
+      {
+       "name": "Bhattike",
+       "kind": "village",
+       "lat": 32.44102,
+       "lon": 74.10408,
+       "depth_m": 2.6,
+       "buildings_flooded": 36,
+       "buildings_total": 1456
+      },
+      {
+       "name": "Bhaggal Sharqi",
+       "kind": "village",
+       "lat": 32.54036,
+       "lon": 74.25627,
+       "depth_m": 2.2,
+       "buildings_flooded": 36,
+       "buildings_total": 135
+      }
+     ],
+     "village_count": 149,
+     "png": "chenab_5_year.png",
+     "bounds": [
+      [
+       32.32613,
+       73.89487
+      ],
+      [
+       32.75402,
+       74.55189
+      ]
+     ]
+    },
+    {
+     "scenario": "10-year",
+     "flow_m3s": 3023,
+     "level_m": 2.79,
+     "flooded_km2": 469.0,
+     "typical_distance_m": 6442,
+     "buildings": 11865,
+     "buildings_over_1_5m": 3785,
+     "people": 143527,
+     "roads_km": 121.4,
+     "bridges": [
+      "Head Marala Bridge",
+      "Jalalpur Jattan Road",
+      "Khanki Barrage",
+      "Khanki Road",
+      "Old Chenab Bridge",
+      "Shahbaz Pur Bridge",
+      "Wazirabad Bypass",
+      "\u0633\u06cc\u0627\u0644\u06a9\u0648\u0679 \u0631\u0648\u0688",
+      "\u06af\u0631\u06cc\u0646\u0688 \u0679\u0631\u0646\u06a9 \u0631\u0648\u0688"
+     ],
+     "bridge_count": 48,
+     "bridges_unnamed": 34,
+     "cropland_ha": 36438,
+     "villages": [
+      {
+       "name": "Randhir Bagrian",
+       "kind": "village",
+       "lat": 32.52041,
+       "lon": 74.23626,
+       "depth_m": 2.8,
+       "buildings_flooded": 472,
+       "buildings_total": 682
+      },
+      {
+       "name": "Pir Kot",
+       "kind": "village",
+       "lat": 32.50484,
+       "lon": 74.23141,
+       "depth_m": 2.8,
+       "buildings_flooded": 376,
+       "buildings_total": 378
+      },
+      {
+       "name": "Basti Ali Akbar",
+       "kind": "village",
+       "lat": 32.50193,
+       "lon": 74.24599,
+       "depth_m": 2.8,
+       "buildings_flooded": 376,
+       "buildings_total": 391
+      },
+      {
+       "name": "Bhakre Wali",
+       "kind": "village",
+       "lat": 32.56219,
+       "lon": 74.30761,
+       "depth_m": 2.8,
+       "buildings_flooded": 341,
+       "buildings_total": 423
+      },
+      {
+       "name": "Majra Kalan",
+       "kind": "village",
+       "lat": 32.53122,
+       "lon": 74.33486,
+       "depth_m": 2.8,
+       "buildings_flooded": 271,
+       "buildings_total": 512
+      },
+      {
+       "name": "Goleki",
+       "kind": "village",
+       "lat": 32.46458,
+       "lon": 73.96337,
+       "depth_m": 2.7,
+       "buildings_flooded": 262,
+       "buildings_total": 1848
+      },
+      {
+       "name": "Chouke Kalan",
+       "kind": "village",
+       "lat": 32.50489,
+       "lon": 74.21736,
+       "depth_m": 2.8,
+       "buildings_flooded": 243,
+       "buildings_total": 246
+      },
+      {
+       "name": "Chak Ikhtiyar",
+       "kind": "village",
+       "lat": 32.55892,
+       "lon": 74.33012,
+       "depth_m": 2.8,
+       "buildings_flooded": 213,
+       "buildings_total": 328
+      },
+      {
+       "name": "Bhattike",
+       "kind": "village",
+       "lat": 32.44102,
+       "lon": 74.10408,
+       "depth_m": 2.8,
+       "buildings_flooded": 207,
+       "buildings_total": 1456
+      },
+      {
+       "name": "Majwal",
+       "kind": "village",
+       "lat": 32.66492,
+       "lon": 74.50242,
+       "depth_m": 2.5,
+       "buildings_flooded": 197,
+       "buildings_total": 620
+      },
+      {
+       "name": "Wazirabad",
+       "kind": "city",
+       "lat": 32.44174,
+       "lon": 74.11821,
+       "depth_m": 2.8,
+       "buildings_flooded": 191,
+       "buildings_total": 6808
+      },
+      {
+       "name": "Nalwah",
+       "kind": "village",
+       "lat": 32.5406,
+       "lon": 74.30856,
+       "depth_m": 2.8,
+       "buildings_flooded": 179,
+       "buildings_total": 239
+      },
+      {
+       "name": "Miani Pathanan",
+       "kind": "village",
+       "lat": 32.65799,
+       "lon": 74.52402,
+       "depth_m": 2.0,
+       "buildings_flooded": 155,
+       "buildings_total": 544
+      },
+      {
+       "name": "Dogran Wala",
+       "kind": "village",
+       "lat": 32.5127,
+       "lon": 74.26774,
+       "depth_m": 2.8,
+       "buildings_flooded": 150,
+       "buildings_total": 171
+      },
+      {
+       "name": "Maddako",
+       "kind": "village",
+       "lat": 32.52095,
+       "lon": 74.22421,
+       "depth_m": 2.8,
+       "buildings_flooded": 145,
+       "buildings_total": 156
+      },
+      {
+       "name": "Mallianwala",
+       "kind": "village",
+       "lat": 32.52149,
+       "lon": 74.2692,
+       "depth_m": 2.7,
+       "buildings_flooded": 142,
+       "buildings_total": 284
+      },
+      {
+       "name": "Jabboki",
+       "kind": "village",
+       "lat": 32.49501,
+       "lon": 73.95203,
+       "depth_m": 2.1,
+       "buildings_flooded": 135,
+       "buildings_total": 385
+      },
+      {
+       "name": "Bharthanwala",
+       "kind": "village",
+       "lat": 32.57597,
+       "lon": 74.42679,
+       "depth_m": 2.8,
+       "buildings_flooded": 134,
+       "buildings_total": 312
+      },
+      {
+       "name": "Kotli Mughalan",
+       "kind": "village",
+       "lat": 32.46592,
+       "lon": 74.23257,
+       "depth_m": 2.8,
+       "buildings_flooded": 133,
+       "buildings_total": 345
+      },
+      {
+       "name": "Nougran",
+       "kind": "village",
+       "lat": 32.52627,
+       "lon": 74.21269,
+       "depth_m": 2.8,
+       "buildings_flooded": 133,
+       "buildings_total": 157
+      },
+      {
+       "name": "Lado Pindi",
+       "kind": "village",
+       "lat": 32.65924,
+       "lon": 74.50434,
+       "depth_m": 2.5,
+       "buildings_flooded": 130,
+       "buildings_total": 273
+      },
+      {
+       "name": "Kot Maujdin",
+       "kind": "village",
+       "lat": 32.50743,
+       "lon": 74.27367,
+       "depth_m": 2.8,
+       "buildings_flooded": 129,
+       "buildings_total": 148
+      },
+      {
+       "name": "Chakrala",
+       "kind": "village",
+       "lat": 32.63662,
+       "lon": 74.45833,
+       "depth_m": 2.8,
+       "buildings_flooded": 121,
+       "buildings_total": 889
+      },
+      {
+       "name": "Bhaggal",
+       "kind": "village",
+       "lat": 32.53975,
+       "lon": 74.24909,
+       "depth_m": 2.8,
+       "buildings_flooded": 120,
+       "buildings_total": 182
+      },
+      {
+       "name": "Chani Gondal",
+       "kind": "village",
+       "lat": 32.56909,
+       "lon": 74.35624,
+       "depth_m": 2.1,
+       "buildings_flooded": 117,
+       "buildings_total": 265
+      },
+      {
+       "name": "Kuthiala",
+       "kind": "village",
+       "lat": 32.55394,
+       "lon": 74.2891,
+       "depth_m": 2.8,
+       "buildings_flooded": 115,
+       "buildings_total": 509
+      },
+      {
+       "name": "Machrala",
+       "kind": "village",
+       "lat": 32.64054,
+       "lon": 74.46583,
+       "depth_m": 1.8,
+       "buildings_flooded": 115,
+       "buildings_total": 742
+      },
+      {
+       "name": "Aimaan",
+       "kind": "village",
+       "lat": 32.65626,
+       "lon": 74.5156,
+       "depth_m": 2.2,
+       "buildings_flooded": 113,
+       "buildings_total": 188
+      },
+      {
+       "name": "Mahota Kalan",
+       "kind": "hamlet",
+       "lat": 32.58419,
+       "lon": 74.29238,
+       "depth_m": 2.8,
+       "buildings_flooded": 111,
+       "buildings_total": 146
+      },
+      {
+       "name": "Bhullowal Kalan",
+       "kind": "village",
+       "lat": 32.59098,
+       "lon": 74.49471,
+       "depth_m": 1.7,
+       "buildings_flooded": 111,
+       "buildings_total": 461
+      },
+      {
+       "name": "Chak Dhillu",
+       "kind": "village",
+       "lat": 32.48061,
+       "lon": 73.9605,
+       "depth_m": 2.2,
+       "buildings_flooded": 108,
+       "buildings_total": 192
+      },
+      {
+       "name": "Kotli Khokhran",
+       "kind": "village",
+       "lat": 32.47971,
+       "lon": 74.26097,
+       "depth_m": 2.8,
+       "buildings_flooded": 107,
+       "buildings_total": 443
+      },
+      {
+       "name": "Kot Maharai",
+       "kind": "village",
+       "lat": 32.54262,
+       "lon": 74.35043,
+       "depth_m": 2.3,
+       "buildings_flooded": 106,
+       "buildings_total": 191
+      },
+      {
+       "name": "Bihari Colony",
+       "kind": "village",
+       "lat": 32.52549,
+       "lon": 74.09202,
+       "depth_m": 1.7,
+       "buildings_flooded": 106,
+       "buildings_total": 316
+      },
+      {
+       "name": "Jhewranwali",
+       "kind": "village",
+       "lat": 32.48884,
+       "lon": 73.97705,
+       "depth_m": 1.4,
+       "buildings_flooded": 106,
+       "buildings_total": 821
+      },
+      {
+       "name": "Kulluwal",
+       "kind": "village",
+       "lat": 32.58688,
+       "lon": 74.39145,
+       "depth_m": 2.2,
+       "buildings_flooded": 105,
+       "buildings_total": 360
+      },
+      {
+       "name": "Gaggar Mughlan",
+       "kind": "village",
+       "lat": 32.58036,
+       "lon": 74.37973,
+       "depth_m": 2.5,
+       "buildings_flooded": 103,
+       "buildings_total": 340
+      },
+      {
+       "name": "Kot Qutubuddin",
+       "kind": "village",
+       "lat": 32.46798,
+       "lon": 73.9984,
+       "depth_m": 2.8,
+       "buildings_flooded": 101,
+       "buildings_total": 432
+      },
+      {
+       "name": "Bahram",
+       "kind": "village",
+       "lat": 32.50247,
+       "lon": 74.20117,
+       "depth_m": 2.8,
+       "buildings_flooded": 100,
+       "buildings_total": 187
+      },
+      {
+       "name": "Miran Pind",
+       "kind": "village",
+       "lat": 32.53576,
+       "lon": 74.3446,
+       "depth_m": 2.8,
+       "buildings_flooded": 99,
+       "buildings_total": 145
+      },
+      {
+       "name": "\u0639\u0646\u0647",
+       "kind": "village",
+       "lat": 32.57345,
+       "lon": 74.29607,
+       "depth_m": 2.7,
+       "buildings_flooded": 99,
+       "buildings_total": 121
+      },
+      {
+       "name": "Gorali",
+       "kind": "village",
+       "lat": 32.52708,
+       "lon": 74.09846,
+       "depth_m": 1.7,
+       "buildings_flooded": 99,
+       "buildings_total": 968
+      },
+      {
+       "name": "Hussain Pur",
+       "kind": "village",
+       "lat": 32.52755,
+       "lon": 74.26201,
+       "depth_m": 2.8,
+       "buildings_flooded": 97,
+       "buildings_total": 129
+      },
+      {
+       "name": "Saidowali",
+       "kind": "village",
+       "lat": 32.55466,
+       "lon": 74.37334,
+       "depth_m": 2.4,
+       "buildings_flooded": 97,
+       "buildings_total": 240
+      },
+      {
+       "name": "Haripur Band",
+       "kind": "village",
+       "lat": 32.4634,
+       "lon": 74.13207,
+       "depth_m": 2.6,
+       "buildings_flooded": 95,
+       "buildings_total": 308
+      },
+      {
+       "name": "Goraya",
+       "kind": "village",
+       "lat": 32.49827,
+       "lon": 74.05372,
+       "depth_m": 2.3,
+       "buildings_flooded": 93,
+       "buildings_total": 290
+      },
+      {
+       "name": "Hamboke",
+       "kind": "village",
+       "lat": 32.54603,
+       "lon": 74.3598,
+       "depth_m": 2.2,
+       "buildings_flooded": 92,
+       "buildings_total": 269
+      },
+      {
+       "name": "Sherpur",
+       "kind": "village",
+       "lat": 32.59817,
+       "lon": 74.49257,
+       "depth_m": 1.8,
+       "buildings_flooded": 89,
+       "buildings_total": 320
+      },
+      {
+       "name": "Tikka",
+       "kind": "village",
+       "lat": 32.56373,
+       "lon": 74.39278,
+       "depth_m": 2.8,
+       "buildings_flooded": 88,
+       "buildings_total": 222
+      },
+      {
+       "name": "Chak Chohar",
+       "kind": "village",
+       "lat": 32.63867,
+       "lon": 74.49375,
+       "depth_m": 1.8,
+       "buildings_flooded": 88,
+       "buildings_total": 208
+      },
+      {
+       "name": "Khasa",
+       "kind": "village",
+       "lat": 32.59044,
+       "lon": 74.33296,
+       "depth_m": 2.8,
+       "buildings_flooded": 87,
+       "buildings_total": 178
+      },
+      {
+       "name": "Tahli Sahib",
+       "kind": "village",
+       "lat": 32.47023,
+       "lon": 74.00476,
+       "depth_m": 2.4,
+       "buildings_flooded": 87,
+       "buildings_total": 255
+      },
+      {
+       "name": "Jasoki",
+       "kind": "village",
+       "lat": 32.47981,
+       "lon": 73.98034,
+       "depth_m": 1.9,
+       "buildings_flooded": 87,
+       "buildings_total": 497
+      },
+      {
+       "name": "Kekka",
+       "kind": "village",
+       "lat": 32.48107,
+       "lon": 73.94453,
+       "depth_m": 2.6,
+       "buildings_flooded": 84,
+       "buildings_total": 167
+      },
+      {
+       "name": "Lalewali",
+       "kind": "village",
+       "lat": 32.59317,
+       "lon": 74.39758,
+       "depth_m": 2.0,
+       "buildings_flooded": 83,
+       "buildings_total": 308
+      },
+      {
+       "name": "Kotli Pathanan",
+       "kind": "village",
+       "lat": 32.59752,
+       "lon": 74.40249,
+       "depth_m": 1.8,
+       "buildings_flooded": 81,
+       "buildings_total": 211
+      },
+      {
+       "name": "Hamun Ghakkar",
+       "kind": "village",
+       "lat": 32.6095,
+       "lon": 74.49533,
+       "depth_m": 1.5,
+       "buildings_flooded": 79,
+       "buildings_total": 307
+      },
+      {
+       "name": "Niyala",
+       "kind": "village",
+       "lat": 32.64846,
+       "lon": 74.48172,
+       "depth_m": 1.8,
+       "buildings_flooded": 78,
+       "buildings_total": 389
+      },
+      {
+       "name": "Daliya",
+       "kind": "village",
+       "lat": 32.47797,
+       "lon": 73.94298,
+       "depth_m": 1.4,
+       "buildings_flooded": 70,
+       "buildings_total": 334
+      },
+      {
+       "name": "Rana",
+       "kind": "village",
+       "lat": 32.50056,
+       "lon": 74.19457,
+       "depth_m": 2.0,
+       "buildings_flooded": 68,
+       "buildings_total": 176
+      }
+     ],
+     "village_count": 214,
+     "png": "chenab_10_year.png",
+     "bounds": [
+      [
+       32.32613,
+       73.89487
+      ],
+      [
+       32.75402,
+       74.55189
+      ]
+     ]
+    },
+    {
+     "scenario": "25-year",
+     "flow_m3s": 3542,
+     "level_m": 3.01,
+     "flooded_km2": 535.7,
+     "typical_distance_m": 6462,
+     "buildings": 14732,
+     "buildings_over_1_5m": 4751,
+     "people": 178208,
+     "roads_km": 142.0,
+     "bridges": [
+      "Gujrat Ring Road",
+      "Head Marala Bridge",
+      "Jalalpur Jattan Road",
+      "Khanki Barrage",
+      "Khanki Road",
+      "Old Chenab Bridge",
+      "Shahbaz Pur Bridge",
+      "Wazirabad Bypass",
+      "\u0633\u06cc\u0627\u0644\u06a9\u0648\u0679 \u0631\u0648\u0688",
+      "\u06af\u0631\u06cc\u0646\u0688 \u0679\u0631\u0646\u06a9 \u0631\u0648\u0688"
+     ],
+     "bridge_count": 54,
+     "bridges_unnamed": 38,
+     "cropland_ha": 42121,
+     "villages": [
+      {
+       "name": "Randhir Bagrian",
+       "kind": "village",
+       "lat": 32.52041,
+       "lon": 74.23626,
+       "depth_m": 3.0,
+       "buildings_flooded": 503,
+       "buildings_total": 682
+      },
+      {
+       "name": "Basti Ali Akbar",
+       "kind": "village",
+       "lat": 32.50193,
+       "lon": 74.24599,
+       "depth_m": 3.0,
+       "buildings_flooded": 382,
+       "buildings_total": 391
+      },
+      {
+       "name": "Pir Kot",
+       "kind": "village",
+       "lat": 32.50484,
+       "lon": 74.23141,
+       "depth_m": 3.0,
+       "buildings_flooded": 378,
+       "buildings_total": 378
+      },
+      {
+       "name": "Bhakre Wali",
+       "kind": "village",
+       "lat": 32.56219,
+       "lon": 74.30761,
+       "depth_m": 3.0,
+       "buildings_flooded": 355,
+       "buildings_total": 423
+      },
+      {
+       "name": "Goleki",
+       "kind": "village",
+       "lat": 32.46458,
+       "lon": 73.96337,
+       "depth_m": 2.9,
+       "buildings_flooded": 321,
+       "buildings_total": 1848
+      },
+      {
+       "name": "Majra Kalan",
+       "kind": "village",
+       "lat": 32.53122,
+       "lon": 74.33486,
+       "depth_m": 3.0,
+       "buildings_flooded": 282,
+       "buildings_total": 512
+      },
+      {
+       "name": "Chouke Kalan",
+       "kind": "village",
+       "lat": 32.50489,
+       "lon": 74.21736,
+       "depth_m": 3.0,
+       "buildings_flooded": 244,
+       "buildings_total": 246
+      },
+      {
+       "name": "Bhattike",
+       "kind": "village",
+       "lat": 32.44102,
+       "lon": 74.10408,
+       "depth_m": 3.0,
+       "buildings_flooded": 234,
+       "buildings_total": 1456
+      },
+      {
+       "name": "Chak Ikhtiyar",
+       "kind": "village",
+       "lat": 32.55892,
+       "lon": 74.33012,
+       "depth_m": 3.0,
+       "buildings_flooded": 233,
+       "buildings_total": 328
+      },
+      {
+       "name": "Majwal",
+       "kind": "village",
+       "lat": 32.66492,
+       "lon": 74.50242,
+       "depth_m": 2.7,
+       "buildings_flooded": 229,
+       "buildings_total": 620
+      },
+      {
+       "name": "Wazirabad",
+       "kind": "city",
+       "lat": 32.44174,
+       "lon": 74.11821,
+       "depth_m": 3.0,
+       "buildings_flooded": 217,
+       "buildings_total": 6808
+      },
+      {
+       "name": "Gorali",
+       "kind": "village",
+       "lat": 32.52708,
+       "lon": 74.09846,
+       "depth_m": 1.9,
+       "buildings_flooded": 207,
+       "buildings_total": 968
+      },
+      {
+       "name": "Nalwah",
+       "kind": "village",
+       "lat": 32.5406,
+       "lon": 74.30856,
+       "depth_m": 3.0,
+       "buildings_flooded": 180,
+       "buildings_total": 239
+      },
+      {
+       "name": "Mallianwala",
+       "kind": "village",
+       "lat": 32.52149,
+       "lon": 74.2692,
+       "depth_m": 2.9,
+       "buildings_flooded": 175,
+       "buildings_total": 284
+      },
+      {
+       "name": "Miani Pathanan",
+       "kind": "village",
+       "lat": 32.65799,
+       "lon": 74.52402,
+       "depth_m": 2.2,
+       "buildings_flooded": 173,
+       "buildings_total": 544
+      },
+      {
+       "name": "Chakrala",
+       "kind": "village",
+       "lat": 32.63662,
+       "lon": 74.45833,
+       "depth_m": 3.0,
+       "buildings_flooded": 164,
+       "buildings_total": 889
+      },
+      {
+       "name": "Kaka Kolo",
+       "kind": "village",
+       "lat": 32.33794,
+       "lon": 74.01083,
+       "depth_m": 1.4,
+       "buildings_flooded": 154,
+       "buildings_total": 827
+      },
+      {
+       "name": "Dogran Wala",
+       "kind": "village",
+       "lat": 32.5127,
+       "lon": 74.26774,
+       "depth_m": 3.0,
+       "buildings_flooded": 153,
+       "buildings_total": 171
+      },
+      {
+       "name": "Jabboki",
+       "kind": "village",
+       "lat": 32.49501,
+       "lon": 73.95203,
+       "depth_m": 2.3,
+       "buildings_flooded": 152,
+       "buildings_total": 385
+      },
+      {
+       "name": "Lado Pindi",
+       "kind": "village",
+       "lat": 32.65924,
+       "lon": 74.50434,
+       "depth_m": 2.7,
+       "buildings_flooded": 150,
+       "buildings_total": 273
+      },
+      {
+       "name": "Maddako",
+       "kind": "village",
+       "lat": 32.52095,
+       "lon": 74.22421,
+       "depth_m": 3.0,
+       "buildings_flooded": 148,
+       "buildings_total": 156
+      },
+      {
+       "name": "Bharthanwala",
+       "kind": "village",
+       "lat": 32.57597,
+       "lon": 74.42679,
+       "depth_m": 3.0,
+       "buildings_flooded": 142,
+       "buildings_total": 312
+      },
+      {
+       "name": "Saroke",
+       "kind": "village",
+       "lat": 32.35971,
+       "lon": 73.98467,
+       "depth_m": 2.4,
+       "buildings_flooded": 141,
+       "buildings_total": 1316
+      },
+      {
+       "name": "Khanki",
+       "kind": "village",
+       "lat": 32.40001,
+       "lon": 73.97882,
+       "depth_m": 3.0,
+       "buildings_flooded": 140,
+       "buildings_total": 696
+      },
+      {
+       "name": "Chani Gondal",
+       "kind": "village",
+       "lat": 32.56909,
+       "lon": 74.35624,
+       "depth_m": 2.3,
+       "buildings_flooded": 139,
+       "buildings_total": 265
+      },
+      {
+       "name": "Nougran",
+       "kind": "village",
+       "lat": 32.52627,
+       "lon": 74.21269,
+       "depth_m": 3.0,
+       "buildings_flooded": 138,
+       "buildings_total": 157
+      },
+      {
+       "name": "Kot Qutubuddin",
+       "kind": "village",
+       "lat": 32.46798,
+       "lon": 73.9984,
+       "depth_m": 3.0,
+       "buildings_flooded": 136,
+       "buildings_total": 432
+      },
+      {
+       "name": "Machrala",
+       "kind": "village",
+       "lat": 32.64054,
+       "lon": 74.46583,
+       "depth_m": 2.1,
+       "buildings_flooded": 136,
+       "buildings_total": 742
+      },
+      {
+       "name": "Kotli Mughalan",
+       "kind": "village",
+       "lat": 32.46592,
+       "lon": 74.23257,
+       "depth_m": 3.0,
+       "buildings_flooded": 134,
+       "buildings_total": 345
+      },
+      {
+       "name": "Kot Maujdin",
+       "kind": "village",
+       "lat": 32.50743,
+       "lon": 74.27367,
+       "depth_m": 3.0,
+       "buildings_flooded": 132,
+       "buildings_total": 148
+      },
+      {
+       "name": "Bihari Colony",
+       "kind": "village",
+       "lat": 32.52549,
+       "lon": 74.09202,
+       "depth_m": 2.0,
+       "buildings_flooded": 131,
+       "buildings_total": 316
+      },
+      {
+       "name": "Jhewranwali",
+       "kind": "village",
+       "lat": 32.48884,
+       "lon": 73.97705,
+       "depth_m": 1.6,
+       "buildings_flooded": 131,
+       "buildings_total": 821
+      },
+      {
+       "name": "Bhaggal",
+       "kind": "village",
+       "lat": 32.53975,
+       "lon": 74.24909,
+       "depth_m": 3.0,
+       "buildings_flooded": 129,
+       "buildings_total": 182
+      },
+      {
+       "name": "Kuthiala",
+       "kind": "village",
+       "lat": 32.55394,
+       "lon": 74.2891,
+       "depth_m": 3.0,
+       "buildings_flooded": 128,
+       "buildings_total": 509
+      },
+      {
+       "name": "Gaggar Mughlan",
+       "kind": "village",
+       "lat": 32.58036,
+       "lon": 74.37973,
+       "depth_m": 2.7,
+       "buildings_flooded": 122,
+       "buildings_total": 340
+      },
+      {
+       "name": "Bhullowal Kalan",
+       "kind": "village",
+       "lat": 32.59098,
+       "lon": 74.49471,
+       "depth_m": 1.9,
+       "buildings_flooded": 122,
+       "buildings_total": 461
+      },
+      {
+       "name": "Kot Maharai",
+       "kind": "village",
+       "lat": 32.54262,
+       "lon": 74.35043,
+       "depth_m": 2.5,
+       "buildings_flooded": 121,
+       "buildings_total": 191
+      },
+      {
+       "name": "Bahram",
+       "kind": "village",
+       "lat": 32.50247,
+       "lon": 74.20117,
+       "depth_m": 3.0,
+       "buildings_flooded": 120,
+       "buildings_total": 187
+      },
+      {
+       "name": "Aimaan",
+       "kind": "village",
+       "lat": 32.65626,
+       "lon": 74.5156,
+       "depth_m": 2.5,
+       "buildings_flooded": 120,
+       "buildings_total": 188
+      },
+      {
+       "name": "Chak Dhillu",
+       "kind": "village",
+       "lat": 32.48061,
+       "lon": 73.9605,
+       "depth_m": 2.5,
+       "buildings_flooded": 119,
+       "buildings_total": 192
+      },
+      {
+       "name": "Mahota Kalan",
+       "kind": "hamlet",
+       "lat": 32.58419,
+       "lon": 74.29238,
+       "depth_m": 3.0,
+       "buildings_flooded": 118,
+       "buildings_total": 146
+      },
+      {
+       "name": "Kulluwal",
+       "kind": "village",
+       "lat": 32.58688,
+       "lon": 74.39145,
+       "depth_m": 2.4,
+       "buildings_flooded": 118,
+       "buildings_total": 360
+      },
+      {
+       "name": "Saidowali",
+       "kind": "village",
+       "lat": 32.55466,
+       "lon": 74.37334,
+       "depth_m": 2.6,
+       "buildings_flooded": 114,
+       "buildings_total": 240
+      },
+      {
+       "name": "Goraya",
+       "kind": "village",
+       "lat": 32.49827,
+       "lon": 74.05372,
+       "depth_m": 2.5,
+       "buildings_flooded": 108,
+       "buildings_total": 290
+      },
+      {
+       "name": "Kotli Khokhran",
+       "kind": "village",
+       "lat": 32.47971,
+       "lon": 74.26097,
+       "depth_m": 3.0,
+       "buildings_flooded": 107,
+       "buildings_total": 443
+      },
+      {
+       "name": "Haripur Band",
+       "kind": "village",
+       "lat": 32.4634,
+       "lon": 74.13207,
+       "depth_m": 2.8,
+       "buildings_flooded": 107,
+       "buildings_total": 308
+      },
+      {
+       "name": "Lalewali",
+       "kind": "village",
+       "lat": 32.59317,
+       "lon": 74.39758,
+       "depth_m": 2.2,
+       "buildings_flooded": 106,
+       "buildings_total": 308
+      },
+      {
+       "name": "Islamabad",
+       "kind": "village",
+       "lat": 32.37699,
+       "lon": 73.98525,
+       "depth_m": 1.6,
+       "buildings_flooded": 106,
+       "buildings_total": 558
+      },
+      {
+       "name": "Kotli Pathanan",
+       "kind": "village",
+       "lat": 32.59752,
+       "lon": 74.40249,
+       "depth_m": 2.1,
+       "buildings_flooded": 105,
+       "buildings_total": 211
+      },
+      {
+       "name": "\u0639\u0646\u0647",
+       "kind": "village",
+       "lat": 32.57345,
+       "lon": 74.29607,
+       "depth_m": 2.9,
+       "buildings_flooded": 104,
+       "buildings_total": 121
+      },
+      {
+       "name": "Sherpur",
+       "kind": "village",
+       "lat": 32.59817,
+       "lon": 74.49257,
+       "depth_m": 2.1,
+       "buildings_flooded": 104,
+       "buildings_total": 320
+      },
+      {
+       "name": "Miran Pind",
+       "kind": "village",
+       "lat": 32.53576,
+       "lon": 74.3446,
+       "depth_m": 3.0,
+       "buildings_flooded": 103,
+       "buildings_total": 145
+      },
+      {
+       "name": "Khasa",
+       "kind": "village",
+       "lat": 32.59044,
+       "lon": 74.33296,
+       "depth_m": 3.0,
+       "buildings_flooded": 103,
+       "buildings_total": 178
+      },
+      {
+       "name": "Hamboke",
+       "kind": "village",
+       "lat": 32.54603,
+       "lon": 74.3598,
+       "depth_m": 2.4,
+       "buildings_flooded": 103,
+       "buildings_total": 269
+      },
+      {
+       "name": "Jasoki",
+       "kind": "village",
+       "lat": 32.47981,
+       "lon": 73.98034,
+       "depth_m": 2.1,
+       "buildings_flooded": 102,
+       "buildings_total": 497
+      },
+      {
+       "name": "Hussain Pur",
+       "kind": "village",
+       "lat": 32.52755,
+       "lon": 74.26201,
+       "depth_m": 3.0,
+       "buildings_flooded": 99,
+       "buildings_total": 129
+      },
+      {
+       "name": "Tahli Sahib",
+       "kind": "village",
+       "lat": 32.47023,
+       "lon": 74.00476,
+       "depth_m": 2.7,
+       "buildings_flooded": 99,
+       "buildings_total": 255
+      },
+      {
+       "name": "Chak Chohar",
+       "kind": "village",
+       "lat": 32.63867,
+       "lon": 74.49375,
+       "depth_m": 2.0,
+       "buildings_flooded": 96,
+       "buildings_total": 208
+      },
+      {
+       "name": "Tikka",
+       "kind": "village",
+       "lat": 32.56373,
+       "lon": 74.39278,
+       "depth_m": 3.0,
+       "buildings_flooded": 94,
+       "buildings_total": 222
+      },
+      {
+       "name": "Niyala",
+       "kind": "village",
+       "lat": 32.64846,
+       "lon": 74.48172,
+       "depth_m": 2.0,
+       "buildings_flooded": 92,
+       "buildings_total": 389
+      }
+     ],
+     "village_count": 236,
+     "png": "chenab_25_year.png",
+     "bounds": [
+      [
+       32.32613,
+       73.89487
+      ],
+      [
+       32.75402,
+       74.55189
+      ]
+     ]
+    },
+    {
+     "scenario": "August 2025 flood (radar date)",
+     "flow_m3s": 3054,
+     "level_m": 2.8,
+     "flooded_km2": 471.5,
+     "typical_distance_m": 6440,
+     "buildings": 11970,
+     "buildings_over_1_5m": 3842,
+     "people": 144797,
+     "roads_km": 122.3,
+     "bridges": [
+      "Head Marala Bridge",
+      "Jalalpur Jattan Road",
+      "Khanki Barrage",
+      "Khanki Road",
+      "Old Chenab Bridge",
+      "Shahbaz Pur Bridge",
+      "Wazirabad Bypass",
+      "\u0633\u06cc\u0627\u0644\u06a9\u0648\u0679 \u0631\u0648\u0688",
+      "\u06af\u0631\u06cc\u0646\u0688 \u0679\u0631\u0646\u06a9 \u0631\u0648\u0688"
+     ],
+     "bridge_count": 48,
+     "bridges_unnamed": 34,
+     "cropland_ha": 36643,
+     "villages": [
+      {
+       "name": "Randhir Bagrian",
+       "kind": "village",
+       "lat": 32.52041,
+       "lon": 74.23626,
+       "depth_m": 2.8,
+       "buildings_flooded": 476,
+       "buildings_total": 682
+      },
+      {
+       "name": "Pir Kot",
+       "kind": "village",
+       "lat": 32.50484,
+       "lon": 74.23141,
+       "depth_m": 2.8,
+       "buildings_flooded": 376,
+       "buildings_total": 378
+      },
+      {
+       "name": "Basti Ali Akbar",
+       "kind": "village",
+       "lat": 32.50193,
+       "lon": 74.24599,
+       "depth_m": 2.8,
+       "buildings_flooded": 376,
+       "buildings_total": 391
+      },
+      {
+       "name": "Bhakre Wali",
+       "kind": "village",
+       "lat": 32.56219,
+       "lon": 74.30761,
+       "depth_m": 2.8,
+       "buildings_flooded": 341,
+       "buildings_total": 423
+      },
+      {
+       "name": "Majra Kalan",
+       "kind": "village",
+       "lat": 32.53122,
+       "lon": 74.33486,
+       "depth_m": 2.8,
+       "buildings_flooded": 272,
+       "buildings_total": 512
+      },
+      {
+       "name": "Goleki",
+       "kind": "village",
+       "lat": 32.46458,
+       "lon": 73.96337,
+       "depth_m": 2.7,
+       "buildings_flooded": 265,
+       "buildings_total": 1848
+      },
+      {
+       "name": "Chouke Kalan",
+       "kind": "village",
+       "lat": 32.50489,
+       "lon": 74.21736,
+       "depth_m": 2.8,
+       "buildings_flooded": 243,
+       "buildings_total": 246
+      },
+      {
+       "name": "Chak Ikhtiyar",
+       "kind": "village",
+       "lat": 32.55892,
+       "lon": 74.33012,
+       "depth_m": 2.8,
+       "buildings_flooded": 221,
+       "buildings_total": 328
+      },
+      {
+       "name": "Bhattike",
+       "kind": "village",
+       "lat": 32.44102,
+       "lon": 74.10408,
+       "depth_m": 2.8,
+       "buildings_flooded": 212,
+       "buildings_total": 1456
+      },
+      {
+       "name": "Majwal",
+       "kind": "village",
+       "lat": 32.66492,
+       "lon": 74.50242,
+       "depth_m": 2.5,
+       "buildings_flooded": 197,
+       "buildings_total": 620
+      },
+      {
+       "name": "Wazirabad",
+       "kind": "city",
+       "lat": 32.44174,
+       "lon": 74.11821,
+       "depth_m": 2.8,
+       "buildings_flooded": 191,
+       "buildings_total": 6808
+      },
+      {
+       "name": "Nalwah",
+       "kind": "village",
+       "lat": 32.5406,
+       "lon": 74.30856,
+       "depth_m": 2.8,
+       "buildings_flooded": 179,
+       "buildings_total": 239
+      },
+      {
+       "name": "Miani Pathanan",
+       "kind": "village",
+       "lat": 32.65799,
+       "lon": 74.52402,
+       "depth_m": 2.0,
+       "buildings_flooded": 155,
+       "buildings_total": 544
+      },
+      {
+       "name": "Dogran Wala",
+       "kind": "village",
+       "lat": 32.5127,
+       "lon": 74.26774,
+       "depth_m": 2.8,
+       "buildings_flooded": 150,
+       "buildings_total": 171
+      },
+      {
+       "name": "Maddako",
+       "kind": "village",
+       "lat": 32.52095,
+       "lon": 74.22421,
+       "depth_m": 2.8,
+       "buildings_flooded": 145,
+       "buildings_total": 156
+      },
+      {
+       "name": "Mallianwala",
+       "kind": "village",
+       "lat": 32.52149,
+       "lon": 74.2692,
+       "depth_m": 2.7,
+       "buildings_flooded": 144,
+       "buildings_total": 284
+      },
+      {
+       "name": "Bharthanwala",
+       "kind": "village",
+       "lat": 32.57597,
+       "lon": 74.42679,
+       "depth_m": 2.8,
+       "buildings_flooded": 135,
+       "buildings_total": 312
+      },
+      {
+       "name": "Jabboki",
+       "kind": "village",
+       "lat": 32.49501,
+       "lon": 73.95203,
+       "depth_m": 2.1,
+       "buildings_flooded": 135,
+       "buildings_total": 385
+      },
+      {
+       "name": "Nougran",
+       "kind": "village",
+       "lat": 32.52627,
+       "lon": 74.21269,
+       "depth_m": 2.8,
+       "buildings_flooded": 134,
+       "buildings_total": 157
+      },
+      {
+       "name": "Kotli Mughalan",
+       "kind": "village",
+       "lat": 32.46592,
+       "lon": 74.23257,
+       "depth_m": 2.8,
+       "buildings_flooded": 133,
+       "buildings_total": 345
+      },
+      {
+       "name": "Lado Pindi",
+       "kind": "village",
+       "lat": 32.65924,
+       "lon": 74.50434,
+       "depth_m": 2.5,
+       "buildings_flooded": 132,
+       "buildings_total": 273
+      },
+      {
+       "name": "Kot Maujdin",
+       "kind": "village",
+       "lat": 32.50743,
+       "lon": 74.27367,
+       "depth_m": 2.8,
+       "buildings_flooded": 129,
+       "buildings_total": 148
+      },
+      {
+       "name": "Chakrala",
+       "kind": "village",
+       "lat": 32.63662,
+       "lon": 74.45833,
+       "depth_m": 2.8,
+       "buildings_flooded": 127,
+       "buildings_total": 889
+      },
+      {
+       "name": "Bhaggal",
+       "kind": "village",
+       "lat": 32.53975,
+       "lon": 74.24909,
+       "depth_m": 2.8,
+       "buildings_flooded": 120,
+       "buildings_total": 182
+      },
+      {
+       "name": "Chani Gondal",
+       "kind": "village",
+       "lat": 32.56909,
+       "lon": 74.35624,
+       "depth_m": 2.1,
+       "buildings_flooded": 118,
+       "buildings_total": 265
+      },
+      {
+       "name": "Kuthiala",
+       "kind": "village",
+       "lat": 32.55394,
+       "lon": 74.2891,
+       "depth_m": 2.8,
+       "buildings_flooded": 115,
+       "buildings_total": 509
+      },
+      {
+       "name": "Machrala",
+       "kind": "village",
+       "lat": 32.64054,
+       "lon": 74.46583,
+       "depth_m": 1.9,
+       "buildings_flooded": 115,
+       "buildings_total": 742
+      },
+      {
+       "name": "Mahota Kalan",
+       "kind": "hamlet",
+       "lat": 32.58419,
+       "lon": 74.29238,
+       "depth_m": 2.8,
+       "buildings_flooded": 114,
+       "buildings_total": 146
+      },
+      {
+       "name": "Aimaan",
+       "kind": "village",
+       "lat": 32.65626,
+       "lon": 74.5156,
+       "depth_m": 2.2,
+       "buildings_flooded": 113,
+       "buildings_total": 188
+      },
+      {
+       "name": "Bhullowal Kalan",
+       "kind": "village",
+       "lat": 32.59098,
+       "lon": 74.49471,
+       "depth_m": 1.7,
+       "buildings_flooded": 111,
+       "buildings_total": 461
+      },
+      {
+       "name": "Chak Dhillu",
+       "kind": "village",
+       "lat": 32.48061,
+       "lon": 73.9605,
+       "depth_m": 2.2,
+       "buildings_flooded": 110,
+       "buildings_total": 192
+      },
+      {
+       "name": "Kotli Khokhran",
+       "kind": "village",
+       "lat": 32.47971,
+       "lon": 74.26097,
+       "depth_m": 2.8,
+       "buildings_flooded": 107,
+       "buildings_total": 443
+      },
+      {
+       "name": "Jhewranwali",
+       "kind": "village",
+       "lat": 32.48884,
+       "lon": 73.97705,
+       "depth_m": 1.4,
+       "buildings_flooded": 107,
+       "buildings_total": 821
+      },
+      {
+       "name": "Kot Maharai",
+       "kind": "village",
+       "lat": 32.54262,
+       "lon": 74.35043,
+       "depth_m": 2.3,
+       "buildings_flooded": 106,
+       "buildings_total": 191
+      },
+      {
+       "name": "Bihari Colony",
+       "kind": "village",
+       "lat": 32.52549,
+       "lon": 74.09202,
+       "depth_m": 1.8,
+       "buildings_flooded": 106,
+       "buildings_total": 316
+      },
+      {
+       "name": "Kulluwal",
+       "kind": "village",
+       "lat": 32.58688,
+       "lon": 74.39145,
+       "depth_m": 2.2,
+       "buildings_flooded": 105,
+       "buildings_total": 360
+      },
+      {
+       "name": "Bahram",
+       "kind": "village",
+       "lat": 32.50247,
+       "lon": 74.20117,
+       "depth_m": 2.8,
+       "buildings_flooded": 104,
+       "buildings_total": 187
+      },
+      {
+       "name": "Gaggar Mughlan",
+       "kind": "village",
+       "lat": 32.58036,
+       "lon": 74.37973,
+       "depth_m": 2.5,
+       "buildings_flooded": 104,
+       "buildings_total": 340
+      },
+      {
+       "name": "Kot Qutubuddin",
+       "kind": "village",
+       "lat": 32.46798,
+       "lon": 73.9984,
+       "depth_m": 2.8,
+       "buildings_flooded": 101,
+       "buildings_total": 432
+      },
+      {
+       "name": "Miran Pind",
+       "kind": "village",
+       "lat": 32.53576,
+       "lon": 74.3446,
+       "depth_m": 2.8,
+       "buildings_flooded": 101,
+       "buildings_total": 145
+      },
+      {
+       "name": "\u0639\u0646\u0647",
+       "kind": "village",
+       "lat": 32.57345,
+       "lon": 74.29607,
+       "depth_m": 2.7,
+       "buildings_flooded": 100,
+       "buildings_total": 121
+      },
+      {
+       "name": "Gorali",
+       "kind": "village",
+       "lat": 32.52708,
+       "lon": 74.09846,
+       "depth_m": 1.7,
+       "buildings_flooded": 100,
+       "buildings_total": 968
+      },
+      {
+       "name": "Hussain Pur",
+       "kind": "village",
+       "lat": 32.52755,
+       "lon": 74.26201,
+       "depth_m": 2.8,
+       "buildings_flooded": 97,
+       "buildings_total": 129
+      },
+      {
+       "name": "Saidowali",
+       "kind": "village",
+       "lat": 32.55466,
+       "lon": 74.37334,
+       "depth_m": 2.4,
+       "buildings_flooded": 97,
+       "buildings_total": 240
+      },
+      {
+       "name": "Haripur Band",
+       "kind": "village",
+       "lat": 32.4634,
+       "lon": 74.13207,
+       "depth_m": 2.6,
+       "buildings_flooded": 95,
+       "buildings_total": 308
+      },
+      {
+       "name": "Goraya",
+       "kind": "village",
+       "lat": 32.49827,
+       "lon": 74.05372,
+       "depth_m": 2.3,
+       "buildings_flooded": 94,
+       "buildings_total": 290
+      },
+      {
+       "name": "Hamboke",
+       "kind": "village",
+       "lat": 32.54603,
+       "lon": 74.3598,
+       "depth_m": 2.2,
+       "buildings_flooded": 92,
+       "buildings_total": 269
+      },
+      {
+       "name": "Sherpur",
+       "kind": "village",
+       "lat": 32.59817,
+       "lon": 74.49257,
+       "depth_m": 1.9,
+       "buildings_flooded": 90,
+       "buildings_total": 320
+      },
+      {
+       "name": "Jasoki",
+       "kind": "village",
+       "lat": 32.47981,
+       "lon": 73.98034,
+       "depth_m": 1.9,
+       "buildings_flooded": 90,
+       "buildings_total": 497
+      },
+      {
+       "name": "Tikka",
+       "kind": "village",
+       "lat": 32.56373,
+       "lon": 74.39278,
+       "depth_m": 2.8,
+       "buildings_flooded": 88,
+       "buildings_total": 222
+      },
+      {
+       "name": "Khasa",
+       "kind": "village",
+       "lat": 32.59044,
+       "lon": 74.33296,
+       "depth_m": 2.8,
+       "buildings_flooded": 88,
+       "buildings_total": 178
+      },
+      {
+       "name": "Chak Chohar",
+       "kind": "village",
+       "lat": 32.63867,
+       "lon": 74.49375,
+       "depth_m": 1.8,
+       "buildings_flooded": 88,
+       "buildings_total": 208
+      },
+      {
+       "name": "Tahli Sahib",
+       "kind": "village",
+       "lat": 32.47023,
+       "lon": 74.00476,
+       "depth_m": 2.5,
+       "buildings_flooded": 87,
+       "buildings_total": 255
+      },
+      {
+       "name": "Kekka",
+       "kind": "village",
+       "lat": 32.48107,
+       "lon": 73.94453,
+       "depth_m": 2.7,
+       "buildings_flooded": 85,
+       "buildings_total": 167
+      },
+      {
+       "name": "Lalewali",
+       "kind": "village",
+       "lat": 32.59317,
+       "lon": 74.39758,
+       "depth_m": 2.0,
+       "buildings_flooded": 84,
+       "buildings_total": 308
+      },
+      {
+       "name": "Kotli Pathanan",
+       "kind": "village",
+       "lat": 32.59752,
+       "lon": 74.40249,
+       "depth_m": 1.9,
+       "buildings_flooded": 84,
+       "buildings_total": 211
+      },
+      {
+       "name": "Hamun Ghakkar",
+       "kind": "village",
+       "lat": 32.6095,
+       "lon": 74.49533,
+       "depth_m": 1.6,
+       "buildings_flooded": 81,
+       "buildings_total": 307
+      },
+      {
+       "name": "Niyala",
+       "kind": "village",
+       "lat": 32.64846,
+       "lon": 74.48172,
+       "depth_m": 1.8,
+       "buildings_flooded": 79,
+       "buildings_total": 389
+      },
+      {
+       "name": "Daliya",
+       "kind": "village",
+       "lat": 32.47797,
+       "lon": 73.94298,
+       "depth_m": 1.4,
+       "buildings_flooded": 70,
+       "buildings_total": 334
+      },
+      {
+       "name": "Qasimabad",
+       "kind": "village",
+       "lat": 32.47959,
+       "lon": 74.00844,
+       "depth_m": 1.4,
+       "buildings_flooded": 69,
+       "buildings_total": 481
+      }
+     ],
+     "village_count": 215,
+     "png": "chenab_august_2025_flood_radar_date.png",
+     "bounds": [
+      [
+       32.32613,
+       73.89487
+      ],
+      [
+       32.75402,
+       74.55189
+      ]
+     ]
+    },
+    {
+     "scenario": "27 Aug 2025, the day before (check date)",
+     "flow_m3s": 3706,
+     "level_m": 3.07,
+     "flooded_km2": 546.4,
+     "typical_distance_m": 6458,
+     "buildings": 15371,
+     "buildings_over_1_5m": 4996,
+     "people": 185938,
+     "roads_km": 145.3,
+     "bridges": [
+      "Gujrat Ring Road",
+      "Head Marala Bridge",
+      "Jalalpur Jattan Road",
+      "Khanki Barrage",
+      "Khanki Road",
+      "Old Chenab Bridge",
+      "Shahbaz Pur Bridge",
+      "Wazirabad Bypass",
+      "\u0633\u06cc\u0627\u0644\u06a9\u0648\u0679 \u0631\u0648\u0688",
+      "\u06af\u0631\u06cc\u0646\u0688 \u0679\u0631\u0646\u06a9 \u0631\u0648\u0688"
+     ],
+     "bridge_count": 54,
+     "bridges_unnamed": 38,
+     "cropland_ha": 43014,
+     "villages": [
+      {
+       "name": "Randhir Bagrian",
+       "kind": "village",
+       "lat": 32.52041,
+       "lon": 74.23626,
+       "depth_m": 3.1,
+       "buildings_flooded": 528,
+       "buildings_total": 682
+      },
+      {
+       "name": "Basti Ali Akbar",
+       "kind": "village",
+       "lat": 32.50193,
+       "lon": 74.24599,
+       "depth_m": 3.1,
+       "buildings_flooded": 382,
+       "buildings_total": 391
+      },
+      {
+       "name": "Pir Kot",
+       "kind": "village",
+       "lat": 32.50484,
+       "lon": 74.23141,
+       "depth_m": 3.1,
+       "buildings_flooded": 378,
+       "buildings_total": 378
+      },
+      {
+       "name": "Bhakre Wali",
+       "kind": "village",
+       "lat": 32.56219,
+       "lon": 74.30761,
+       "depth_m": 3.1,
+       "buildings_flooded": 359,
+       "buildings_total": 423
+      },
+      {
+       "name": "Goleki",
+       "kind": "village",
+       "lat": 32.46458,
+       "lon": 73.96337,
+       "depth_m": 3.0,
+       "buildings_flooded": 340,
+       "buildings_total": 1848
+      },
+      {
+       "name": "Majra Kalan",
+       "kind": "village",
+       "lat": 32.53122,
+       "lon": 74.33486,
+       "depth_m": 3.1,
+       "buildings_flooded": 286,
+       "buildings_total": 512
+      },
+      {
+       "name": "Majwal",
+       "kind": "village",
+       "lat": 32.66492,
+       "lon": 74.50242,
+       "depth_m": 2.8,
+       "buildings_flooded": 252,
+       "buildings_total": 620
+      },
+      {
+       "name": "Chouke Kalan",
+       "kind": "village",
+       "lat": 32.50489,
+       "lon": 74.21736,
+       "depth_m": 3.1,
+       "buildings_flooded": 244,
+       "buildings_total": 246
+      },
+      {
+       "name": "Bhattike",
+       "kind": "village",
+       "lat": 32.44102,
+       "lon": 74.10408,
+       "depth_m": 3.1,
+       "buildings_flooded": 243,
+       "buildings_total": 1456
+      },
+      {
+       "name": "Chak Ikhtiyar",
+       "kind": "village",
+       "lat": 32.55892,
+       "lon": 74.33012,
+       "depth_m": 3.1,
+       "buildings_flooded": 237,
+       "buildings_total": 328
+      },
+      {
+       "name": "Wazirabad",
+       "kind": "city",
+       "lat": 32.44174,
+       "lon": 74.11821,
+       "depth_m": 3.1,
+       "buildings_flooded": 225,
+       "buildings_total": 6808
+      },
+      {
+       "name": "Gorali",
+       "kind": "village",
+       "lat": 32.52708,
+       "lon": 74.09846,
+       "depth_m": 2.0,
+       "buildings_flooded": 217,
+       "buildings_total": 968
+      },
+      {
+       "name": "Miani Pathanan",
+       "kind": "village",
+       "lat": 32.65799,
+       "lon": 74.52402,
+       "depth_m": 2.2,
+       "buildings_flooded": 192,
+       "buildings_total": 544
+      },
+      {
+       "name": "Mallianwala",
+       "kind": "village",
+       "lat": 32.52149,
+       "lon": 74.2692,
+       "depth_m": 3.0,
+       "buildings_flooded": 183,
+       "buildings_total": 284
+      },
+      {
+       "name": "Nalwah",
+       "kind": "village",
+       "lat": 32.5406,
+       "lon": 74.30856,
+       "depth_m": 3.1,
+       "buildings_flooded": 181,
+       "buildings_total": 239
+      },
+      {
+       "name": "Chakrala",
+       "kind": "village",
+       "lat": 32.63662,
+       "lon": 74.45833,
+       "depth_m": 3.1,
+       "buildings_flooded": 174,
+       "buildings_total": 889
+      },
+      {
+       "name": "Kaka Kolo",
+       "kind": "village",
+       "lat": 32.33794,
+       "lon": 74.01083,
+       "depth_m": 1.5,
+       "buildings_flooded": 160,
+       "buildings_total": 827
+      },
+      {
+       "name": "Dogran Wala",
+       "kind": "village",
+       "lat": 32.5127,
+       "lon": 74.26774,
+       "depth_m": 3.1,
+       "buildings_flooded": 157,
+       "buildings_total": 171
+      },
+      {
+       "name": "Jabboki",
+       "kind": "village",
+       "lat": 32.49501,
+       "lon": 73.95203,
+       "depth_m": 2.4,
+       "buildings_flooded": 157,
+       "buildings_total": 385
+      },
+      {
+       "name": "Lado Pindi",
+       "kind": "village",
+       "lat": 32.65924,
+       "lon": 74.50434,
+       "depth_m": 2.8,
+       "buildings_flooded": 155,
+       "buildings_total": 273
+      },
+      {
+       "name": "Saroke",
+       "kind": "village",
+       "lat": 32.35971,
+       "lon": 73.98467,
+       "depth_m": 2.5,
+       "buildings_flooded": 151,
+       "buildings_total": 1316
+      },
+      {
+       "name": "Khanki",
+       "kind": "village",
+       "lat": 32.40001,
+       "lon": 73.97882,
+       "depth_m": 3.1,
+       "buildings_flooded": 149,
+       "buildings_total": 696
+      },
+      {
+       "name": "Maddako",
+       "kind": "village",
+       "lat": 32.52095,
+       "lon": 74.22421,
+       "depth_m": 3.1,
+       "buildings_flooded": 148,
+       "buildings_total": 156
+      },
+      {
+       "name": "Bharthanwala",
+       "kind": "village",
+       "lat": 32.57597,
+       "lon": 74.42679,
+       "depth_m": 3.1,
+       "buildings_flooded": 148,
+       "buildings_total": 312
+      },
+      {
+       "name": "Machrala",
+       "kind": "village",
+       "lat": 32.64054,
+       "lon": 74.46583,
+       "depth_m": 2.1,
+       "buildings_flooded": 144,
+       "buildings_total": 742
+      },
+      {
+       "name": "Jhewranwali",
+       "kind": "village",
+       "lat": 32.48884,
+       "lon": 73.97705,
+       "depth_m": 1.7,
+       "buildings_flooded": 144,
+       "buildings_total": 821
+      },
+      {
+       "name": "Kot Qutubuddin",
+       "kind": "village",
+       "lat": 32.46798,
+       "lon": 73.9984,
+       "depth_m": 3.1,
+       "buildings_flooded": 142,
+       "buildings_total": 432
+      },
+      {
+       "name": "Chani Gondal",
+       "kind": "village",
+       "lat": 32.56909,
+       "lon": 74.35624,
+       "depth_m": 2.4,
+       "buildings_flooded": 142,
+       "buildings_total": 265
+      },
+      {
+       "name": "Nougran",
+       "kind": "village",
+       "lat": 32.52627,
+       "lon": 74.21269,
+       "depth_m": 3.1,
+       "buildings_flooded": 138,
+       "buildings_total": 157
+      },
+      {
+       "name": "Kot Maujdin",
+       "kind": "village",
+       "lat": 32.50743,
+       "lon": 74.27367,
+       "depth_m": 3.1,
+       "buildings_flooded": 136,
+       "buildings_total": 148
+      },
+      {
+       "name": "Bihari Colony",
+       "kind": "village",
+       "lat": 32.52549,
+       "lon": 74.09202,
+       "depth_m": 2.0,
+       "buildings_flooded": 135,
+       "buildings_total": 316
+      },
+      {
+       "name": "Kotli Mughalan",
+       "kind": "village",
+       "lat": 32.46592,
+       "lon": 74.23257,
+       "depth_m": 3.1,
+       "buildings_flooded": 134,
+       "buildings_total": 345
+      },
+      {
+       "name": "Kuthiala",
+       "kind": "village",
+       "lat": 32.55394,
+       "lon": 74.2891,
+       "depth_m": 3.1,
+       "buildings_flooded": 133,
+       "buildings_total": 509
+      },
+      {
+       "name": "Bhaggal",
+       "kind": "village",
+       "lat": 32.53975,
+       "lon": 74.24909,
+       "depth_m": 3.1,
+       "buildings_flooded": 130,
+       "buildings_total": 182
+      },
+      {
+       "name": "Gaggar Mughlan",
+       "kind": "village",
+       "lat": 32.58036,
+       "lon": 74.37973,
+       "depth_m": 2.7,
+       "buildings_flooded": 130,
+       "buildings_total": 340
+      },
+      {
+       "name": "Bhullowal Kalan",
+       "kind": "village",
+       "lat": 32.59098,
+       "lon": 74.49471,
+       "depth_m": 2.0,
+       "buildings_flooded": 130,
+       "buildings_total": 461
+      },
+      {
+       "name": "Aimaan",
+       "kind": "village",
+       "lat": 32.65626,
+       "lon": 74.5156,
+       "depth_m": 2.5,
+       "buildings_flooded": 129,
+       "buildings_total": 188
+      },
+      {
+       "name": "Goraya",
+       "kind": "village",
+       "lat": 32.49827,
+       "lon": 74.05372,
+       "depth_m": 2.6,
+       "buildings_flooded": 126,
+       "buildings_total": 290
+      },
+      {
+       "name": "Kulluwal",
+       "kind": "village",
+       "lat": 32.58688,
+       "lon": 74.39145,
+       "depth_m": 2.4,
+       "buildings_flooded": 125,
+       "buildings_total": 360
+      },
+      {
+       "name": "Bahram",
+       "kind": "village",
+       "lat": 32.50247,
+       "lon": 74.20117,
+       "depth_m": 3.1,
+       "buildings_flooded": 124,
+       "buildings_total": 187
+      },
+      {
+       "name": "Kot Maharai",
+       "kind": "village",
+       "lat": 32.54262,
+       "lon": 74.35043,
+       "depth_m": 2.6,
+       "buildings_flooded": 123,
+       "buildings_total": 191
+      },
+      {
+       "name": "Chak Dhillu",
+       "kind": "village",
+       "lat": 32.48061,
+       "lon": 73.9605,
+       "depth_m": 2.5,
+       "buildings_flooded": 122,
+       "buildings_total": 192
+      },
+      {
+       "name": "Mahota Kalan",
+       "kind": "hamlet",
+       "lat": 32.58419,
+       "lon": 74.29238,
+       "depth_m": 3.1,
+       "buildings_flooded": 119,
+       "buildings_total": 146
+      },
+      {
+       "name": "Saidowali",
+       "kind": "village",
+       "lat": 32.55466,
+       "lon": 74.37334,
+       "depth_m": 2.6,
+       "buildings_flooded": 116,
+       "buildings_total": 240
+      },
+      {
+       "name": "Islamabad",
+       "kind": "village",
+       "lat": 32.37699,
+       "lon": 73.98525,
+       "depth_m": 1.7,
+       "buildings_flooded": 113,
+       "buildings_total": 558
+      },
+      {
+       "name": "Sherpur",
+       "kind": "village",
+       "lat": 32.59817,
+       "lon": 74.49257,
+       "depth_m": 2.1,
+       "buildings_flooded": 112,
+       "buildings_total": 320
+      },
+      {
+       "name": "Haripur Band",
+       "kind": "village",
+       "lat": 32.4634,
+       "lon": 74.13207,
+       "depth_m": 2.9,
+       "buildings_flooded": 109,
+       "buildings_total": 308
+      },
+      {
+       "name": "Lalewali",
+       "kind": "village",
+       "lat": 32.59317,
+       "lon": 74.39758,
+       "depth_m": 2.3,
+       "buildings_flooded": 109,
+       "buildings_total": 308
+      },
+      {
+       "name": "\u0639\u0646\u0647",
+       "kind": "village",
+       "lat": 32.57345,
+       "lon": 74.29607,
+       "depth_m": 3.0,
+       "buildings_flooded": 108,
+       "buildings_total": 121
+      },
+      {
+       "name": "Kotli Pathanan",
+       "kind": "village",
+       "lat": 32.59752,
+       "lon": 74.40249,
+       "depth_m": 2.1,
+       "buildings_flooded": 108,
+       "buildings_total": 211
+      },
+      {
+       "name": "Kotli Khokhran",
+       "kind": "village",
+       "lat": 32.47971,
+       "lon": 74.26097,
+       "depth_m": 3.1,
+       "buildings_flooded": 107,
+       "buildings_total": 443
+      },
+      {
+       "name": "Hamboke",
+       "kind": "village",
+       "lat": 32.54603,
+       "lon": 74.3598,
+       "depth_m": 2.5,
+       "buildings_flooded": 107,
+       "buildings_total": 269
+      },
+      {
+       "name": "Jeunewali",
+       "kind": "village",
+       "lat": 32.35599,
+       "lon": 74.0018,
+       "depth_m": 1.3,
+       "buildings_flooded": 104,
+       "buildings_total": 334
+      },
+      {
+       "name": "Miran Pind",
+       "kind": "village",
+       "lat": 32.53576,
+       "lon": 74.3446,
+       "depth_m": 3.1,
+       "buildings_flooded": 103,
+       "buildings_total": 145
+      },
+      {
+       "name": "Khasa",
+       "kind": "village",
+       "lat": 32.59044,
+       "lon": 74.33296,
+       "depth_m": 3.1,
+       "buildings_flooded": 103,
+       "buildings_total": 178
+      },
+      {
+       "name": "Jasoki",
+       "kind": "village",
+       "lat": 32.47981,
+       "lon": 73.98034,
+       "depth_m": 2.2,
+       "buildings_flooded": 103,
+       "buildings_total": 497
+      },
+      {
+       "name": "Hussain Pur",
+       "kind": "village",
+       "lat": 32.52755,
+       "lon": 74.26201,
+       "depth_m": 3.1,
+       "buildings_flooded": 101,
+       "buildings_total": 129
+      },
+      {
+       "name": "Tahli Sahib",
+       "kind": "village",
+       "lat": 32.47023,
+       "lon": 74.00476,
+       "depth_m": 2.7,
+       "buildings_flooded": 99,
+       "buildings_total": 255
+      },
+      {
+       "name": "Chak Chohar",
+       "kind": "village",
+       "lat": 32.63867,
+       "lon": 74.49375,
+       "depth_m": 2.1,
+       "buildings_flooded": 99,
+       "buildings_total": 208
+      },
+      {
+       "name": "Niyala",
+       "kind": "village",
+       "lat": 32.64846,
+       "lon": 74.48172,
+       "depth_m": 2.1,
+       "buildings_flooded": 97,
+       "buildings_total": 389
+      }
+     ],
+     "village_count": 240,
+     "png": "chenab_27_aug_2025_the_day_before_check_date.png",
+     "bounds": [
+      [
+       32.32613,
+       73.89487
+      ],
+      [
+       32.75402,
+       74.55189
+      ]
+     ]
+    }
+   ],
+   "radar": {
+    "dates": [
+     "2025-08-28"
+    ],
+    "flow_m3s": 3054,
+    "png": "chenab_radar.png",
+    "bounds": [
+     [
+      32.32613,
+      73.89487
+     ],
+     [
+      32.75402,
+      74.55189
+     ]
+    ],
+    "k": 2.4564560522315815,
+    "csi": 0.45,
+    "used": true,
+    "radar_water_land_km2": 310.4,
+    "best_fixed_height_csi": 0.445,
+    "best_fixed_height_m": 3.0,
+    "csi_vs_unet_water": 0.068,
+    "check": {
+     "dates": [
+      "2025-08-27"
+     ],
+     "flow_m3s": 3706,
+     "level_m": 3.07,
+     "radar_water_land_km2": 467.9,
+     "csi": 0.607,
+     "csi_fixed_height_from_calibration": 0.607
+    }
+   }
+  }
+ },
+ "not_mapped": {
+  "jhelum": {
+   "title": "Jhelum and Neelum rivers at Muzaffarabad",
+   "why_not": "Muzaffarabad sits in a narrow gorge that 30 m terrain cannot resolve, and Microsoft's building outlines cover only a few of its buildings, so the map would show almost nothing; it needs a 2D model on finer terrain"
+  }
+ }
+}

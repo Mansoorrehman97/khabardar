@@ -21,13 +21,13 @@
 <main class="wrap">
   <section class="card intro">
     <h1>How the AI fits into Khabardar</h1>
-    <p>Five models, each answering one question. They run offline in Python (<code>ml/</code>) and write small files that this page and the control room read.</p>
+    <p>Five kinds of model, each answering one question. They run in Python (<code>ml/</code>), the forecast every morning on GitHub, and write small files that this page and the control room read.</p>
     <div class="flow">
-      <div class="node"><b>Weather + river history</b><span>NASA POWER · GloFAS · Open-Meteo</span></div>
+      <div class="node"><b>Weather + river history</b><span>NASA POWER · GloFAS · Open-Meteo · IRSA real flows</span></div>
       <div class="arrow">→</div>
       <div class="node hi"><b>1 · LSTM + TCN</b><span>How high will the river be in 1–7 days?</span></div>
       <div class="arrow">→</div>
-      <div class="node hi"><b>2 · 2D flood model</b><span>Where does the water go, how deep, when?</span></div>
+      <div class="node hi"><b>2 · Flood maps</b><span>2D model (Swat) and HAND (big rivers): where does the water go, how deep?</span></div>
       <div class="arrow">→</div>
       <div class="node hi"><b>3 · Exposure</b><span>Which villages, buildings, roads, bridges, farms, people?</span></div>
       <div class="arrow">→</div>
@@ -37,8 +37,8 @@
       <div class="node"><b>Sentinel-1 radar</b><span>sees through clouds</span></div><div class="arrow">→</div>
       <div class="node hi"><b>4 · U-Net</b><span>Where is the water right now?</span></div>
       <div class="gap"></div>
-      <div class="node"><b>Drone / sharp images</b><span>after a flood</span></div><div class="arrow">→</div>
-      <div class="node hi"><b>5 · YOLO26-Seg</b><span>Buildings, bridges, roads</span></div>
+      <div class="node"><b>Sharp satellite / drone images</b><span>after a flood</span></div><div class="arrow">→</div>
+      <div class="node hi"><b>5 · YOLO26-Seg</b><span>Where are the buildings?</span></div>
     </div>
   </section>
 
@@ -122,6 +122,32 @@
     <p class="muted small" id="floodNote"></p>
   </section>
 
+  <!-- 2b -->
+  <section class="card" id="sec-hand" hidden>
+    <h2>2b · Flood maps for the big rivers (HAND)</h2>
+    <p class="lead" id="handLead">A full 2D model of every big river would take hours per forecast. Instead, for each 30 m cell the model works out its <b>height above the nearest river</b> (HAND), and builds a <b>rating curve</b> from the valley's shape (Manning's equation) that turns a river flow into a water level. Every cell lower than that level and connected to the river is flooded. One roughness number is tuned so the map matches the water seen on a real Sentinel-1 radar image of a flood, and then checked on a radar image of another day.</p>
+    <div class="seg" id="handAreas"></div>
+    <div class="seg" id="handScen"></div>
+    <div class="grid2 wide">
+      <div>
+        <div id="handMap" class="map"></div>
+        <label class="muted small" id="handRadarBox" hidden><input type="checkbox" id="handRadar"> Show the water seen on the radar image of the flood (pink)</label>
+        <div class="legend"><span><i style="background:#bee1ff"></i>under 0.5 m</span><span><i style="background:#6eaff5"></i>0.5–1 m</span><span><i style="background:#2d78dc"></i>1–2 m</span><span><i style="background:#1446af"></i>2–4 m</span><span><i style="background:#3c1482"></i>over 4 m</span><span><i style="background:#ff3cc8"></i>radar water</span></div>
+      </div>
+      <div>
+        <div class="kpis" id="handKpis"></div>
+        <h3>Villages and towns affected</h3>
+        <div class="scroll"><table class="tbl" id="handVill"></table></div>
+        <h3>Bridges on flooded roads</h3>
+        <div class="muted small" id="handBridges"></div>
+      </div>
+    </div>
+    <h3>Does it match a real flood?</h3>
+    <table class="tbl" id="handCal"></table>
+    <table class="tbl" id="handTable"></table>
+    <p class="muted small" id="handNote"></p>
+  </section>
+
   <!-- 4 -->
   <section class="card" id="sec-unet">
     <h2>4 · U-Net: finding water in radar images</h2>
@@ -139,8 +165,15 @@
 
   <!-- 5 -->
   <section class="card" id="sec-yolo">
-    <h2>5 · YOLO26-Seg: buildings, bridges and roads</h2>
-    <div class="grid2">
+    <h2>5 · YOLO26-Seg: buildings in satellite images</h2>
+    <div id="yoloTrained" hidden>
+      <p class="lead" id="yoloLead"></p>
+      <img class="full" src="data/model/yolo/buildings_test.jpg" alt="Nowshera test images: the image, Microsoft's building outlines (yellow) and YOLO26-Seg's outlines (cyan)" loading="lazy">
+      <p class="muted small">Test place, never seen in training: Nowshera on the Kabul river, Maxar WorldView-3 image of 23 September 2022 (© Maxar, CC BY-NC 4.0). Left: image. Middle: Microsoft's building outlines, used as the labels (yellow). Right: YOLO26-Seg's outlines (cyan).</p>
+      <table class="tbl" id="yoloTable"></table>
+      <p class="muted small" id="yoloNote"></p>
+    </div>
+    <div class="grid2" id="yoloSmoke">
       <img class="full" src="data/model/yolo/smoke.jpg" alt="YOLO26-Seg outlines on the sample image">
       <div>
         <p class="lead">YOLO26-Seg outlines each object it finds. The pipeline is tested on Ultralytics' sample image (left: <span id="yoloObjs"></span>). It is <b>not yet trained on buildings or bridges</b>: that needs labelled drone or high-resolution images of Pakistan, which are not free.</p>
@@ -181,12 +214,13 @@
       <li><b>Mangla's IRSA inflow is noisy</b> (worked out from the reservoir balance), so the Jhelum real-flow forecast can jump on day 1 when the latest report is an outlier.</li>
       <li><b>The flood model is not HEC-RAS,</b> and the 30 m terrain includes buildings and trees, so towns flood a little less than they should. Depths are for planning, not exact.</li>
       <li><b>Scenario flood sizes are scaled from a downstream gauge</b> (Munda Headworks) and are approximate.</li>
-      <li><b>The U-Net was trained on floods worldwide,</b> not Pakistan; its maps include rivers and lakes.</li>
-      <li><b>YOLO26-Seg is not trained on buildings yet.</b></li>
+      <li><b>The U-Net was trained on floods worldwide,</b> not Pakistan; its maps include rivers and lakes, and on wide floods it marks mostly the edges of the water (on the Chenab in August 2025 it found about a tenth of what the classic radar threshold marks), so its maps undercount big floods. The HAND flood maps are tuned on the threshold instead.</li>
+      <li><b>The HAND flood maps are a fast approximation,</b> not a hydraulic model: one rating curve per reach, no embankments or bridges in the terrain, and one roughness number tuned on a single radar image per river (the Jhelum, with no usable radar image, borrows the other two). Radar misses water under trees and in towns, so the check is rough too.</li>
+      <li><b>YOLO26-Seg finds buildings only,</b> and its labels are Microsoft's own AI outlines, so its score measures agreement with them. Bridges and roads need labelled images. The Maxar images are free for non-commercial use only.</li>
     </ul>
   </section>
 </main>
-<footer class="foot">Khabardar · AI models · data: NASA POWER, GloFAS v4 (Copernicus EMS) via Open-Meteo, Copernicus DEM, ESA WorldCover, OpenStreetMap, Microsoft building footprints, WorldPop, Sen1Floods11, Sentinel-1 RTC (Microsoft Planetary Computer), IRSA daily reports (incl. Internet Archive copies)</footer>
+<footer class="foot">Khabardar · AI models · data: NASA POWER, GloFAS v4 (Copernicus EMS) via Open-Meteo, Copernicus DEM, ESA WorldCover, OpenStreetMap, Microsoft building footprints, WorldPop, Sen1Floods11, Sentinel-1 RTC (Microsoft Planetary Computer), IRSA daily reports (incl. Internet Archive copies), Maxar Open Data Program (CC BY-NC 4.0)</footer>
 
 <script src="vendor/leaflet.js"></script>
 <script src="js/models.js"></script>

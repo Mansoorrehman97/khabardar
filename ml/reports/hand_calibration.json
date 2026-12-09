@@ -1,0 +1,42 @@
+{
+ "calibration": {
+  "kabul": {
+   "k": 0.3504608431930436,
+   "csi": 0.06,
+   "used": false,
+   "dates": [
+    "2022-09-06"
+   ],
+   "flow_m3s": 1351,
+   "radar_water_land_km2": 9.0,
+   "best_fixed_height_csi": 0.06,
+   "best_fixed_height_m": 0.5,
+   "csi_vs_unet_water": 0.032,
+   "csi_with_shared_factor": 0.039
+  },
+  "chenab": {
+   "k": 2.4564560522315815,
+   "csi": 0.45,
+   "used": true,
+   "dates": [
+    "2025-08-28"
+   ],
+   "flow_m3s": 3054,
+   "radar_water_land_km2": 310.4,
+   "best_fixed_height_csi": 0.445,
+   "best_fixed_height_m": 3.0,
+   "csi_vs_unet_water": 0.068,
+   "check": {
+    "dates": [
+     "2025-08-27"
+    ],
+    "flow_m3s": 3706,
+    "level_m": 3.07,
+    "radar_water_land_km2": 467.9,
+    "csi": 0.607,
+    "csi_fixed_height_from_calibration": 0.607
+   }
+  }
+ },
+ "shared_factor": 2.4564560522315815
+}

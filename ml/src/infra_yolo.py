@@ -6,7 +6,8 @@ OpenStreetMap), which Khabardar's exposure step uses. YOLO26-Seg is for NEW imag
 bridges and damaged buildings, places the open datasets miss.
 
    python -I ml/src/infra_yolo.py smoke                       -> checks the pipeline on Ultralytics' sample image
-   python -I ml/src/infra_yolo.py train data.yaml [epochs]    -> fine-tunes on a YOLO-seg dataset (building / bridge / road)
+   python -I ml/src/infra_yolo.py train data.yaml [epochs] [imgsz] [batch] [workers] [hours]  -> fine-tunes on a YOLO-seg dataset (see yolo_data.py)
+   python -I ml/src/infra_yolo.py evaluate data.yaml [weights|-] [imgsz]  -> val/test scores + picture for the AI Models page
    python -I ml/src/infra_yolo.py detect image.tif [weights]  -> polygons -> ml/runs/infra/<image>.geojson
 
 Licence: Ultralytics YOLO26 is AGPL-3.0. Khabardar's code is public, which meets AGPL for this project; a closed
@@ -16,7 +17,7 @@ or PDMA drone imagery labelled for Pakistan.
 """
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from config import RUNS
+from config import RUNS, ROOT, OUT_WEB, WEIGHTS
 
 OUT = os.path.join(RUNS, "infra"); os.makedirs(OUT, exist_ok=True)
 CLASSES = ["building", "bridge", "road"]
@@ -38,15 +39,110 @@ def smoke():
     print(out)
 
 
-def train(data_yaml, epochs=50, imgsz=640):
+def train(data_yaml, epochs=50, imgsz=640, batch=4, workers=0, hours=None):
+    """CPU training. Chips of crowded towns hold hundreds of buildings, and their masks use a lot of memory: batch 4 and
+    no loader processes keep it inside an 8 GB laptop. On a 16 GB GitHub runner (.github/workflows/train-models.yml):
+    batch 8, 2 loader processes, and a time limit in hours (the learning-rate schedule is fitted to it)."""
     m = _model("yolo26n-seg.pt")
-    m.train(data=data_yaml, epochs=int(epochs), imgsz=imgsz, project=OUT, name="train", device="cpu", batch=8)
+    kw = {"time": float(hours)} if hours else {}
+    m.train(data=data_yaml, epochs=int(epochs), imgsz=int(imgsz), project=OUT, name="train", exist_ok=True, device="cpu",
+            batch=int(batch), workers=int(workers), patience=15, plots=True, seed=0, **kw)
+
+
+def evaluate(data_yaml, weights=None, imgsz=512):
+    """Score the trained model on the validation and test places (test = Nowshera, never seen in training) and write
+    the numbers for the AI Models page, plus a picture: image, Microsoft outlines (the labels), YOLO's outlines."""
+    import numpy as np
+    from PIL import Image, ImageDraw
+    import shutil
+    w = weights or os.path.join(OUT, "train", "weights", "best.pt")
+    imgsz = int(imgsz)
+    m = _model(w)
+    if not weights:      # publish the trained weights (optimizer already stripped by Ultralytics, about 6 MB)
+        shutil.copy(w, os.path.join(WEIGHTS, "yolo_buildings.pt"))
+    res = {}
+    for split in ("val", "test"):
+        r = m.val(data=data_yaml, split=split, imgsz=imgsz, batch=4, device="cpu", workers=0, plots=False, verbose=False,
+                  project=OUT, name=f"eval_{split}", exist_ok=True)
+        res[split] = {"mask_map50": round(float(r.seg.map50), 3), "mask_map50_95": round(float(r.seg.map), 3),
+                      "mask_precision": round(float(r.seg.mp), 3), "mask_recall": round(float(r.seg.mr), 3),
+                      "box_map50": round(float(r.box.map50), 3)}
+        print(split, res[split], flush=True)
+    root = os.path.dirname(os.path.abspath(data_yaml))
+    # Building AREA agreement, pixel by pixel. mAP needs each building matched one to one (overlap above 50%), but
+    # Microsoft's outlines often join several touching houses into one block and can sit a few metres off Maxar's image,
+    # so a per-building score punishes outlines that are right on the roof. Pixel overlap is the fairer second measure.
+    for split in ("val", "test"):
+        ld, idr = os.path.join(root, "labels", split), os.path.join(root, "images", split)
+        tp = fp = fn = 0; n_lab = n_pred = 0
+        for f in sorted(os.listdir(ld)):
+            im = Image.open(os.path.join(idr, f[:-4] + ".jpg")).convert("RGB"); S = im.size[0]
+            L = Image.new("L", (S, S), 0); d = ImageDraw.Draw(L)
+            for line in open(os.path.join(ld, f)):
+                v = [float(x) * S for x in line.split()[1:]]
+                if len(v) >= 6: d.polygon(list(zip(v[0::2], v[1::2])), fill=1); n_lab += 1
+            P = Image.new("L", (S, S), 0); d = ImageDraw.Draw(P)
+            p = m.predict(im, imgsz=imgsz, conf=0.25, verbose=False, max_det=1000)[0]
+            for poly in (p.masks.xy if p.masks is not None else []):
+                if len(poly) >= 3: d.polygon([tuple(map(float, q)) for q in poly], fill=1); n_pred += 1
+            L, P = np.array(L, bool), np.array(P, bool)
+            tp += int((L & P).sum()); fp += int((P & ~L).sum()); fn += int((L & ~P).sum())
+        res[split].update({"pixel_iou": round(tp / max(1, tp + fp + fn), 3), "pixel_precision": round(tp / max(1, tp + fp), 3),
+                           "pixel_recall": round(tp / max(1, tp + fn), 3), "buildings_labelled": n_lab, "buildings_found": n_pred})
+        print(split, "pixels", res[split], flush=True)
+    meta = json.load(open(os.path.join(root, "meta.json")))
+    args = {}
+    ap = os.path.join(OUT, "train", "args.yaml")
+    if os.path.exists(ap):
+        for line in open(ap):
+            k, _, v = line.partition(":"); args[k.strip()] = v.strip()
+    rc = os.path.join(OUT, "train", "results.csv")          # epochs actually run (a time limit can end training early)
+    if os.path.exists(rc):
+        args["epochs"] = str(max(0, sum(1 for _ in open(rc)) - 1))
+    out = {"model": "YOLO26n-seg, fine-tuned from the COCO weights", "classes": ["building"],
+           "images": "Maxar Open Data Program, Pakistan floods 2022 (WorldView-2/3, GeoEye-1; CC BY-NC 4.0)",
+           "labels": "Microsoft Global ML Building Footprints (ODbL)", "epochs": int(args.get("epochs", 0) or 0),
+           "imgsz": int(args.get("imgsz", 640) or 640), "chips": meta["chips"], "objects": meta["objects"],
+           "acquisitions": meta["acquisitions"],
+           "label_note": ("The labels are Microsoft's own AI outlines, not a survey. They often join touching houses into one block, "
+                          "and in some places sit a few metres off Maxar's image (about 4 m at Charsadda; within 1 m at Nowshera, "
+                          "the test town). The per-building score (mAP50) needs each building matched one to one, so it reads low "
+                          "even where YOLO's outline sits on the roof; the pixel overlap measures the building area found."), **res}
+    # demo picture from three test chips with the most buildings
+    lab_dir, img_dir = os.path.join(root, "labels", "test"), os.path.join(root, "images", "test")
+    names = sorted(os.listdir(lab_dir), key=lambda f: -sum(1 for _ in open(os.path.join(lab_dir, f))))[:3]
+    rows = []
+    for f in names:
+        im = Image.open(os.path.join(img_dir, f[:-4] + ".jpg")).convert("RGB"); S = im.size[0]
+        lab = im.copy(); d = ImageDraw.Draw(lab)
+        for line in open(os.path.join(lab_dir, f)):
+            v = [float(x) * S for x in line.split()[1:]]
+            if len(v) >= 6: d.polygon(list(zip(v[0::2], v[1::2])), outline=(255, 210, 0), width=2)
+        pr = im.copy(); d = ImageDraw.Draw(pr)
+        p = m.predict(im, imgsz=imgsz, conf=0.25, verbose=False)[0]
+        n = 0
+        for poly in (p.masks.xy if p.masks is not None else []):
+            if len(poly) >= 3: d.polygon([tuple(map(float, q)) for q in poly], outline=(0, 230, 255), width=2); n += 1
+        rows.append([im, lab, pr])
+    S = 420
+    sheet = Image.new("RGB", (3 * S + 20, len(rows) * S + 10 * (len(rows) - 1)), (11, 23, 38))
+    for i, row in enumerate(rows):
+        for j, im in enumerate(row):
+            sheet.paste(im.resize((S, S)), (j * (S + 10), i * (S + 10)))
+    web = os.path.join(OUT_WEB, "yolo")
+    os.makedirs(web, exist_ok=True)
+    sheet.save(os.path.join(web, "buildings_test.jpg"), quality=85)
+    json.dump(out, open(os.path.join(web, "metrics.json"), "w"), indent=1)
+    rep = os.path.join(ROOT, "reports")
+    json.dump(out, open(os.path.join(rep, "yolo_metrics.json"), "w"), indent=1)
+    print("written", web)
 
 
 def detect(image, weights=None, tile=1024, conf=0.35):
     """Detect on a (possibly huge) GeoTIFF by tiling; returns a GeoJSON FeatureCollection in WGS84."""
     import numpy as np
-    m = _model(weights or os.path.join(OUT, "train", "weights", "best.pt"))
+    pub = os.path.join(WEIGHTS, "yolo_buildings.pt")
+    m = _model(weights or (pub if os.path.exists(pub) else os.path.join(OUT, "train", "weights", "best.pt")))
     feats = []
     if image.lower().endswith((".tif", ".tiff")):
         import rasterio
@@ -83,5 +179,6 @@ def detect(image, weights=None, tile=1024, conf=0.35):
 if __name__ == "__main__":
     cmd = sys.argv[1]
     if cmd == "smoke": smoke()
-    elif cmd == "train": train(*sys.argv[2:4])
+    elif cmd == "train": train(*sys.argv[2:8])
+    elif cmd == "evaluate": evaluate(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 and sys.argv[3] != "-" else None, *sys.argv[4:5])
     elif cmd == "detect": detect(*sys.argv[2:4])
